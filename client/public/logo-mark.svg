@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Freshiez">
+  <!-- Freshiez symbol: an apple split into fresh-green and sunny-orange halves (from the Canva concept) -->
+  <defs>
+    <clipPath id="fz-apple">
+      <path d="M50 31C41 22 20 22 14 41C8 60 21 87 35 91C42 93 46 89 50 89C54 89 58 93 65 91C79 87 92 60 86 41C80 22 59 22 50 31Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fz-apple)">
+    <rect x="0" y="0" width="100" height="100" fill="#f7931e"/>
+    <path d="M0 0H50C38 46 64 58 50 100H0Z" fill="#2f9e44"/>
+    <path d="M50 22C38 46 64 58 50 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path d="M50 31C50 23 51.5 17 55 12" fill="none" stroke="#7a4a1d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M53 19C56 7 70 3 80 6C76 18 64 23 53 19Z" fill="#2f9e44"/>
+</svg>
