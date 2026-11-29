@@ -25,7 +25,7 @@ export const ORDER_HOURS = { open: 10, close: 20, label: "10 AM – 8 PM" };
 // Quantity options in kg: 1, 1.5, 2 ... up to MAX_KG.
 export const MIN_KG = 1;
 export const STEP_KG = 0.5;
-export const MAX_KG = 10;
+export const MAX_KG = 50;
 
 // pricePerKg = your WHOLESALE price per kg in rupees. mrpPerKg (optional) = normal
 // shop price, shown crossed out so customers see the saving.

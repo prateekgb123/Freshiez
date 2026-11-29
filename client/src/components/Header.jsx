@@ -33,7 +33,6 @@ export default function Header({ t, lang, setLang, count, onOpenCart }) {
           <nav className="nav__links" aria-label="Sections">
             <a href="#dry-fruits">{t.navDry}</a>
             <a href="#fresh-fruits">{t.navFresh}</a>
-            <a href="#wholesale">{t.navWholesale}</a>
             <a href="#how">{t.navHow}</a>
           </nav>
           <div className="nav__actions">

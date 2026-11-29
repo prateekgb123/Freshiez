@@ -19,7 +19,9 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
   const [view, setView] = useState("cart"); // cart | details | done
   const [form, setForm] = useState(() => {
     try {
-      return { ...EMPTY, ...JSON.parse(localStorage.getItem("fz-customer")) };
+      const saved = { ...EMPTY, ...JSON.parse(localStorage.getItem("fz-customer")) };
+      if (saved.addressType !== "shop") saved.addressType = "home"; // old saved value "office"
+      return saved;
     } catch {
       return EMPTY;
     }
@@ -111,7 +113,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     }
   };
 
-  const title = view === "details" ? t.detailsTitle : view === "done" ? t.successTitle : t.yourCart;
+  const title = view === "details" ? t.detailsTitle : view === "done" ? t.steps[2] : t.yourCart;
 
   return createPortal(
     <div className="overlay" onClick={onClose}>
@@ -136,6 +138,19 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
           </button>
         </div>
 
+        {lines.length + (view === "done" ? 1 : 0) > 0 && (
+          <ol className="steps" aria-label="Order steps">
+            {t.steps.map((s, i) => {
+              const at = ["cart", "details", "done"].indexOf(view);
+              return (
+                <li key={s} className={i < at ? "is-done" : i === at ? "is-on" : ""}>
+                  <span>{i < at ? "✓" : i + 1}</span> {s}
+                </li>
+              );
+            })}
+          </ol>
+        )}
+
         {view === "cart" && (
           <>
             <div className="drawer__body">
@@ -145,32 +160,71 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                   <p>{t.emptyCart}</p>
                 </div>
               ) : (
-                <ul className="lines">
-                  {lines.map(({ p, qty }) => (
-                    <li key={p.id} className="line">
-                      <img src={p.image} alt="" width="64" height="64" />
-                      <div className="line__info">
-                        <strong>{lang === "kn" ? p.nameKn : p.name}</strong>
-                        <span className="muted">
-                          {p.pricePerKg == null
-                            ? t.priceSoon
-                            : `${formatPrice(p.pricePerKg)} ${t.perKg} · ${formatPrice(p.pricePerKg * qty)}`}
-                        </span>
-                        <QtyStepper value={qty} q={q} onChange={(v) => setQty(p.id, v)} removeLabel={t.remove} unit={t.kg} />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <ul className="lines">
+                    {lines.map(({ p, qty }) => (
+                      <li key={p.id} className="line">
+                        <img src={p.image} alt="" width="76" height="76" />
+                        <div className="line__info">
+                          <div className="line__top">
+                            <strong>{lang === "kn" ? p.nameKn : p.name}</strong>
+                            <button
+                              type="button"
+                              className="line__remove"
+                              onClick={() => setQty(p.id, null)}
+                              aria-label={t.remove}
+                              title={t.remove}
+                            >
+                              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                                <path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Z" />
+                              </svg>
+                            </button>
+                          </div>
+                          <span className="line__price">
+                            {p.pricePerKg == null ? (
+                              t.priceSoon
+                            ) : (
+                              <>
+                                {formatPrice(p.pricePerKg)} {t.perKg} · <b>{formatPrice(p.pricePerKg * qty)}</b>
+                              </>
+                            )}
+                          </span>
+                          <QtyStepper
+                            value={qty}
+                            q={q}
+                            onChange={(v) => setQty(p.id, v)}
+                            removeLabel={t.remove}
+                            unit={t.kg}
+                            label={t.qty}
+                          />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="qty-hint">✏️ {t.qtyHint}</p>
+                </>
               )}
             </div>
             {lines.length > 0 && (
               <div className="drawer__foot">
-                <div className="total">
-                  <span>{t.total}</span>
-                  <strong>{allPriced ? formatPrice(total) : t.toConfirm}</strong>
-                </div>
+                <dl className="summary">
+                  <div>
+                    <dt>{t.itemsLabel}</dt>
+                    <dd>{lines.length}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.weightLabel}</dt>
+                    <dd>
+                      {lines.reduce((s, l) => s + l.qty, 0)} {t.kg}
+                    </dd>
+                  </div>
+                  <div className="summary__total">
+                    <dt>{t.total}</dt>
+                    <dd>{allPriced ? formatPrice(total) : t.toConfirm}</dd>
+                  </div>
+                </dl>
                 {!allPriced && <p className="muted small">{t.priceNote}</p>}
-                <button className="btn btn--primary btn--block btn--lg" onClick={() => setView("details")}>
+                <button className="btn btn--dark btn--block btn--lg" onClick={() => setView("details")}>
                   {t.checkout} →
                 </button>
               </div>
@@ -203,7 +257,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
               <fieldset className="field">
                 <legend className="field__label">{t.addressType}</legend>
                 <div className="segmented">
-                  {["home", "office"].map((type) => (
+                  {["home", "shop"].map((type) => (
                     <label key={type} className={form.addressType === type ? "is-on" : ""}>
                       <input
                         type="radio"
@@ -212,7 +266,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                         checked={form.addressType === type}
                         onChange={update("addressType")}
                       />
-                      {type === "home" ? "🏠" : "🏢"} {t[type]}
+                      {type === "home" ? "🏠" : "🏪"} {t[type]}
                     </label>
                   ))}
                 </div>
@@ -283,14 +337,32 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
             <div className="done__check" aria-hidden="true">
               ✓
             </div>
-            <p>{t.successText}</p>
+            <h3 className="done__title">{t.successTitle}</h3>
+            <p className="done__text">{isClosedNow(config?.orderHours) ? t.successTextClosed : t.successText}</p>
             <p className="done__id">
               {t.orderId}: <strong>{result.orderId}</strong>
             </p>
-            <a className="btn btn--whatsapp btn--block" href={result.whatsappUrl} target="_blank" rel="noreferrer">
-              <WhatsAppIcon /> {t.openWhatsApp}
+            <p className="done__send">💬 {t.successSend}</p>
+
+            {config?.whatsappNumber && (
+              <div className="done__help">
+                <p>{t.lateText}</p>
+                <strong className="done__phone">{prettyPhone(config.whatsappNumber)}</strong>
+                <div className="done__actions">
+                  <a className="btn btn--outline" href={`tel:+${config.whatsappNumber}`}>
+                    📞 {t.call}
+                  </a>
+                  <a className="btn btn--whatsapp" href={`https://wa.me/${config.whatsappNumber}`} target="_blank" rel="noreferrer">
+                    <WhatsAppIcon /> WhatsApp
+                  </a>
+                </div>
+              </div>
+            )}
+
+            <a className="link-btn link-btn--green" href={result.whatsappUrl} target="_blank" rel="noreferrer">
+              {t.openWhatsApp}
             </a>
-            <button className="btn btn--ghost btn--block" onClick={onClose}>
+            <button className="btn btn--dark btn--block" onClick={onClose}>
               {t.continueShopping}
             </button>
           </div>
@@ -300,6 +372,8 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     document.body
   );
 }
+
+const prettyPhone = (n) => (n?.length === 12 ? `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}` : n);
 
 function Field({ label, error, children }) {
   return (

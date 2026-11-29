@@ -57,6 +57,17 @@ export default function App() {
 
   const itemCount = Object.keys(cart).length;
   const totalKg = useMemo(() => Object.values(cart).reduce((s, v) => s + v, 0), [cart]);
+  // Cart total in rupees, or null while any item has no price yet.
+  const cartTotal = useMemo(() => {
+    if (!config) return null;
+    let sum = 0;
+    for (const [id, kg] of Object.entries(cart)) {
+      const price = config.products.find((p) => p.id === id)?.pricePerKg;
+      if (price == null) return null;
+      sum += price * kg;
+    }
+    return sum;
+  }, [cart, config]);
 
   return (
     <>
@@ -69,7 +80,7 @@ export default function App() {
       />
       <main>
         <Hero t={t} />
-
+        <HowItWorks t={t} />
         <Wholesale t={t} />
         <ProductSections
           t={t}
@@ -80,17 +91,36 @@ export default function App() {
           q={q}
           setQty={setQty}
         />
-        <HowItWorks t={t} />
       </main>
       <Footer t={t} config={config} />
       {itemCount > 0 && <div className="cart-spacer" aria-hidden="true" />}
 
       {itemCount > 0 && !cartOpen && (
-        <button className="cart-bar" onClick={() => setCartOpen(true)}>
-          <span>
-            🛒 {itemCount} · {totalKg} {t.kg}
+        <button className="cart-bar" onClick={() => setCartOpen(true)} aria-label={t.viewCart}>
+          <span className="cart-bar__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 6h15l-1.5 8.5a2 2 0 0 1-2 1.5H9.2a2 2 0 0 1-2-1.6L5 3H2m7 18.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Zm9 0a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Z"
+              />
+            </svg>
+            <span className="badge">{itemCount}</span>
           </span>
-          <strong>{t.checkout} →</strong>
+          <span className="cart-bar__info">
+            <strong>
+              {itemCount} {itemCount === 1 ? t.item : t.items}
+            </strong>
+            <small>
+              {totalKg} {t.kg} · {cartTotal == null ? t.toConfirm : `₹${cartTotal.toLocaleString("en-IN")}`}
+            </small>
+          </span>
+          <span className="cart-bar__cta">
+            {t.viewCart} <span aria-hidden="true">→</span>
+          </span>
         </button>
       )}
 

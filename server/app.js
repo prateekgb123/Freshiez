@@ -60,7 +60,7 @@ app.post("/api/orders", (req, res) => {
   const address = String(customer?.address || "").trim();
   const landmark = String(customer?.landmark || "").trim();
   const pincode = String(customer?.pincode || "").trim();
-  const addressType = customer?.addressType === "office" ? "Office" : "Home";
+  const addressType = customer?.addressType === "shop" ? "Shop" : "Home";
 
   // Optional map pin: { lat, lng } → Google Maps link in the WhatsApp message.
   const lat = Number(customer?.location?.lat);

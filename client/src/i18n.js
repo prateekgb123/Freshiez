@@ -21,11 +21,11 @@ export const T = {
     "how": [
       [
         "Pick your items",
-        "Choose quantity from 1 kg, 1.5 kg, 2 kg…"
+        "Choose any quantity from 1 kg (e.g. 1.5, 4, 10 kg)"
       ],
       [
         "Fill your details",
-        "Name, phone number and home / office address"
+        "Name, phone number and home / shop address"
       ],
       [
         "Send on WhatsApp",
@@ -64,7 +64,6 @@ export const T = {
     "phone": "Mobile number",
     "addressType": "Deliver to",
     "home": "Home",
-    "office": "Office",
     "address": "Full address (house / flat no., street, area)",
     "landmark": "Landmark (optional)",
     "pincode": "Pincode",
@@ -81,10 +80,10 @@ export const T = {
       "items": "Please check the items in your cart",
       "network": "Could not place the order. Please check your internet and try again."
     },
-    "successTitle": "Order ready!",
-    "successText": "WhatsApp is opening with your order. Please press Send in WhatsApp to confirm — we will deliver within 2–3 hours.",
+    "successTitle": "Your order is successful! 🎉",
+    "successText": "It will be delivered to your doorstep within 2–3 hours.",
     "orderId": "Order ID",
-    "openWhatsApp": "Open WhatsApp again",
+    "openWhatsApp": "Didn't send it? Open WhatsApp again",
     "continueShopping": "Continue shopping",
     "footerArea": "Serving Ranebennur city, Haveri district, Karnataka",
     "footerHours": "Order timings: 10 AM – 8 PM, every day",
@@ -112,7 +111,24 @@ export const T = {
     "locUnsupported": "Your phone/browser can't share location. Tap on the map to place the pin.",
     "statFast": "Delivery",
     "statPrice": "Prices",
-    "statMin": "Minimum order"
+    "statMin": "Minimum order",
+    "shop": "Shop",
+    "item": "item",
+    "items": "items",
+    "viewCart": "View cart",
+    "itemsLabel": "Items",
+    "weightLabel": "Total weight",
+    "qty": "Quantity in kg",
+    "qtyHint": "Tip: tap the number to type any amount, e.g. 4 or 5.5 kg.",
+    "steps": [
+      "Cart",
+      "Details",
+      "Done"
+    ],
+    "successTextClosed": "We take orders 10 AM – 8 PM, so it will be delivered after 10 AM.",
+    "successSend": "Make sure you pressed Send in WhatsApp so we receive your order.",
+    "lateText": "If your delivery gets late, call or WhatsApp us:",
+    "call": "Call"
   },
   "kn": {
     "langSwitch": "English",
@@ -135,11 +151,11 @@ export const T = {
     "how": [
       [
         "ವಸ್ತುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-        "1 ಕೆಜಿ, 1.5 ಕೆಜಿ, 2 ಕೆಜಿ… ಪ್ರಮಾಣ ಆರಿಸಿ"
+        "1 ಕೆಜಿಯಿಂದ ಯಾವುದೇ ಪ್ರಮಾಣ ಆರಿಸಿ (ಉದಾ. 1.5, 4, 10 ಕೆಜಿ)"
       ],
       [
         "ವಿವರ ತುಂಬಿ",
-        "ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಮನೆ / ಕಚೇರಿ ವಿಳಾಸ"
+        "ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಮನೆ / ಅಂಗಡಿ ವಿಳಾಸ"
       ],
       [
         "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ",
@@ -178,7 +194,6 @@ export const T = {
     "phone": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
     "addressType": "ಎಲ್ಲಿಗೆ ತಲುಪಿಸಬೇಕು",
     "home": "ಮನೆ",
-    "office": "ಕಚೇರಿ",
     "address": "ಪೂರ್ಣ ವಿಳಾಸ (ಮನೆ ಸಂಖ್ಯೆ, ರಸ್ತೆ, ಪ್ರದೇಶ)",
     "landmark": "ಹತ್ತಿರದ ಗುರುತು (ಐಚ್ಛಿಕ)",
     "pincode": "ಪಿನ್‌ಕೋಡ್",
@@ -195,10 +210,10 @@ export const T = {
       "items": "ದಯವಿಟ್ಟು ಕಾರ್ಟ್‌ನಲ್ಲಿರುವ ವಸ್ತುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
       "network": "ಆರ್ಡರ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
     },
-    "successTitle": "ಆರ್ಡರ್ ಸಿದ್ಧ!",
-    "successText": "ನಿಮ್ಮ ಆರ್ಡರ್‌ನೊಂದಿಗೆ ವಾಟ್ಸಾಪ್ ತೆರೆಯುತ್ತಿದೆ. ದೃಢೀಕರಿಸಲು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ Send ಒತ್ತಿ — 2–3 ಗಂಟೆಯೊಳಗೆ ತಲುಪಿಸುತ್ತೇವೆ.",
+    "successTitle": "ನಿಮ್ಮ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿದೆ! 🎉",
+    "successText": "2–3 ಗಂಟೆಯೊಳಗೆ ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ ತಲುಪಿಸಲಾಗುವುದು.",
     "orderId": "ಆರ್ಡರ್ ಐಡಿ",
-    "openWhatsApp": "ವಾಟ್ಸಾಪ್ ಮತ್ತೆ ತೆರೆಯಿರಿ",
+    "openWhatsApp": "ಕಳುಹಿಸಲಿಲ್ಲವೇ? ವಾಟ್ಸಾಪ್ ಮತ್ತೆ ತೆರೆಯಿರಿ",
     "continueShopping": "ಖರೀದಿ ಮುಂದುವರಿಸಿ",
     "footerArea": "ರಾಣೇಬೆನ್ನೂರು ನಗರ, ಹಾವೇರಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ",
     "footerHours": "ಆರ್ಡರ್ ಸಮಯ: ಬೆಳಿಗ್ಗೆ 10 – ರಾತ್ರಿ 8, ಪ್ರತಿದಿನ",
@@ -226,6 +241,23 @@ export const T = {
     "locUnsupported": "ನಿಮ್ಮ ಫೋನ್ ಸ್ಥಳ ಹಂಚಲು ಆಗುತ್ತಿಲ್ಲ. ನಕ್ಷೆಯ ಮೇಲೆ ಒತ್ತಿ ಪಿನ್ ಇಡಿ.",
     "statFast": "ಡೆಲಿವರಿ",
     "statPrice": "ಬೆಲೆ",
-    "statMin": "ಕನಿಷ್ಠ ಆರ್ಡರ್"
+    "statMin": "ಕನಿಷ್ಠ ಆರ್ಡರ್",
+    "shop": "ಅಂಗಡಿ",
+    "item": "ವಸ್ತು",
+    "items": "ವಸ್ತುಗಳು",
+    "viewCart": "ಕಾರ್ಟ್ ನೋಡಿ",
+    "itemsLabel": "ವಸ್ತುಗಳು",
+    "weightLabel": "ಒಟ್ಟು ತೂಕ",
+    "qty": "ಪ್ರಮಾಣ (ಕೆಜಿ)",
+    "qtyHint": "ಸಲಹೆ: ಸಂಖ್ಯೆಯ ಮೇಲೆ ಒತ್ತಿ ಯಾವುದೇ ಪ್ರಮಾಣ ಟೈಪ್ ಮಾಡಿ, ಉದಾ. 4 ಅಥವಾ 5.5 ಕೆಜಿ.",
+    "steps": [
+      "ಕಾರ್ಟ್",
+      "ವಿವರಗಳು",
+      "ಮುಗಿದಿದೆ"
+    ],
+    "successTextClosed": "ನಾವು ಬೆಳಿಗ್ಗೆ 10 – ರಾತ್ರಿ 8 ರವರೆಗೆ ಆರ್ಡರ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತೇವೆ, ಆದ್ದರಿಂದ ಬೆಳಿಗ್ಗೆ 10 ರ ನಂತರ ತಲುಪಿಸಲಾಗುವುದು.",
+    "successSend": "ನಮಗೆ ಆರ್ಡರ್ ತಲುಪಲು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ Send ಒತ್ತಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+    "lateText": "ಡೆಲಿವರಿ ತಡವಾದರೆ ನಮಗೆ ಕರೆ ಮಾಡಿ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಮಾಡಿ:",
+    "call": "ಕರೆ ಮಾಡಿ"
   }
 };
