@@ -1730,3 +1730,28 @@ html[lang="kn"] .hero h1 {
 .ws {
   padding-top: 8px;
 }
+
+/* Quantity number shown in a clear white box */
+.stepper__value {
+  align-items: center;
+  gap: 6px;
+}
+.stepper__value input {
+  width: 3.6em;
+  height: 32px;
+  padding: 0 4px;
+  text-align: center;
+  color: var(--forest);
+  background: var(--white);
+  border: 1.5px solid transparent;
+  border-bottom: 1.5px solid transparent;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: inset 0 1px 2px rgba(15, 26, 20, 0.12);
+}
+.stepper__value input:focus {
+  background: var(--white);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 138, 31, 0.3);
+}
