@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Freshiez – F logo options</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; font-family: "Outfit", system-ui, sans-serif; background: #fafbf8; color: #0f1a14; }
+  h1 { font-size: 1.6rem; margin: 28px 24px 4px; }
+  p.lead { margin: 0 24px 20px; color: #5f6e65; }
+  .grid { display: grid; gap: 18px; padding: 0 24px 40px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .opt { background: #fff; border: 1px solid #e6ebe7; border-radius: 22px; padding: 22px; }
+  .opt h2 { margin: 0 0 4px; font-size: 1.2rem; }
+  .opt p { margin: 0 0 16px; color: #5f6e65; font-size: .92rem; }
+  .big { width: 140px; height: 140px; display: block; margin: 0 auto 18px; }
+  .row { display: flex; align-items: center; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .lockup { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.7rem; letter-spacing: -.03em; color: #0e3b28; }
+  .lockup b { color: #ff8a1f; font-weight: inherit; }
+  .lockup svg { width: 40px; height: 40px; }
+  .dark { background: #0e3b28; border-radius: 14px; padding: 10px 14px; }
+  .dark .lockup { color: #fff; }
+  .tiny { width: 18px; height: 18px; }
+  .small { width: 28px; height: 28px; }
+</style>
+</head>
+<body>
+<h1>Freshiez — “F” logo options</h1>
+<p class="lead">Each one is shown big, next to the name (light and dark), and at small sizes like a browser tab.</p>
+
+<!-- Reusable symbols -->
+<svg width="0" height="0" style="position:absolute">
+  <!-- 1. Leaf F: the F's top arm is a leaf, the middle arm ends in a fruit -->
+  <symbol id="leafF" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="26" fill="#0e3b28"/>
+    <rect x="27" y="22" width="14" height="58" rx="7" fill="#fff"/>
+    <path d="M30 30C42 15 62 11 80 15C75 32 55 39 34 37Z" fill="#8fd16a"/>
+    <path d="M36 33C50 27 62 22 74 18" stroke="#0e3b28" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <rect x="27" y="47" width="27" height="13" rx="6.5" fill="#fff"/>
+    <circle cx="65" cy="53.5" r="9" fill="#ff8a1f"/>
+    <path d="M65 44.5c0-4 2.5-6.5 6-7-0.2 3.8-2.6 6.4-6 7Z" fill="#8fd16a"/>
+  </symbol>
+
+  <!-- 2. Fruit F: a round fruit (orange) with a leaf, white F inside -->
+  <symbol id="fruitF" viewBox="0 0 100 100">
+    <circle cx="50" cy="55" r="41" fill="#ff8a1f"/>
+    <path d="M50 16C50 8 53 4 57 2" stroke="#7a4a1d" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M53 13C58 1 74 -1 84 4C78 17 64 20 53 13Z" fill="#2f9e44"/>
+    <path d="M38 34h30a6 6 0 0 1 0 12H51v6h13a6 6 0 0 1 0 12H51v10a6.5 6.5 0 0 1-13 0V40a6 6 0 0 1 6-6Z" fill="#fff"/>
+  </symbol>
+
+  <!-- 3. Fast F: forward-leaning F with speed lines (2–3 hr delivery) and a leaf -->
+  <symbol id="fastF" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="50" fill="#e8f5ec"/>
+    <g transform="skewX(-12) translate(10 0)">
+      <rect x="36" y="24" width="14" height="54" rx="7" fill="#0e3b28"/>
+      <rect x="36" y="24" width="36" height="13" rx="6.5" fill="#0e3b28"/>
+      <rect x="36" y="47" width="27" height="12" rx="6" fill="#1b8a47"/>
+    </g>
+    <rect x="12" y="44" width="16" height="5" rx="2.5" fill="#ff8a1f"/>
+    <rect x="8" y="55" width="20" height="5" rx="2.5" fill="#ff8a1f"/>
+    <rect x="14" y="66" width="14" height="5" rx="2.5" fill="#ff8a1f"/>
+    <path d="M70 22C72 12 82 8 90 10C88 20 79 24 70 22Z" fill="#2f9e44"/>
+  </symbol>
+</svg>
+
+<div class="grid">
+  <div class="opt">
+    <h2>1 · Leaf F</h2>
+    <p>Dark green tile. The top of the F is a fresh leaf, and the middle bar ends in an orange fruit.</p>
+    <svg class="big"><use href="#leafF"/></svg>
+    <div class="row">
+      <span class="lockup"><svg><use href="#leafF"/></svg><span>Fresh<b>iez</b></span></span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <span class="dark"><span class="lockup"><svg><use href="#leafF"/></svg><span>Fresh<b>iez</b></span></span></span>
+      <svg class="small"><use href="#leafF"/></svg><svg class="tiny"><use href="#leafF"/></svg>
+    </div>
+  </div>
+
+  <div class="opt">
+    <h2>2 · Fruit F</h2>
+    <p>A round orange fruit with a stem and leaf, and a bold white F inside. Friendly and very “fruit shop”.</p>
+    <svg class="big"><use href="#fruitF"/></svg>
+    <div class="row">
+      <span class="lockup"><svg><use href="#fruitF"/></svg><span>Fresh<b>iez</b></span></span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <span class="dark"><span class="lockup"><svg><use href="#fruitF"/></svg><span>Fresh<b>iez</b></span></span></span>
+      <svg class="small"><use href="#fruitF"/></svg><svg class="tiny"><use href="#fruitF"/></svg>
+    </div>
+  </div>
+
+  <div class="opt">
+    <h2>3 · Fast F</h2>
+    <p>A forward-leaning F with orange speed lines for quick 2–3 hour delivery, plus a small leaf.</p>
+    <svg class="big"><use href="#fastF"/></svg>
+    <div class="row">
+      <span class="lockup"><svg><use href="#fastF"/></svg><span>Fresh<b>iez</b></span></span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <span class="dark"><span class="lockup"><svg><use href="#fastF"/></svg><span>Fresh<b>iez</b></span></span></span>
+      <svg class="small"><use href="#fastF"/></svg><svg class="tiny"><use href="#fastF"/></svg>
+    </div>
+  </div>
+</div>
+</body>
+</html>

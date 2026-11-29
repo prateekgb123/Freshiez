@@ -1,15 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Freshiez">
-  <!-- Freshiez symbol: an apple split into fresh-green and sunny-orange halves (from the Canva concept) -->
+  <!-- Freshiez "Half & Half": fresh orange slice meets dry fruits (almonds + cashew), bold F in the middle -->
   <defs>
-    <clipPath id="fz-apple">
-      <path d="M50 31C41 22 20 22 14 41C8 60 21 87 35 91C42 93 46 89 50 89C54 89 58 93 65 91C79 87 92 60 86 41C80 22 59 22 50 31Z"/>
-    </clipPath>
+    <clipPath id="fz-circle"><circle cx="50" cy="50" r="48"/></clipPath>
+    <g id="fz-almond">
+      <path d="M0-11C7-8 8 5 0 11C-8 5-7-8 0-11Z" fill="#b8733a"/>
+      <path d="M0-7C2-3 2 3 0 7" stroke="#8a5226" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
   </defs>
-  <g clip-path="url(#fz-apple)">
-    <rect x="0" y="0" width="100" height="100" fill="#f7931e"/>
-    <path d="M0 0H50C38 46 64 58 50 100H0Z" fill="#2f9e44"/>
-    <path d="M50 22C38 46 64 58 50 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <g clip-path="url(#fz-circle)">
+    <polygon points="0,0 100,0 0,100" fill="#ff8a1f"/>
+    <polygon points="100,0 100,100 0,100" fill="#7a4a24"/>
+    <g transform="translate(22 22)">
+      <circle r="18" fill="#ffb35c"/>
+      <path d="M0-18V18M-18 0H18M-12.7-12.7L12.7 12.7M12.7-12.7L-12.7 12.7" stroke="#ff8a1f" stroke-width="2"/>
+      <circle r="18" fill="none" stroke="#fff3e2" stroke-width="2.5"/>
+    </g>
+    <use href="#fz-almond" transform="translate(80 72) rotate(-35) scale(1.05)"/>
+    <use href="#fz-almond" transform="translate(86 50) rotate(20) scale(.8)"/>
+    <path transform="translate(66 86) rotate(15) scale(1.1)" d="M-8-6C-12 2-8 11 1 11C7 11 10 7 9 4C8 1 4 2 2 4C-1 6-4 3-2-2C-1-5-4-8-8-6Z" fill="#f0d3a3" stroke="#c99a5c" stroke-width="1.2"/>
+    <path d="M100 0L0 100" stroke="#fff" stroke-width="3"/>
   </g>
-  <path d="M50 31C50 23 51.5 17 55 12" fill="none" stroke="#7a4a1d" stroke-width="4" stroke-linecap="round"/>
-  <path d="M53 19C56 7 70 3 80 6C76 18 64 23 53 19Z" fill="#2f9e44"/>
+  <path d="M38 26h28a6 6 0 0 1 0 12H51v6h13a6 6 0 0 1 0 12H51v12a6.5 6.5 0 0 1-13 0V32a6 6 0 0 1 6-6Z" fill="#fff" stroke="#0e3b28" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M60 14C63 6 72 3 79 6C76 13 67 16 60 14Z" fill="#2f9e44"/>
 </svg>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Freshiez – fruit + dry fruit logo options</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; font-family: "Outfit", system-ui, sans-serif; background: #fafbf8; color: #0f1a14; }
+  h1 { font-size: 1.6rem; margin: 28px 24px 4px; }
+  p.lead { margin: 0 24px 20px; color: #5f6e65; }
+  .grid { display: grid; gap: 18px; padding: 0 24px 40px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .opt { background: #fff; border: 1px solid #e6ebe7; border-radius: 22px; padding: 22px; }
+  .opt h2 { margin: 0 0 4px; font-size: 1.2rem; }
+  .opt p { margin: 0 0 16px; color: #5f6e65; font-size: .92rem; }
+  .big { width: 150px; height: 150px; display: block; margin: 0 auto 18px; }
+  .row { display: flex; align-items: center; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .lockup { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.7rem; letter-spacing: -.03em; color: #0e3b28; }
+  .lockup b { color: #ff8a1f; font-weight: inherit; }
+  .lockup svg { width: 42px; height: 42px; }
+  .dark { background: #0e3b28; border-radius: 14px; padding: 10px 14px; }
+  .dark .lockup { color: #fff; }
+  .tiny { width: 18px; height: 18px; }
+  .small { width: 28px; height: 28px; }
+</style>
+</head>
+<body>
+<h1>Freshiez — fruits + dry fruits logo options</h1>
+<p class="lead">Each mixes fresh fruit and dry fruit with the F. Shown big, next to the name (light and dark), and at browser-tab size.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- small reusable pieces -->
+    <g id="almond">
+      <path d="M0-11C7-8 8 5 0 11C-8 5-7-8 0-11Z" fill="#b8733a"/>
+      <path d="M0-7C2-3 2 3 0 7" stroke="#8a5226" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="apple">
+      <path d="M0-6C-4-11-13-10-14-1C-15 8-8 15-3 15C-1 15 0 14 0 14C0 14 1 15 3 15C8 15 15 8 14-1C13-10 4-11 0-6Z" fill="#e23b3b"/>
+      <path d="M0-6C0-10 1-12 3-14" stroke="#7a4a1d" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M2-11C4-16 10-17 13-15C11-11 6-10 2-11Z" fill="#2f9e44"/>
+      <ellipse cx="-6" cy="-1" rx="2.5" ry="4" fill="#fff" opacity=".35"/>
+    </g>
+    <g id="orange">
+      <circle r="11" fill="#ff8a1f"/>
+      <circle r="7.5" fill="#ffb35c"/>
+      <path d="M0-7V7M-7 0H7M-5-5L5 5M5-5L-5 5" stroke="#ff8a1f" stroke-width="1.3"/>
+    </g>
+    <path id="cashew" d="M-8-6C-12 2-8 11 1 11C7 11 10 7 9 4C8 1 4 2 2 4C-1 6-4 3-2-2C-1-5-4-8-8-6Z" fill="#f0d3a3" stroke="#c99a5c" stroke-width="1.2"/>
+    <g id="grapes" fill="#7b3fa0">
+      <circle cx="-4" cy="-4" r="4"/><circle cx="4" cy="-4" r="4"/><circle cx="0" cy="3" r="4"/>
+      <circle cx="-8" cy="3" r="3.5"/><circle cx="8" cy="3" r="3.5"/><circle cx="-4" cy="9" r="3.5"/><circle cx="4" cy="9" r="3.5"/>
+    </g>
+  </defs>
+
+  <!-- A. Fruit & Nut F: the F's top arm ends in an almond, the middle arm in an apple, a cashew below -->
+  <symbol id="nutF" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="26" fill="#0e3b28"/>
+    <rect x="24" y="18" width="15" height="64" rx="7.5" fill="#fff"/>
+    <rect x="24" y="18" width="40" height="14" rx="7" fill="#fff"/>
+    <rect x="24" y="46" width="28" height="13" rx="6.5" fill="#fff"/>
+    <use href="#almond" transform="translate(75 25) rotate(90) scale(.9)"/>
+    <use href="#apple" transform="translate(66 53) scale(.72)"/>
+    <use href="#cashew" transform="translate(66 76) rotate(-20) scale(.9)"/>
+  </symbol>
+
+  <!-- B. Fresh bowl: a bowl with the F, filled with grapes, apple, almond, orange and cashew -->
+  <symbol id="bowlF" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="49" fill="#fff4e6"/>
+    <use href="#grapes" transform="translate(23 44) scale(.75)"/>
+    <use href="#apple" transform="translate(37 38) scale(.85)"/>
+    <use href="#almond" transform="translate(51 30) rotate(15) scale(.9)"/>
+    <use href="#orange" transform="translate(65 40) scale(.95)"/>
+    <use href="#cashew" transform="translate(79 45) rotate(10) scale(.85)"/>
+    <path d="M12 50H88C88 72 71 86 50 86S12 72 12 50Z" fill="#0e3b28"/>
+    <rect x="12" y="48" width="76" height="5" rx="2.5" fill="#145236"/>
+    <path d="M42 58h17a4 4 0 0 1 0 8H50v3h7a4 4 0 0 1 0 8h-7v2a4 4 0 0 1-8 0V62a4 4 0 0 1 4-4Z" fill="#fff"/>
+  </symbol>
+
+  <!-- C. Half & half: fresh orange slice meets dry fruits, bold F in the middle -->
+  <symbol id="halfF" viewBox="0 0 100 100">
+    <defs><clipPath id="hc"><circle cx="50" cy="50" r="48"/></clipPath></defs>
+    <g clip-path="url(#hc)">
+      <polygon points="0,0 100,0 0,100" fill="#ff8a1f"/>
+      <polygon points="100,0 100,100 0,100" fill="#7a4a24"/>
+      <g transform="translate(22 22)">
+        <circle r="18" fill="#ffb35c"/>
+        <path d="M0-18V18M-18 0H18M-12.7-12.7L12.7 12.7M12.7-12.7L-12.7 12.7" stroke="#ff8a1f" stroke-width="2"/>
+        <circle r="18" fill="none" stroke="#fff3e2" stroke-width="2.5"/>
+      </g>
+      <use href="#almond" transform="translate(80 72) rotate(-35) scale(1.05)"/>
+      <use href="#cashew" transform="translate(66 86) rotate(15) scale(1.1)"/>
+      <use href="#almond" transform="translate(86 50) rotate(20) scale(.8)"/>
+      <path d="M100 0L0 100" stroke="#fff" stroke-width="3"/>
+    </g>
+    <path d="M38 26h28a6 6 0 0 1 0 12H51v6h13a6 6 0 0 1 0 12H51v12a6.5 6.5 0 0 1-13 0V32a6 6 0 0 1 6-6Z" fill="#fff" stroke="#0e3b28" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"/>
+    <path d="M60 14C63 6 72 3 79 6C76 13 67 16 60 14Z" fill="#2f9e44"/>
+  </symbol>
+</svg>
+
+<div class="grid">
+  <div class="opt">
+    <h2>A · Fruit &amp; Nut F</h2>
+    <p>White F on a dark green tile. Its top bar ends in an almond, the middle bar in a red apple, with a cashew below.</p>
+    <svg class="big"><use href="#nutF"/></svg>
+    <div class="row"><span class="lockup"><svg><use href="#nutF"/></svg><span>Fresh<b>iez</b></span></span></div>
+    <div class="row" style="margin-top:12px">
+      <span class="dark"><span class="lockup"><svg><use href="#nutF"/></svg><span>Fresh<b>iez</b></span></span></span>
+      <svg class="small"><use href="#nutF"/></svg><svg class="tiny"><use href="#nutF"/></svg>
+    </div>
+  </div>
+
+  <div class="opt">
+    <h2>B · Fresh Bowl</h2>
+    <p>A green bowl with the F on it, filled with grapes, apple, almond, orange and cashew — everything you sell in one picture.</p>
+    <svg class="big"><use href="#bowlF"/></svg>
+    <div class="row"><span class="lockup"><svg><use href="#bowlF"/></svg><span>Fresh<b>iez</b></span></span></div>
+    <div class="row" style="margin-top:12px">
+      <span class="dark"><span class="lockup"><svg><use href="#bowlF"/></svg><span>Fresh<b>iez</b></span></span></span>
+      <svg class="small"><use href="#bowlF"/></svg><svg class="tiny"><use href="#bowlF"/></svg>
+    </div>
+  </div>
+
+  <div class="opt">
+    <h2>C · Half &amp; Half</h2>
+    <p>A circle split in two: a juicy orange slice (fresh fruit) and almonds &amp; cashew (dry fruit), with a bold F in the middle.</p>
+    <svg class="big"><use href="#halfF"/></svg>
+    <div class="row"><span class="lockup"><svg><use href="#halfF"/></svg><span>Fresh<b>iez</b></span></span></div>
+    <div class="row" style="margin-top:12px">
+      <span class="dark"><span class="lockup"><svg><use href="#halfF"/></svg><span>Fresh<b>iez</b></span></span></span>
+      <svg class="small"><use href="#halfF"/></svg><svg class="tiny"><use href="#halfF"/></svg>
+    </div>
+  </div>
+</div>
+</body>
+</html>
