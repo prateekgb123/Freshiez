@@ -204,7 +204,16 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
               const at = ["cart", "details", "done"].indexOf(view);
               return (
                 <li key={s} className={i < at ? "is-done" : i === at ? "is-on" : ""}>
-                  <span>{i < at ? "✓" : i + 1}</span> {s}
+                  {i === 0 && view === "details" ? (
+                    // Tapping "Cart" goes back to change items / quantities.
+                    <button type="button" className="steps__back" onClick={() => setView("cart")}>
+                      <span>✓</span> {s}
+                    </button>
+                  ) : (
+                    <>
+                      <span>{i < at ? "✓" : i + 1}</span> {s}
+                    </>
+                  )}
                 </li>
               );
             })}
@@ -295,6 +304,25 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
         {view === "details" && (
           <form className="form" onSubmit={submit} noValidate>
             <div className="drawer__body">
+              <div className="order-strip">
+                <div className="order-strip__thumbs" aria-hidden="true">
+                  {lines.slice(0, 3).map(({ p }) => (
+                    <img key={p.id} src={p.image} alt="" width="36" height="36" />
+                  ))}
+                </div>
+                <div className="order-strip__info">
+                  <strong>
+                    {lines.length} {lines.length === 1 ? t.item : t.items}
+                  </strong>
+                  <span>
+                    {lines.reduce((s, l) => s + l.qty, 0)} {t.kg} · {allPriced ? formatPrice(total) : t.toConfirm}
+                  </span>
+                </div>
+                <button type="button" className="order-strip__edit" onClick={() => setView("cart")}>
+                  ✏️ {t.editCart}
+                </button>
+              </div>
+
               <h4 className="form-section">👤 {t.secContact}</h4>
               <Field label={t.name} error={errors.name && t.errors.name}>
                 <input name="name" autoComplete="name" value={form.name} onChange={update("name")} />
