@@ -62,9 +62,8 @@ export const T = {
     "detailsTitle": "Delivery details",
     "name": "Full name",
     "phone": "Mobile number",
-    "addressType": "Deliver to",
+    "addressType": "Address type",
     "home": "Home",
-    "address": "Full address (house / flat no., street, area)",
     "landmark": "Landmark (optional)",
     "pincode": "Pincode",
     "city": "City",
@@ -75,10 +74,11 @@ export const T = {
     "errors": {
       "name": "Please enter your name",
       "phone": "Enter a valid 10-digit mobile number",
-      "address": "Please enter your full address",
       "pincode": "Sorry, we deliver only in Ranebennur city",
       "items": "Please check the items in your cart",
-      "network": "Could not place the order. Please check your internet and try again."
+      "network": "Could not place the order. Please check your internet and try again.",
+      "house": "Please enter flat / house no. or shop name",
+      "area": "Please enter area / street"
     },
     "successTitle": "Your order is successful! 🎉",
     "successText": "It will be delivered to your doorstep within 2–3 hours.",
@@ -100,7 +100,6 @@ export const T = {
     "chatNow": "Chat on WhatsApp",
     "footerTag": "Dry fruits & fresh fruits at wholesale prices, delivered to your door in Ranebennur.",
     "optional": "optional",
-    "locLabel": "Pin your exact location",
     "locUseGps": "Use my current location",
     "locLocating": "Finding your location…",
     "locPick": "Pick on map",
@@ -128,7 +127,17 @@ export const T = {
     "successTextClosed": "We take orders 10 AM – 8 PM, so it will be delivered after 10 AM.",
     "successSend": "Make sure you pressed Send in WhatsApp so we receive your order.",
     "lateText": "If your delivery gets late, call or WhatsApp us:",
-    "call": "Call"
+    "call": "Call",
+    "secContact": "Contact details",
+    "secAddress": "Delivery address",
+    "house": "Flat, House no., Building, Shop name",
+    "housePh": "e.g. #12, Sri Sai Nilaya",
+    "area": "Area, Street, Colony",
+    "areaPh": "e.g. Station Road, Basaveshwar Nagar",
+    "landmarkPh": "e.g. Near Bus Stand",
+    "geo_loading": "Finding your address…",
+    "geo_done": "✅ Address filled from your location. Please check it and add your house / flat no.",
+    "geo_fail": "Couldn't fill the address automatically. Please type it below."
   },
   "kn": {
     "langSwitch": "English",
@@ -192,9 +201,8 @@ export const T = {
     "detailsTitle": "ಡೆಲಿವರಿ ವಿವರಗಳು",
     "name": "ಪೂರ್ಣ ಹೆಸರು",
     "phone": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
-    "addressType": "ಎಲ್ಲಿಗೆ ತಲುಪಿಸಬೇಕು",
+    "addressType": "ವಿಳಾಸದ ಪ್ರಕಾರ",
     "home": "ಮನೆ",
-    "address": "ಪೂರ್ಣ ವಿಳಾಸ (ಮನೆ ಸಂಖ್ಯೆ, ರಸ್ತೆ, ಪ್ರದೇಶ)",
     "landmark": "ಹತ್ತಿರದ ಗುರುತು (ಐಚ್ಛಿಕ)",
     "pincode": "ಪಿನ್‌ಕೋಡ್",
     "city": "ನಗರ",
@@ -205,10 +213,11 @@ export const T = {
     "errors": {
       "name": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ನಮೂದಿಸಿ",
       "phone": "ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
-      "address": "ದಯವಿಟ್ಟು ಪೂರ್ಣ ವಿಳಾಸ ನಮೂದಿಸಿ",
       "pincode": "ಕ್ಷಮಿಸಿ, ನಾವು ರಾಣೇಬೆನ್ನೂರು ನಗರದಲ್ಲಿ ಮಾತ್ರ ತಲುಪಿಸುತ್ತೇವೆ",
       "items": "ದಯವಿಟ್ಟು ಕಾರ್ಟ್‌ನಲ್ಲಿರುವ ವಸ್ತುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
-      "network": "ಆರ್ಡರ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+      "network": "ಆರ್ಡರ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "house": "ಮನೆ / ಫ್ಲಾಟ್ ಸಂಖ್ಯೆ ಅಥವಾ ಅಂಗಡಿ ಹೆಸರು ನಮೂದಿಸಿ",
+      "area": "ಪ್ರದೇಶ / ರಸ್ತೆ ನಮೂದಿಸಿ"
     },
     "successTitle": "ನಿಮ್ಮ ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿದೆ! 🎉",
     "successText": "2–3 ಗಂಟೆಯೊಳಗೆ ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ ತಲುಪಿಸಲಾಗುವುದು.",
@@ -230,7 +239,6 @@ export const T = {
     "chatNow": "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ",
     "footerTag": "ಒಣ ಹಣ್ಣುಗಳು ಮತ್ತು ತಾಜಾ ಹಣ್ಣುಗಳು ಹೋಲ್‌ಸೇಲ್ ಬೆಲೆಯಲ್ಲಿ, ರಾಣೇಬೆನ್ನೂರಿನಲ್ಲಿ ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ.",
     "optional": "ಐಚ್ಛಿಕ",
-    "locLabel": "ನಿಮ್ಮ ಸರಿಯಾದ ಸ್ಥಳವನ್ನು ಗುರುತಿಸಿ",
     "locUseGps": "ನನ್ನ ಈಗಿನ ಸ್ಥಳ ಬಳಸಿ",
     "locLocating": "ನಿಮ್ಮ ಸ್ಥಳ ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
     "locPick": "ನಕ್ಷೆಯಲ್ಲಿ ಆರಿಸಿ",
@@ -258,6 +266,16 @@ export const T = {
     "successTextClosed": "ನಾವು ಬೆಳಿಗ್ಗೆ 10 – ರಾತ್ರಿ 8 ರವರೆಗೆ ಆರ್ಡರ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತೇವೆ, ಆದ್ದರಿಂದ ಬೆಳಿಗ್ಗೆ 10 ರ ನಂತರ ತಲುಪಿಸಲಾಗುವುದು.",
     "successSend": "ನಮಗೆ ಆರ್ಡರ್ ತಲುಪಲು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ Send ಒತ್ತಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
     "lateText": "ಡೆಲಿವರಿ ತಡವಾದರೆ ನಮಗೆ ಕರೆ ಮಾಡಿ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಮಾಡಿ:",
-    "call": "ಕರೆ ಮಾಡಿ"
+    "call": "ಕರೆ ಮಾಡಿ",
+    "secContact": "ಸಂಪರ್ಕ ವಿವರಗಳು",
+    "secAddress": "ಡೆಲಿವರಿ ವಿಳಾಸ",
+    "house": "ಮನೆ / ಫ್ಲಾಟ್ ಸಂಖ್ಯೆ, ಕಟ್ಟಡ, ಅಂಗಡಿ ಹೆಸರು",
+    "housePh": "ಉದಾ. #12, ಶ್ರೀ ಸಾಯಿ ನಿಲಯ",
+    "area": "ಪ್ರದೇಶ, ರಸ್ತೆ, ಬಡಾವಣೆ",
+    "areaPh": "ಉದಾ. ಸ್ಟೇಷನ್ ರಸ್ತೆ, ಬಸವೇಶ್ವರ ನಗರ",
+    "landmarkPh": "ಉದಾ. ಬಸ್ ನಿಲ್ದಾಣದ ಹತ್ತಿರ",
+    "geo_loading": "ನಿಮ್ಮ ವಿಳಾಸ ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+    "geo_done": "✅ ನಿಮ್ಮ ಸ್ಥಳದಿಂದ ವಿಳಾಸ ತುಂಬಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮನೆ / ಫ್ಲಾಟ್ ಸಂಖ್ಯೆ ಸೇರಿಸಿ.",
+    "geo_fail": "ವಿಳಾಸ ತಾನಾಗಿ ತುಂಬಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ."
   }
 };

@@ -1,10 +1,39 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import QtyStepper from "./QtyStepper.jsx";
 import { formatPrice } from "./ProductGrid.jsx";
 import LocationPicker from "./LocationPicker.jsx";
 
-const EMPTY = { name: "", phone: "", addressType: "home", address: "", landmark: "", pincode: "", location: null };
+const EMPTY = {
+  name: "",
+  phone: "",
+  addressType: "home",
+  pincode: "",
+  house: "", // flat / house no., building, shop name
+  area: "", // area, street, colony
+  landmark: "",
+  location: null,
+};
+
+// Turn a map point into address parts using OpenStreetMap (free, no key).
+async function reverseGeocode({ lat, lng }) {
+  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&accept-language=en`;
+  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error("geocode failed");
+  const a = (await res.json()).address || {};
+  const locality = a.neighbourhood || a.suburb || a.quarter || a.residential || a.hamlet || a.village || "";
+  // "SH57" / "NH48" style codes read better as "State Highway 57" etc.
+  const road = String(a.road || "")
+    .replace(/^SH\s?(\d+)$/i, "State Highway $1")
+    .replace(/^NH\s?(\d+)$/i, "National Highway $1");
+  const place = a.amenity || a.shop || a.building || a.tourism || a.office || "";
+  return {
+    house: a.house_number || "",
+    area: [road, locality].filter(Boolean).join(", "),
+    landmark: place ? `Near ${place}` : "",
+    pincode: String(a.postcode || "").replace(/\D/g, "").slice(0, 6),
+  };
+}
 
 // True outside order hours (Indian time), e.g. before 10 AM or after 8 PM.
 export function isClosedNow(hours) {
@@ -21,6 +50,8 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     try {
       const saved = { ...EMPTY, ...JSON.parse(localStorage.getItem("fz-customer")) };
       if (saved.addressType !== "shop") saved.addressType = "home"; // old saved value "office"
+      if (saved.address && !saved.area) saved.area = saved.address; // old single address box
+      delete saved.address;
       return saved;
     } catch {
       return EMPTY;
@@ -29,6 +60,34 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
+  const [geo, setGeo] = useState(""); // "" | loading | done | fail
+  const autoFilled = useRef({}); // values we filled in, so we never overwrite the customer's own typing
+  const geoSeq = useRef(0);
+
+  const fillFromLocation = async (loc) => {
+    if (!loc) return setGeo("");
+    const seq = ++geoSeq.current;
+    setGeo("loading");
+    try {
+      const found = await reverseGeocode(loc);
+      if (seq !== geoSeq.current) return; // a newer pin was placed meanwhile
+      setForm((f) => {
+        const next = { ...f };
+        for (const key of ["pincode", "area", "house", "landmark"]) {
+          const v = found[key];
+          if (v && (!f[key] || f[key] === autoFilled.current[key])) {
+            next[key] = v;
+            autoFilled.current[key] = v;
+          }
+        }
+        return next;
+      });
+      setErrors((er) => ({ ...er, pincode: undefined, area: undefined, house: undefined }));
+      setGeo(found.area || found.pincode ? "done" : "fail");
+    } catch {
+      if (seq === geoSeq.current) setGeo("fail");
+    }
+  };
 
   // Lock page scroll + close on Escape while open.
   useEffect(() => {
@@ -68,7 +127,8 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     const er = {};
     if (form.name.trim().length < 2) er.name = true;
     if (!/^[6-9]\d{9}$/.test(form.phone.replace(/\D/g, ""))) er.phone = true;
-    if (form.address.trim().length < 10) er.address = true;
+    if (form.house.trim().length < 1) er.house = true;
+    if (form.area.trim().length < 3) er.area = true;
     if (!pincodes.includes(form.pincode.trim())) er.pincode = true;
     return er;
   };
@@ -235,6 +295,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
         {view === "details" && (
           <form className="form" onSubmit={submit} noValidate>
             <div className="drawer__body">
+              <h4 className="form-section">👤 {t.secContact}</h4>
               <Field label={t.name} error={errors.name && t.errors.name}>
                 <input name="name" autoComplete="name" value={form.name} onChange={update("name")} />
               </Field>
@@ -254,6 +315,61 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                 </div>
               </Field>
 
+              <h4 className="form-section">📍 {t.secAddress}</h4>
+
+              <div className="field">
+                <LocationPicker
+                  t={t}
+                  value={form.location}
+                  onChange={(location) => {
+                    setForm((f) => ({ ...f, location }));
+                    fillFromLocation(location);
+                  }}
+                />
+                {geo && <p className={`geo-note geo-note--${geo}`}>{t[`geo_${geo}`]}</p>}
+              </div>
+
+              <div className="field-row">
+                <Field label={t.pincode} error={errors.pincode && t.errors.pincode}>
+                  <input
+                    name="pincode"
+                    inputMode="numeric"
+                    maxLength={6}
+                    placeholder={pincodes[0]}
+                    autoComplete="postal-code"
+                    value={form.pincode}
+                    onChange={(e) => update("pincode")({ target: { value: e.target.value.replace(/\D/g, "") } })}
+                  />
+                </Field>
+                <Field label={t.city}>
+                  <input value={city ?? "Ranebennur"} readOnly className="is-readonly" />
+                </Field>
+              </div>
+
+              <Field label={t.house} error={errors.house && t.errors.house}>
+                <input
+                  name="house"
+                  autoComplete="address-line1"
+                  placeholder={t.housePh}
+                  value={form.house}
+                  onChange={update("house")}
+                />
+              </Field>
+
+              <Field label={t.area} error={errors.area && t.errors.area}>
+                <input
+                  name="area"
+                  autoComplete="address-line2"
+                  placeholder={t.areaPh}
+                  value={form.area}
+                  onChange={update("area")}
+                />
+              </Field>
+
+              <Field label={t.landmark}>
+                <input name="landmark" placeholder={t.landmarkPh} value={form.landmark} onChange={update("landmark")} />
+              </Field>
+
               <fieldset className="field">
                 <legend className="field__label">{t.addressType}</legend>
                 <div className="segmented">
@@ -271,48 +387,6 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                   ))}
                 </div>
               </fieldset>
-
-              <Field label={t.address} error={errors.address && t.errors.address}>
-                <textarea
-                  name="address"
-                  rows={3}
-                  autoComplete="street-address"
-                  value={form.address}
-                  onChange={update("address")}
-                />
-              </Field>
-
-              <div className="field">
-                <span className="field__label">
-                  {t.locLabel} <span className="muted">({t.optional})</span>
-                </span>
-                <LocationPicker
-                  t={t}
-                  value={form.location}
-                  onChange={(location) => setForm((f) => ({ ...f, location }))}
-                />
-              </div>
-
-              <Field label={t.landmark}>
-                <input name="landmark" value={form.landmark} onChange={update("landmark")} />
-              </Field>
-
-              <div className="field-row">
-                <Field label={t.city}>
-                  <input value={city ?? "Ranebennur"} readOnly className="is-readonly" />
-                </Field>
-                <Field label={t.pincode} error={errors.pincode && t.errors.pincode}>
-                  <input
-                    name="pincode"
-                    inputMode="numeric"
-                    maxLength={6}
-                    placeholder={pincodes[0]}
-                    autoComplete="postal-code"
-                    value={form.pincode}
-                    onChange={(e) => update("pincode")({ target: { value: e.target.value.replace(/\D/g, "") } })}
-                  />
-                </Field>
-              </div>
 
               {isClosedNow(config?.orderHours) && <p className="notice notice--info">🕙 {t.closedNote}</p>}
               <p className="notice">💵 {t.payNote}</p>

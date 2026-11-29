@@ -57,7 +57,9 @@ app.post("/api/orders", (req, res) => {
   // --- customer ---
   const name = String(customer?.name || "").trim();
   const phone = String(customer?.phone || "").replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
-  const address = String(customer?.address || "").trim();
+  // Address parts (like Flipkart/Amazon): house/flat/shop + area/street.
+  const house = String(customer?.house || "").trim();
+  const area = String(customer?.area || customer?.address || "").trim();
   const landmark = String(customer?.landmark || "").trim();
   const pincode = String(customer?.pincode || "").trim();
   const addressType = customer?.addressType === "shop" ? "Shop" : "Home";
@@ -72,7 +74,8 @@ app.post("/api/orders", (req, res) => {
 
   if (name.length < 2) errors.name = "name";
   if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = "phone";
-  if (address.length < 10) errors.address = "address";
+  if (house.length < 1) errors.house = "house";
+  if (area.length < 3) errors.area = "area";
   if (!DELIVERY.pincodes.includes(pincode)) errors.pincode = "pincode";
 
   // --- items (prices always taken from the server, never the browser) ---
@@ -123,7 +126,9 @@ app.post("/api/orders", (req, res) => {
     `*Customer*`,
     `Name: ${name}`,
     `Phone: ${phone}`,
-    `Deliver to (${addressType}): ${address}`,
+    `Deliver to (${addressType}):`,
+    `${house}`,
+    `${area}`,
     landmark ? `Landmark: ${landmark}` : null,
     `${DELIVERY.city} – ${pincode}`,
     mapLink ? `📍 Location on map: ${mapLink}` : `📍 Location on map: not shared`,

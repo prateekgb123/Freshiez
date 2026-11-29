@@ -1755,3 +1755,43 @@ html[lang="kn"] .hero h1 {
   border-color: var(--orange);
   box-shadow: 0 0 0 3px rgba(255, 138, 31, 0.3);
 }
+
+/* Address form sections (Flipkart / Amazon style) */
+.form-section {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--forest);
+  margin: 6px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.form-section ~ .form-section {
+  margin-top: 22px;
+}
+.loc__actions .btn--soft {
+  min-height: 50px;
+  border: 1.5px dashed #9fd3b0;
+  font-weight: 700;
+  color: var(--forest);
+}
+.geo-note {
+  font-size: 0.85rem;
+  border-radius: var(--r-sm);
+  padding: 8px 12px;
+}
+.geo-note--loading {
+  background: #eef6ff;
+  color: #1f4f86;
+}
+.geo-note--done {
+  background: var(--leaf);
+  color: var(--green-dark);
+  font-weight: 600;
+}
+.geo-note--fail {
+  background: var(--cream);
+  color: #9a5200;
+}
+.field input::placeholder {
+  color: #a3ada7;
+}
