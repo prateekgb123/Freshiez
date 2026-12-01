@@ -2416,6 +2416,9 @@ html[lang="kn"] .checkout-row__total span {
   line-height: 1.4;
   color: #d9c5b3;
 }
+.info-pop__top {
+  display: none;
+}
 @media (max-width: 599px) {
   .info-btn {
     left: 6px;
@@ -2424,22 +2427,40 @@ html[lang="kn"] .checkout-row__total span {
     padding: 3px 8px 3px 6px;
     font-size: 0.66rem;
   }
-  .info-pop {
-    gap: 5px;
-    padding: 10px 10px 38px;
+  /* On phones the details open as a small card above the cart bar */
+  .info-pop.is-open {
+    position: fixed;
+    inset: auto 10px calc(84px + env(safe-area-inset-bottom)) 10px;
+    z-index: 55;
+    max-width: 460px;
+    margin: 0 auto;
+    gap: 8px;
+    padding: 14px 16px 16px;
+    border-radius: 18px;
+    background: #2b190d;
+    box-shadow: 0 -6px 30px rgba(20, 12, 6, 0.35), 0 0 0 1px rgba(255, 176, 102, 0.25);
   }
-  .info-pop__shape {
-    font-size: 0.7rem;
-    padding: 2px 8px;
+  .info-pop__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
-  .info-pop__use {
-    font-size: 0.72rem;
+  .info-pop__name {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
   }
-  .info-pop__use b {
-    font-size: 0.82rem;
-  }
-  .info-pop__note {
-    padding-top: 5px;
-    font-size: 0.64rem;
+  .info-pop__close {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
   }
 }

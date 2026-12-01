@@ -27,7 +27,7 @@ function InfoPop({ p, t, lang }) {
   // Close when tapping anywhere else.
   useEffect(() => {
     if (!open) return;
-    const away = (e) => !box.current?.parentElement?.contains(e.target) && setOpen(false);
+    const away = (e) => !box.current?.contains(e.target) && !box.current?.previousElementSibling?.contains(e.target) && setOpen(false);
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
@@ -43,6 +43,12 @@ function InfoPop({ p, t, lang }) {
         <span>{t.guideWhat}</span>
       </button>
       <div ref={box} className={`info-pop ${open ? "is-open" : ""}`} role="note">
+        <div className="info-pop__top">
+          <strong className="info-pop__name">{kn ? p.nameKn : p.name}</strong>
+          <button type="button" className="info-pop__close" onClick={() => setOpen(false)} aria-label="Close">
+            <X size={16} strokeWidth={2.6} />
+          </button>
+        </div>
         <span className="info-pop__shape">{kn ? p.guide.shapeKn : p.guide.shape}</span>
         <p className="info-pop__use">
           {t.guideBestFor}: <b>{kn ? p.guide.useKn : p.guide.use}</b>
