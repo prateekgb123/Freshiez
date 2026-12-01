@@ -2124,3 +2124,357 @@ html[lang="kn"] .checkout-row__total span {
     margin-bottom: 8px;
   }
 }
+
+/* =====================================================
+   Phones: compact, easy-to-scan layout
+   ===================================================== */
+@media (max-width: 599px) {
+  body {
+    font-size: 15px;
+  }
+  .field input,
+  .field textarea,
+  .stepper__value input {
+    font-size: 16px; /* keeps iPhone from zooming into fields */
+  }
+  section {
+    padding: 32px 0;
+  }
+  .section-head {
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: 1.45rem;
+  }
+  .eyebrow {
+    margin-bottom: 6px;
+    font-size: 0.66rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 14px 0 28px;
+  }
+  .hero__inner {
+    gap: 20px;
+  }
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    justify-content: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 5px 6px;
+    border-radius: 10px;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .chip .ico,
+  .chip .dot {
+    width: 12px;
+    height: 12px;
+  }
+  .chip .dot {
+    width: 7px;
+    height: 7px;
+  }
+  .hero h1 {
+    font-size: clamp(1.65rem, 8vw, 2.1rem);
+  }
+  html[lang="kn"] .hero h1 {
+    font-size: clamp(1.4rem, 6.6vw, 1.8rem);
+  }
+  .hero__sub {
+    margin-top: 8px;
+    font-size: 0.98rem;
+  }
+  .hero__lead {
+    margin-top: 6px;
+    font-size: 0.88rem;
+  }
+  .hero__cta {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .hero__cta .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+  .stats {
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .stat {
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+  .stat dt {
+    font-size: 0.6rem;
+  }
+  html[lang="kn"] .stat dt {
+    font-size: 0.68rem;
+  }
+  .stat strong {
+    font-size: 1.1rem;
+  }
+  .stat dd span {
+    font-size: 0.7rem;
+  }
+  .hero__area {
+    margin-top: 12px;
+    font-size: 0.82rem;
+  }
+  .bento {
+    aspect-ratio: 16 / 10;
+    gap: 6px;
+  }
+  .bento img {
+    border-radius: 14px;
+  }
+  .bento__badge {
+    left: 8px;
+    bottom: 8px;
+    width: 60px;
+    height: 60px;
+    border-width: 3px;
+  }
+  .bento__badge strong {
+    font-size: 1.05rem;
+  }
+  .bento__badge span {
+    font-size: 0.6rem;
+  }
+  .bento__tag {
+    top: 6px;
+    right: 6px;
+    padding: 3px 8px;
+    font-size: 0.68rem;
+  }
+
+  /* How to order */
+  .how {
+    padding-bottom: 12px;
+  }
+  .how__list {
+    gap: 8px;
+  }
+  .how__item {
+    padding: 12px;
+    column-gap: 12px;
+    border-radius: 14px;
+  }
+  .how__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .how__icon svg {
+    width: 19px;
+    height: 19px;
+  }
+  .how__item h3 {
+    font-size: 0.95rem;
+  }
+  .how__item p {
+    font-size: 0.82rem;
+  }
+
+  /* Wholesale */
+  .ws {
+    padding-top: 12px;
+  }
+  .ws__box {
+    gap: 16px;
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+  .ws__text h2 {
+    font-size: 1.4rem;
+  }
+  .ws__text p {
+    margin-top: 6px;
+    font-size: 0.88rem;
+  }
+  .ws__points {
+    gap: 6px;
+  }
+  .ws__points li {
+    gap: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    border-radius: 12px;
+  }
+  .ws__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .ws__icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Product shelves + cards */
+  .shelf__head {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .shelf__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .shelf__icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .shelf__head p {
+    font-size: 0.85rem;
+  }
+  .grid {
+    gap: 8px;
+  }
+  .card {
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .card__img {
+    border-radius: 10px;
+  }
+  .tag {
+    top: 6px;
+    left: 6px;
+    padding: 2px 7px;
+    font-size: 0.64rem;
+  }
+  .card__body {
+    padding: 8px 3px 3px;
+  }
+  .card__name {
+    font-size: 0.95rem;
+  }
+  .card__sub {
+    font-size: 0.74rem;
+  }
+  .card__desc {
+    font-size: 0.74rem;
+  }
+  .card__price {
+    margin-top: 6px;
+    font-size: 0.78rem;
+  }
+  .card__price strong {
+    font-size: 1.12rem;
+  }
+  .card__action {
+    padding-top: 8px;
+  }
+  .card__action .btn {
+    min-height: 40px;
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 0.84rem;
+    border-radius: 10px;
+  }
+  .card .stepper {
+    min-height: 40px;
+  }
+  .card .stepper__btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Visit */
+  .visit__card {
+    gap: 14px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .visit__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .visit__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .visit__row {
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+  .visit__row h3 {
+    font-size: 0.95rem;
+  }
+  .visit__actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .visit__actions .btn {
+    min-height: 44px;
+    padding: 8px;
+    font-size: 0.86rem;
+  }
+  .visit__map,
+  .visit__map iframe {
+    min-height: 220px;
+    border-radius: 18px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 32px 0 20px;
+    font-size: 0.86rem;
+  }
+  .footer__grid {
+    gap: 22px;
+  }
+  .footer__bottom {
+    margin-top: 22px;
+  }
+
+  /* Bottom cart bar */
+  .cart-spacer {
+    height: 76px;
+  }
+  .cart-bar {
+    left: 8px;
+    right: 8px;
+    gap: 10px;
+    padding: 6px 6px 6px 10px;
+    border-radius: 16px;
+  }
+  .cart-bar__icon {
+    width: 38px;
+    height: 38px;
+  }
+  .cart-bar__info strong {
+    font-size: 0.92rem;
+  }
+  .cart-bar__info small {
+    font-size: 0.74rem;
+  }
+  .cart-bar__cta {
+    min-height: 42px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 359px) {
+  .chip {
+    font-size: 0.62rem;
+    padding: 4px;
+  }
+  .chip .ico {
+    display: none;
+  }
+}
