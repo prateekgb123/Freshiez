@@ -1,4 +1,5 @@
-import { Tag, Nut, Apple, Sprout, Plus, HelpCircle, ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Tag, Nut, Apple, Sprout, Plus, Info, X } from "lucide-react";
 import QtyStepper from "./QtyStepper.jsx";
 import { qtyLabel } from "../timing.js";
 
@@ -18,6 +19,40 @@ export function rateFor(product, kg) {
   return rate;
 }
 
+// Small "What is this?" popup on the photo: shows on hover (laptop) or tap (phone).
+function InfoPop({ p, t, lang }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  const kn = lang === "kn";
+  // Close when tapping anywhere else.
+  useEffect(() => {
+    if (!open) return;
+    const away = (e) => !box.current?.parentElement?.contains(e.target) && setOpen(false);
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+  return (
+    <>
+      <button
+        type="button"
+        className={`info-btn ${open ? "is-open" : ""}`}
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {open ? <X size={14} strokeWidth={2.6} /> : <Info size={14} strokeWidth={2.6} />}
+        <span>{t.guideWhat}</span>
+      </button>
+      <div ref={box} className={`info-pop ${open ? "is-open" : ""}`} role="note">
+        <span className="info-pop__shape">{kn ? p.guide.shapeKn : p.guide.shape}</span>
+        <p className="info-pop__use">
+          {t.guideBestFor}: <b>{kn ? p.guide.useKn : p.guide.use}</b>
+        </p>
+        <p className="info-pop__note">{t.guideText}</p>
+      </div>
+    </>
+  );
+}
+
 function ProductCard({ p, t, lang, qty, q, setQty }) {
   // One language per page: English page shows English (with the local name
   // written in English letters), Kannada page shows only Kannada.
@@ -29,6 +64,7 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
     <article className={`card ${outOfStock ? "card--out" : ""}`} id={`p-${p.id}`}>
       <div className="card__img">
         <img src={p.image} alt={name} loading="lazy" decoding="async" width="600" height="600" />
+        {p.guide && <InfoPop p={p} t={t} lang={lang} />}
         {outOfStock ? (
           <span className="tag tag--out">{t.outOfStock}</span>
         ) : (
@@ -103,59 +139,7 @@ function ComingSoonCard({ t, lang, items }) {
   );
 }
 
-// "Which cashew should I buy?" — compares the cashew types in simple words.
-function CashewGuide({ t, lang, products }) {
-  const items = products.filter((p) => p.guide);
-  if (items.length < 2) return null;
-  const kn = lang === "kn";
-  const show = (id) => {
-    const el = document.getElementById(`p-${id}`);
-    if (!el) return;
-    el.scrollIntoView({ block: "center" });
-    el.classList.add("card--flash");
-    setTimeout(() => el.classList.remove("card--flash"), 1600);
-  };
-  return (
-    <div className="guide">
-      <div className="guide__head">
-        <span className="guide__icon" aria-hidden="true">
-          <HelpCircle size={20} />
-        </span>
-        <div>
-          <h3>{t.guideTitle}</h3>
-          <p>{t.guideText}</p>
-        </div>
-      </div>
-      <ol className="guide__list">
-        {items.map((p) => (
-          <li key={p.id}>
-            <button type="button" className="guide__item" onClick={() => show(p.id)}>
-              <img src={p.image} alt="" width="56" height="56" loading="lazy" decoding="async" />
-              <span className="guide__info">
-                <strong>{kn ? p.nameKn : p.name}</strong>
-                <span className="guide__shape">{kn ? p.guide.shapeKn : p.guide.shape}</span>
-                <span className="guide__use">
-                  {t.guideBestFor}: <b>{kn ? p.guide.useKn : p.guide.use}</b>
-                </span>
-              </span>
-              <span className="guide__price">
-                {p.pricePerKg != null && (
-                  <>
-                    <b>{formatPrice(p.pricePerKg)}</b>
-                    <small>{t.perKg}</small>
-                  </>
-                )}
-                <ChevronDown className="guide__go" aria-label={t.guideTap} />
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-function Section({ id, icon, title, text, children, tone, intro }) {
+function Section({ id, icon, title, text, children, tone }) {
   return (
     <section className={`shelf shelf--${tone}`} id={id}>
       <div className="container">
@@ -170,7 +154,6 @@ function Section({ id, icon, title, text, children, tone, intro }) {
             <p className="muted">{text}</p>
           </div>
         </div>
-        {intro}
         <div className="grid">{children}</div>
       </div>
     </section>
@@ -198,7 +181,6 @@ export default function ProductSections({ t, lang, config, loadError, cart, q, s
         icon={<Nut size={26} />}
         title={t.dryTitle}
         text={t.dryText}
-        intro={config && <CashewGuide t={t} lang={lang} products={products} />}
       >
         {config ? cards("dry") : !loadError && skeletons(4)}
       </Section>

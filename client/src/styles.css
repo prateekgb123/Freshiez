@@ -2331,149 +2331,115 @@ html[lang="kn"] .checkout-row__total span {
 }
 
 
-/* ---------- "Which cashew should I buy?" guide ---------- */
-.guide {
-  margin-bottom: 18px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--white);
-}
-.guide__head {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.guide__icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 10px;
-  background: var(--tint);
-  color: var(--orange);
-}
-.guide__head h3 {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--cocoa);
-}
-.guide__head p {
-  margin-top: 2px;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-.guide__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-@media (min-width: 720px) {
-  .guide__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1080px) {
-  .guide {
-    padding: 18px;
-  }
-  .guide__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-}
-.guide__item {
-  width: 100%;
-  height: 100%;
-  display: flex;
+/* ---------- "What is this?" popup on cashew photos ---------- */
+.info-btn {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--bg);
-  text-align: left;
-  color: var(--ink);
-}
-.guide__item:hover {
-  border-color: var(--orange);
-  background: var(--cream);
-}
-.guide__item img {
-  width: 52px;
-  height: 52px;
-  flex: none;
-  object-fit: cover;
-  border-radius: 10px;
-  background: var(--tint);
-}
-.guide__info {
-  display: grid;
-  gap: 2px;
-  flex: 1;
-  min-width: 0;
-  line-height: 1.25;
-}
-.guide__info strong {
-  font-family: var(--display);
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-.guide__shape {
-  justify-self: start;
-  padding: 1px 7px;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 10px 4px 7px;
+  border: 0;
   border-radius: 999px;
-  background: var(--tint);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--orange-dark);
-}
-.guide__use {
-  font-size: 0.74rem;
-  color: var(--muted);
-}
-.guide__use b {
-  font-weight: 600;
-  color: var(--ink);
-}
-.guide__price {
-  display: grid;
-  justify-items: end;
-  flex: none;
-  line-height: 1.1;
-}
-.guide__price b {
-  font-family: var(--display);
-  font-size: 0.95rem;
-  font-weight: 800;
+  background: rgba(255, 255, 255, 0.95);
   color: var(--cocoa);
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(36, 23, 14, 0.18);
 }
-.guide__price small {
-  font-size: 0.66rem;
-  color: var(--muted);
-}
-.guide__go {
-  width: 16px;
-  height: 16px;
-  margin-top: 4px;
+.info-btn svg {
   color: var(--orange);
 }
-/* the card the customer jumped to */
-.card--flash {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(232, 113, 14, 0.25);
+.info-btn.is-open {
+  background: var(--orange);
+  color: var(--white);
+}
+.info-btn.is-open svg {
+  color: var(--white);
+}
+.info-pop {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 14px 44px;
+  background: rgba(43, 25, 13, 0.92);
+  color: #f6e8da;
+  text-align: left;
+}
+.info-pop.is-open {
+  display: flex;
+}
+@media (hover: hover) {
+  .card__img:hover .info-pop {
+    display: flex;
+  }
+  .card__img:hover .info-btn {
+    background: var(--orange);
+    color: var(--white);
+  }
+  .card__img:hover .info-btn svg {
+    color: var(--white);
+  }
+}
+.info-pop__shape {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.info-pop__use {
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+.info-pop__use b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.info-pop__note {
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #d9c5b3;
 }
 @media (max-width: 599px) {
-  .guide {
-    margin-bottom: 14px;
-    padding: 12px 10px;
+  .info-btn {
+    left: 6px;
+    bottom: 6px;
+    min-height: 28px;
+    padding: 3px 8px 3px 6px;
+    font-size: 0.66rem;
   }
-  .guide__item img {
-    width: 46px;
-    height: 46px;
+  .info-pop {
+    gap: 5px;
+    padding: 10px 10px 38px;
+  }
+  .info-pop__shape {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+  }
+  .info-pop__use {
+    font-size: 0.72rem;
+  }
+  .info-pop__use b {
+    font-size: 0.82rem;
+  }
+  .info-pop__note {
+    padding-top: 5px;
+    font-size: 0.64rem;
   }
 }
