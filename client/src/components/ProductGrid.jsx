@@ -1,4 +1,4 @@
-import { Tag, Nut, Apple, Sprout, Plus } from "lucide-react";
+import { Tag, Nut, Apple, Sprout, Plus, HelpCircle, ChevronDown } from "lucide-react";
 import QtyStepper from "./QtyStepper.jsx";
 import { qtyLabel } from "../timing.js";
 
@@ -26,7 +26,7 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
   const outOfStock = p.inStock === false;
   const bulk = [...(p.bulk || [])].sort((a, b) => a.minKg - b.minKg);
   return (
-    <article className={`card ${outOfStock ? "card--out" : ""}`}>
+    <article className={`card ${outOfStock ? "card--out" : ""}`} id={`p-${p.id}`}>
       <div className="card__img">
         <img src={p.image} alt={name} loading="lazy" decoding="async" width="600" height="600" />
         {outOfStock ? (
@@ -103,7 +103,59 @@ function ComingSoonCard({ t, lang, items }) {
   );
 }
 
-function Section({ id, icon, title, text, children, tone }) {
+// "Which cashew should I buy?" — compares the cashew types in simple words.
+function CashewGuide({ t, lang, products }) {
+  const items = products.filter((p) => p.guide);
+  if (items.length < 2) return null;
+  const kn = lang === "kn";
+  const show = (id) => {
+    const el = document.getElementById(`p-${id}`);
+    if (!el) return;
+    el.scrollIntoView({ block: "center" });
+    el.classList.add("card--flash");
+    setTimeout(() => el.classList.remove("card--flash"), 1600);
+  };
+  return (
+    <div className="guide">
+      <div className="guide__head">
+        <span className="guide__icon" aria-hidden="true">
+          <HelpCircle size={20} />
+        </span>
+        <div>
+          <h3>{t.guideTitle}</h3>
+          <p>{t.guideText}</p>
+        </div>
+      </div>
+      <ol className="guide__list">
+        {items.map((p) => (
+          <li key={p.id}>
+            <button type="button" className="guide__item" onClick={() => show(p.id)}>
+              <img src={p.image} alt="" width="56" height="56" loading="lazy" decoding="async" />
+              <span className="guide__info">
+                <strong>{kn ? p.nameKn : p.name}</strong>
+                <span className="guide__shape">{kn ? p.guide.shapeKn : p.guide.shape}</span>
+                <span className="guide__use">
+                  {t.guideBestFor}: <b>{kn ? p.guide.useKn : p.guide.use}</b>
+                </span>
+              </span>
+              <span className="guide__price">
+                {p.pricePerKg != null && (
+                  <>
+                    <b>{formatPrice(p.pricePerKg)}</b>
+                    <small>{t.perKg}</small>
+                  </>
+                )}
+                <ChevronDown className="guide__go" aria-label={t.guideTap} />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Section({ id, icon, title, text, children, tone, intro }) {
   return (
     <section className={`shelf shelf--${tone}`} id={id}>
       <div className="container">
@@ -118,6 +170,7 @@ function Section({ id, icon, title, text, children, tone }) {
             <p className="muted">{text}</p>
           </div>
         </div>
+        {intro}
         <div className="grid">{children}</div>
       </div>
     </section>
@@ -139,7 +192,14 @@ export default function ProductSections({ t, lang, config, loadError, cart, q, s
           <p className="notice notice--error">{t.errors.network}</p>
         </div>
       )}
-      <Section id="dry-fruits" tone="dry" icon={<Nut size={26} />} title={t.dryTitle} text={t.dryText}>
+      <Section
+        id="dry-fruits"
+        tone="dry"
+        icon={<Nut size={26} />}
+        title={t.dryTitle}
+        text={t.dryText}
+        intro={config && <CashewGuide t={t} lang={lang} products={products} />}
+      >
         {config ? cards("dry") : !loadError && skeletons(4)}
       </Section>
       <Section id="fresh-fruits" tone="fresh" icon={<Apple size={26} />} title={t.freshTitle} text={t.freshText}>

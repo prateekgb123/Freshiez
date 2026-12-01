@@ -95,11 +95,13 @@ export const PRODUCTS = [
     name: "A240 Cashew",
     nameKn: "A240 ಗೋಡಂಬಿ",
     local: "A240 Godambi",
-    desc: "Big, whole premium cashews — best for gifting and festivals.",
-    descKn: "ದೊಡ್ಡ ಗಾತ್ರದ ಸಂಪೂರ್ಣ ಉತ್ತಮ ಗೋಡಂಬಿ — ಉಡುಗೊರೆ ಮತ್ತು ಹಬ್ಬಗಳಿಗೆ ಉತ್ತಮ.",
+    desc: "The biggest whole cashews. Looks rich — best for gifting, festivals and guests.",
+    descKn: "ಅತಿ ದೊಡ್ಡ ಸಂಪೂರ್ಣ ಗೋಡಂಬಿ. ನೋಡಲು ಶ್ರೀಮಂತ — ಉಡುಗೊರೆ, ಹಬ್ಬ ಮತ್ತು ಅತಿಥಿಗಳಿಗೆ ಉತ್ತಮ.",
     pricePerKg: 1025,
     inStock: true,
     bulk: [],
+    // Shown in the "Which cashew should I buy?" guide
+    guide: {shape: "Whole · Biggest", shapeKn: "ಸಂಪೂರ್ಣ · ಅತಿ ದೊಡ್ಡದು", use: "Gifting, festivals, guests", useKn: "ಉಡುಗೊರೆ, ಹಬ್ಬ, ಅತಿಥಿಗಳು"},
     image: "/img/cashew-a240.webp",
   },
   {
@@ -108,11 +110,13 @@ export const PRODUCTS = [
     name: "W320 Cashew",
     nameKn: "W320 ಗೋಡಂಬಿ",
     local: "W320 Godambi",
-    desc: "Whole cashews, medium size — the most popular everyday choice.",
-    descKn: "ಮಧ್ಯಮ ಗಾತ್ರದ ಸಂಪೂರ್ಣ ಗೋಡಂಬಿ — ದಿನನಿತ್ಯ ಬಳಕೆಗೆ ಹೆಚ್ಚು ಜನಪ್ರಿಯ.",
+    desc: "Whole cashews, medium size. Same taste, a little cheaper — best for eating daily.",
+    descKn: "ಮಧ್ಯಮ ಗಾತ್ರದ ಸಂಪೂರ್ಣ ಗೋಡಂಬಿ. ಅದೇ ರುಚಿ, ಸ್ವಲ್ಪ ಕಡಿಮೆ ಬೆಲೆ — ದಿನನಿತ್ಯ ತಿನ್ನಲು ಉತ್ತಮ.",
     pricePerKg: 960,
     inStock: true,
     bulk: [],
+    // Shown in the "Which cashew should I buy?" guide
+    guide: {shape: "Whole · Medium", shapeKn: "ಸಂಪೂರ್ಣ · ಮಧ್ಯಮ", use: "Daily eating, snacks", useKn: "ದಿನನಿತ್ಯ ತಿನ್ನಲು, ತಿಂಡಿ"},
     image: "/img/cashew-w320.webp",
   },
   {
@@ -121,11 +125,13 @@ export const PRODUCTS = [
     name: "Two Piece Cashew",
     nameKn: "ಎರಡು ಪೀಸ್ ಗೋಡಂಬಿ",
     local: "Two Piece Godambi",
-    desc: "Cashews split into two halves — great for sweets, payasa and cooking.",
-    descKn: "ಎರಡು ಹೋಳು ಮಾಡಿದ ಗೋಡಂಬಿ — ಸಿಹಿ, ಪಾಯಸ ಮತ್ತು ಅಡುಗೆಗೆ ಉತ್ತಮ.",
+    desc: "Each cashew split into 2 halves. Same taste, lower price — best for sweets and payasa.",
+    descKn: "ಪ್ರತಿ ಗೋಡಂಬಿ 2 ಹೋಳು. ಅದೇ ರುಚಿ, ಕಡಿಮೆ ಬೆಲೆ — ಸಿಹಿತಿಂಡಿ ಮತ್ತು ಪಾಯಸಕ್ಕೆ ಉತ್ತಮ.",
     pricePerKg: 900,
     inStock: true,
     bulk: [],
+    // Shown in the "Which cashew should I buy?" guide
+    guide: {shape: "Split in 2 halves", shapeKn: "2 ಹೋಳು", use: "Sweets, payasa, kheer", useKn: "ಸಿಹಿತಿಂಡಿ, ಪಾಯಸ"},
     image: "/img/cashew-two-piece.webp",
   },
   {
@@ -134,11 +140,13 @@ export const PRODUCTS = [
     name: "Four Piece Cashew",
     nameKn: "ನಾಲ್ಕು ಪೀಸ್ ಗೋಡಂಬಿ",
     local: "Four Piece Godambi",
-    desc: "Cashew pieces (quarters) — budget-friendly for cooking and baking.",
-    descKn: "ನಾಲ್ಕು ಹೋಳು ಗೋಡಂಬಿ ತುಂಡುಗಳು — ಅಡುಗೆ ಮತ್ತು ಬೇಕರಿಗೆ ಕಡಿಮೆ ಬೆಲೆ.",
+    desc: "Cashews broken into small pieces. Lowest price — best for cooking: upma, curry, biryani.",
+    descKn: "ಸಣ್ಣ ತುಂಡುಗಳಾಗಿ ಒಡೆದ ಗೋಡಂಬಿ. ಅತಿ ಕಡಿಮೆ ಬೆಲೆ — ಅಡುಗೆಗೆ: ಉಪ್ಪಿಟ್ಟು, ಪಲ್ಯ, ಬಿರಿಯಾನಿ.",
     pricePerKg: 865,
     inStock: true,
     bulk: [],
+    // Shown in the "Which cashew should I buy?" guide
+    guide: {shape: "Small pieces", shapeKn: "ಸಣ್ಣ ತುಂಡುಗಳು", use: "Cooking: upma, curry, biryani", useKn: "ಅಡುಗೆ: ಉಪ್ಪಿಟ್ಟು, ಪಲ್ಯ, ಬಿರಿಯಾನಿ"},
     image: "/img/cashew-four-piece.webp",
   },
   {

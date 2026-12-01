@@ -172,7 +172,11 @@ export const T = {
     "state": "State",
     "sentTitle": "Opening WhatsApp…",
     "sentText": "Press Send ➤ in WhatsApp to place your order. We'll confirm on WhatsApp.",
-    "sentAgain": "WhatsApp didn't open? Tap here"
+    "sentAgain": "WhatsApp didn't open? Tap here",
+    "guideTitle": "Which cashew should I buy?",
+    "guideText": "All are the same cashew — only the size and shape are different. Smaller pieces cost less.",
+    "guideBestFor": "Best for",
+    "guideTap": "Tap to see"
   },
   "kn": {
     "langSwitch": "English",
@@ -346,6 +350,10 @@ export const T = {
     "state": "ರಾಜ್ಯ",
     "sentTitle": "ವಾಟ್ಸಾಪ್ ತೆರೆಯುತ್ತಿದೆ…",
     "sentText": "ಆರ್ಡರ್ ಮಾಡಲು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸು ➤ ಒತ್ತಿ. ನಾವು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ದೃಢೀಕರಿಸುತ್ತೇವೆ.",
-    "sentAgain": "ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಿಲ್ಲವೇ? ಇಲ್ಲಿ ಒತ್ತಿ"
+    "sentAgain": "ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಿಲ್ಲವೇ? ಇಲ್ಲಿ ಒತ್ತಿ",
+    "guideTitle": "ಯಾವ ಗೋಡಂಬಿ ಖರೀದಿಸಬೇಕು?",
+    "guideText": "ಎಲ್ಲವೂ ಒಂದೇ ಗೋಡಂಬಿ — ಗಾತ್ರ ಮತ್ತು ಆಕಾರ ಮಾತ್ರ ಬೇರೆ. ಚಿಕ್ಕ ತುಂಡುಗಳು ಕಡಿಮೆ ಬೆಲೆ.",
+    "guideBestFor": "ಇದಕ್ಕೆ ಉತ್ತಮ",
+    "guideTap": "ನೋಡಲು ಒತ್ತಿ"
   }
 };
