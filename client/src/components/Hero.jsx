@@ -1,4 +1,4 @@
-import { Ban, Clock, MapPin, Weight, ShoppingBasket, ClipboardPen, MessageCircle, ChevronRight } from "lucide-react";
+import { Ban, Clock, MapPin, Weight, ShoppingBasket, ClipboardPen, MessageCircle } from "lucide-react";
 
 const STEP_ICONS = [ShoppingBasket, ClipboardPen, MessageCircle];
 
@@ -40,13 +40,10 @@ export default function Hero({ t, config, lang }) {
                 return (
                   <li key={i}>
                     <span className="hero__step-icon" aria-hidden="true">
-                      <Icon size={18} />
+                      <Icon size={22} strokeWidth={2} />
+                      <b>{i + 1}</b>
                     </span>
-                    <span className="hero__step-text">
-                      <small>{i + 1}</small>
-                      {title}
-                    </span>
-                    {i < t.how.length - 1 && <ChevronRight className="hero__step-arrow" aria-hidden="true" />}
+                    <span className="hero__step-text">{title}</span>
                   </li>
                 );
               })}

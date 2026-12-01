@@ -432,9 +432,9 @@ html[lang="kn"] .eyebrow {
   }
 }
 
-/* ---------- Hero (short: products follow right below) ---------- */
+/* ---------- Hero ---------- */
 .hero {
-  padding: 16px 0 4px;
+  padding: 14px 0 4px;
 }
 @media (min-width: 900px) {
   .hero {
@@ -454,145 +454,248 @@ html[lang="kn"] .eyebrow {
   font-weight: 600;
 }
 .hero__card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: grid;
-  gap: 16px;
-  padding: 18px 16px;
-  border-radius: var(--r-xl);
-  background: var(--cocoa);
+  gap: 18px;
+  padding: 22px 16px 18px;
+  border-radius: 22px;
   color: var(--white);
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 138, 31, 0.32) 0%, rgba(255, 138, 31, 0) 55%),
+    radial-gradient(80% 70% at 0% 100%, rgba(255, 138, 31, 0.14) 0%, rgba(255, 138, 31, 0) 60%),
+    linear-gradient(140deg, #3b2314 0%, #2c190d 100%);
+  box-shadow: 0 18px 40px -18px rgba(59, 35, 20, 0.55);
+}
+/* fine dotted texture */
+.hero__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 70%);
+  mask-image: linear-gradient(90deg, transparent 10%, #000 70%);
+}
+/* soft orange ring in the corner */
+.hero__card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 36px solid rgba(255, 138, 31, 0.09);
 }
 @media (min-width: 900px) {
   .hero__card {
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1.25fr 1fr;
     align-items: center;
-    gap: 36px;
-    padding: 30px 36px;
+    gap: 44px;
+    padding: 40px 44px;
+    border-radius: 28px;
+    text-align: left;
   }
 }
 .hero h1 {
-  font-size: clamp(1.45rem, 5.6vw, 2.5rem);
+  font-size: clamp(1.55rem, 6vw, 2.6rem);
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--white);
+  text-wrap: balance;
 }
 html[lang="kn"] .hero h1 {
-  font-size: clamp(1.25rem, 4.8vw, 2.1rem);
+  font-size: clamp(1.3rem, 5vw, 2.15rem);
   line-height: 1.4;
   letter-spacing: 0;
 }
 .hero__sub {
-  margin-top: 6px;
+  display: inline-block;
+  margin-top: 10px;
   font-family: var(--display);
-  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  font-size: clamp(0.95rem, 2.6vw, 1.15rem);
   font-weight: 600;
-  color: #ffb066;
-}
-.hero__facts {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 8px;
-}
-.hero__facts li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #f3e3d3;
-}
-.hero__facts .ico {
   color: #ffb066;
 }
 
-/* How to order, inside the hero */
+/* Facts: one tidy row */
+.hero__facts {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.hero__facts li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f6e8da;
+  text-align: center;
+}
+.hero__facts .ico {
+  width: 18px;
+  height: 18px;
+  color: #ffb066;
+}
+@media (min-width: 600px) {
+  .hero__facts li {
+    font-size: 0.8rem;
+  }
+}
+@media (min-width: 900px) {
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .hero__facts li {
+    flex-direction: row;
+    padding: 7px 13px 7px 10px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+  }
+  .hero__facts .ico {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* How to order: connected 3-step timeline */
 .hero__how {
   scroll-margin-top: calc(var(--nav-h) + 16px);
-  padding: 12px;
-  border-radius: var(--r-lg);
+  padding: 14px 10px 16px;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 .hero__how h2 {
-  margin: 0 0 10px 2px;
-  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ffc58a;
 }
+.hero__how h2::before,
+.hero__how h2::after {
+  content: "";
+  height: 1px;
+  width: 28px;
+  background: linear-gradient(90deg, transparent, rgba(255, 197, 138, 0.6));
+}
+.hero__how h2::after {
+  transform: scaleX(-1);
+}
 html[lang="kn"] .hero__how h2 {
   letter-spacing: 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 .hero__how ol {
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 4px;
+}
+/* dashed line joining the three circles */
+.hero__how ol::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 16.66%;
+  right: 16.66%;
+  border-top: 2px dashed rgba(255, 176, 102, 0.45);
 }
 .hero__how li {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px 4px;
-  border-radius: 12px;
-  background: var(--white);
-  color: var(--cocoa);
+  gap: 8px;
   text-align: center;
 }
 .hero__step-icon {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--tint);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--white);
   color: var(--orange);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08), 0 8px 18px -6px rgba(0, 0, 0, 0.45);
 }
-.hero__step-text {
+.hero__step-icon b {
+  position: absolute;
+  top: -3px;
+  right: -5px;
   display: grid;
-  gap: 1px;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--orange-2);
+  border: 2px solid #3b2314;
+  color: var(--white);
   font-family: var(--display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.hero__step-text small {
   font-size: 0.66rem;
   font-weight: 800;
-  color: var(--orange-dark);
 }
-.hero__step-arrow {
-  position: absolute;
-  right: -9px;
-  top: 50%;
-  z-index: 1;
-  width: 12px;
-  height: 12px;
-  margin-top: -6px;
-  color: #ffb066;
+.hero__step-text {
+  font-family: var(--display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff7ef;
 }
 @media (min-width: 900px) {
   .hero__how {
-    padding: 16px;
+    padding: 20px 16px 22px;
+    border-radius: 22px;
   }
-  .hero__how li {
-    padding: 14px 6px;
+  .hero__how h2 {
+    margin-bottom: 18px;
+  }
+  .hero__how ol::before {
+    top: 29px;
+  }
+  .hero__step-icon {
+    width: 60px;
+    height: 60px;
+  }
+  .hero__step-icon svg {
+    width: 25px;
+    height: 25px;
   }
   .hero__step-text {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
   }
 }
 
@@ -2227,47 +2330,3 @@ html[lang="kn"] .checkout-row__total span {
   }
 }
 
-/* Phones: keep the hero short so products show on the first screen */
-@media (max-width: 599px) {
-  .hero {
-    padding-top: 12px;
-  }
-  .hero__card {
-    gap: 12px;
-    padding: 16px 14px 14px;
-    border-radius: 18px;
-  }
-  .hero__facts {
-    margin-top: 10px;
-    gap: 5px;
-  }
-  .hero__facts li {
-    padding: 3px 9px;
-    font-size: 0.74rem;
-  }
-  .hero__how {
-    padding: 10px;
-  }
-  .hero__how h2 {
-    margin-bottom: 8px;
-  }
-  .hero__how li {
-    padding: 8px 3px;
-    gap: 4px;
-  }
-  .hero__step-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-  }
-  .hero__step-icon svg {
-    width: 16px;
-    height: 16px;
-  }
-  .hero__step-text {
-    font-size: 0.74rem;
-  }
-  .hero + .shelf {
-    padding-top: 18px;
-  }
-}
