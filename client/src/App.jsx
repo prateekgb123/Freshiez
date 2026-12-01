@@ -9,7 +9,7 @@ import CartDrawer from "./components/CartDrawer.jsx";
 import Footer from "./components/Footer.jsx";
 import Policies from "./components/Policies.jsx";
 import Visit from "./components/Visit.jsx";
-import { formatPrice, rateFor } from "./components/ProductGrid.jsx";
+import { formatPrice, lineAmount, rateFor } from "./components/ProductGrid.jsx";
 import { readPending } from "./timing.js";
 
 // After a page reload the browser may still hold our old cart-popup history
@@ -76,7 +76,7 @@ export default function App() {
     for (const [id, kg] of Object.entries(cart)) {
       const product = config.products.find((p) => p.id === id);
       if (!product || product.pricePerKg == null) return null;
-      sum += rateFor(product, kg) * kg;
+      sum += lineAmount(rateFor(product, kg), kg);
     }
     return sum;
   }, [cart, config]);

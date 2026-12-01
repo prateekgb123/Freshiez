@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import QtyStepper from "./QtyStepper.jsx";
-import { formatPrice, rateFor } from "./ProductGrid.jsx";
+import { formatPrice, lineAmount, rateFor } from "./ProductGrid.jsx";
 import LocationPicker from "./LocationPicker.jsx";
 import { googleReverseGeocode } from "../googleMaps.js";
 import { asapStatus, clearPending, deliveryCharge, deliverySlots, hourLabel, readPending, savePending } from "../timing.js";
@@ -171,7 +171,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     .filter((l) => l.p && l.p.inStock !== false)
     .map((l) => ({ ...l, rate: l.p.pricePerKg == null ? null : rateFor(l.p, l.qty) }));
   const allPriced = lines.length > 0 && lines.every((l) => l.rate != null);
-  const subtotal = lines.reduce((s, l) => s + (l.rate ?? 0) * l.qty, 0);
+  const subtotal = lines.reduce((s, l) => s + (l.rate == null ? 0 : lineAmount(l.rate, l.qty)), 0);
   const totalKg = lines.reduce((s, l) => s + l.qty, 0);
   const delivery = config?.delivery ?? {};
   const charge = allPriced ? deliveryCharge(delivery, subtotal) : null;
@@ -343,7 +343,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                               t.priceSoon
                             ) : (
                               <>
-                                {formatPrice(rate)} {t.perKg} · <b>{formatPrice(rate * qty)}</b>
+                                {formatPrice(rate)} {t.perKg} · <b>{formatPrice(lineAmount(rate, qty))}</b>
                                 {rate < p.pricePerKg && <span className="card__saved"> ({t.bulkApplied})</span>}
                               </>
                             )}

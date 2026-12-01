@@ -5,7 +5,9 @@ export default function Visit({ t, lang, config }) {
   const shop = config?.shop;
   const phones = shop?.phones ?? [];
   const address = (lang === "kn" ? shop?.addressLinesKn : shop?.addressLines) ?? [];
-  const mapQuery = encodeURIComponent((shop?.addressLines ?? ["Ranebennur"]).join(", "));
+  // Exact shop pin when known, otherwise the address text.
+  const mapQuery =
+    shop?.lat != null ? `${shop.lat},${shop.lng}` : encodeURIComponent((shop?.addressLines ?? ["Ranebennur"]).join(", "));
 
   return (
     <section className="visit" id="visit">
@@ -67,7 +69,7 @@ export default function Visit({ t, lang, config }) {
           <div className="visit__map">
             <iframe
               title={t.visitShop}
-              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              src={`https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

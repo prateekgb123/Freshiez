@@ -125,7 +125,8 @@ app.post("/api/orders", (req, res) => {
         break;
       }
       const rate = product.pricePerKg == null ? null : rateFor(product, qty);
-      lines.push({ product, qty, rate, amount: rate == null ? null : rate * qty });
+      // Amount rounded UP to the next rupee (half-kg prices can end in 50 paise).
+      lines.push({ product, qty, rate, amount: rate == null ? null : Math.ceil(rate * qty - 1e-9) });
     }
   }
 

@@ -19,10 +19,11 @@ export const SHOP = {
   name: "Freshiez",
   addressLines: ["Hunasikatti Road", "Opp. Khannur College", "J C Vani Aramane", "Ranebennur – 581115"],
   addressLinesKn: ["ಹುಣಸಿಕಟ್ಟಿ ರಸ್ತೆ", "ಖನ್ನೂರ ಕಾಲೇಜು ಎದುರು", "ಜೆ ಸಿ ವಾಣಿ ಅರಮನೆ", "ರಾಣೇಬೆನ್ನೂರು – 581115"],
-  // Opens Google Maps directions to the shop.
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent("Hunasikatti Road, Opp Khannur College, Ranebennur 581115"),
+  // Exact shop location (from the shop's Google Maps link https://maps.app.goo.gl/6LY7ZzD9G8BNtNK16).
+  lat: 14.6017775,
+  lng: 75.6721078,
+  // "Get directions" opens Google Maps navigation to the shop.
+  mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=14.6017775,75.6721078",
   // Contact numbers (country code + number). First one is the main WhatsApp number.
   phones: ["918861437069", "919483629047"],
   // FSSAI licence / registration number (14 digits). Shown in the footer when set.

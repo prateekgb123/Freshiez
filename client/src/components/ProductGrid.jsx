@@ -5,6 +5,9 @@ import { qtyLabel } from "../timing.js";
 export const formatPrice = (n) =>
   `₹${Number(n).toLocaleString("en-IN", Number.isInteger(Number(n)) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+// Amount for one item, rounded UP to the next rupee (e.g. 0.5 kg × ₹1,075 = ₹538).
+export const lineAmount = (rate, kg) => Math.ceil(rate * kg - 1e-9);
+
 // Price per kg for a quantity, using the best bulk rate if any (same rule as the server).
 export function rateFor(product, kg) {
   let rate = product.pricePerKg;
@@ -73,7 +76,7 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
               />
               {rate != null && (
                 <p className="card__line-total">
-                  = <b>{formatPrice(rate * qty)}</b>
+                  = <b>{formatPrice(lineAmount(rate, qty))}</b>
                   {rate < p.pricePerKg && <span className="card__saved"> ({t.bulkApplied})</span>}
                 </p>
               )}
