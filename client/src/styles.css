@@ -432,30 +432,20 @@ html[lang="kn"] .eyebrow {
   }
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (short: products follow right below) ---------- */
 .hero {
-  padding: 28px 0 40px;
-  border-bottom: 1px solid var(--line);
+  padding: 16px 0 4px;
 }
-.hero__inner {
-  display: grid;
-  gap: 28px;
-}
-@media (min-width: 960px) {
+@media (min-width: 900px) {
   .hero {
-    padding: 56px 0 64px;
-  }
-  .hero__inner {
-    grid-template-columns: 1.1fr 1fr;
-    align-items: center;
-    gap: 48px;
+    padding: 28px 0 8px;
   }
 }
 .holiday-banner {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   padding: 10px 14px;
   border: 1px solid #f3c2bd;
   border-radius: var(--r);
@@ -463,254 +453,157 @@ html[lang="kn"] .eyebrow {
   color: var(--red);
   font-weight: 600;
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--white);
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-.chip .ico {
-  color: var(--orange);
-}
-.chip--orange {
-  border-color: var(--orange);
-  background: var(--orange);
+.hero__card {
+  display: grid;
+  gap: 16px;
+  padding: 18px 16px;
+  border-radius: var(--r-xl);
+  background: var(--cocoa);
   color: var(--white);
 }
-.chip--orange .ico {
-  color: currentColor;
-}
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
+@media (min-width: 900px) {
+  .hero__card {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: 36px;
+    padding: 30px 36px;
+  }
 }
 .hero h1 {
-  font-size: clamp(2rem, 6.4vw, 3.6rem);
+  font-size: clamp(1.45rem, 5.6vw, 2.5rem);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-  color: var(--cocoa);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--white);
 }
 html[lang="kn"] .hero h1 {
-  font-size: clamp(1.8rem, 5.4vw, 3rem);
-  line-height: 1.35;
+  font-size: clamp(1.25rem, 4.8vw, 2.1rem);
+  line-height: 1.4;
   letter-spacing: 0;
 }
 .hero__sub {
-  margin-top: 14px;
+  margin-top: 6px;
   font-family: var(--display);
-  font-size: 1.15rem;
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
   font-weight: 600;
-  color: var(--orange-dark);
+  color: #ffb066;
 }
-.hero__lead {
-  margin-top: 10px;
-  max-width: 560px;
-  color: var(--muted);
-}
-.hero__cta {
+.hero__facts {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
+  gap: 6px 8px;
 }
-.hero__cta .btn {
-  flex: 1 1 180px;
-}
-@media (min-width: 600px) {
-  .hero__cta .btn {
-    flex: 0 0 auto;
-  }
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 24px 0 0;
-}
-.stat {
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--white);
-  min-width: 0;
-}
-.stat dt {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-html[lang="kn"] .stat dt {
-  letter-spacing: 0;
-  font-size: 0.78rem;
-}
-.stat dd {
-  margin: 4px 0 0;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 3px;
-}
-.stat strong {
-  font-family: var(--display);
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--cocoa);
-  line-height: 1;
-}
-.stat dd span {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-.hero__area {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 16px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-.hero__area .ico {
-  color: var(--orange);
-}
-
-.bento {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 10px;
-  aspect-ratio: 5 / 4;
-}
-.bento img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  border-radius: var(--r-lg);
-  background: var(--tint);
-}
-.bento__a {
-  grid-row: 1 / 3;
-}
-.bento__badge {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  display: grid;
-  place-content: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: var(--orange);
-  color: var(--white);
-  border: 4px solid var(--white);
-  text-align: center;
-  line-height: 1.05;
-}
-.bento__badge strong {
-  font-family: var(--display);
-  font-size: 1.4rem;
-  font-weight: 800;
-}
-.bento__badge span {
-  font-size: 0.7rem;
-  font-weight: 700;
-}
-.bento__tag {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+.hero__facts li {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--cocoa);
+  font-weight: 600;
+  color: #f3e3d3;
 }
-.bento__tag .ico {
-  color: var(--orange);
+.hero__facts .ico {
+  color: #ffb066;
 }
 
-/* ---------- How to order ---------- */
-.how {
-  padding-bottom: 24px;
+/* How to order, inside the hero */
+.hero__how {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+  padding: 12px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.how__list {
+.hero__how h2 {
+  margin: 0 0 10px 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffc58a;
+}
+html[lang="kn"] .hero__how h2 {
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+.hero__how ol {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
-@media (min-width: 768px) {
-  .how__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-.how__item {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 14px;
-  row-gap: 2px;
-  align-items: start;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+.hero__how li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border-radius: 12px;
   background: var(--white);
+  color: var(--cocoa);
+  text-align: center;
 }
-.how__top {
-  grid-row: 1 / 3;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-}
-.how__icon {
+.hero__step-icon {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--tint);
   color: var(--orange);
 }
-.how__num {
-  order: 2;
+.hero__step-text {
+  display: grid;
+  gap: 1px;
   font-family: var(--display);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hero__step-text small {
+  font-size: 0.66rem;
   font-weight: 800;
   color: var(--orange-dark);
 }
-.how__item h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--cocoa);
+.hero__step-arrow {
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  color: #ffb066;
 }
-.how__item p {
-  font-size: 0.9rem;
-  color: var(--muted);
+@media (min-width: 900px) {
+  .hero__how {
+    padding: 16px;
+  }
+  .hero__how li {
+    padding: 14px 6px;
+  }
+  .hero__step-text {
+    font-size: 0.88rem;
+  }
+}
+
+/* The first product shelf sits close under the hero */
+.hero + .shelf {
+  padding-top: 24px;
+}
+@media (min-width: 900px) {
+  .hero + .shelf {
+    padding-top: 36px;
+  }
 }
 
 /* ---------- Wholesale band ---------- */
@@ -2151,142 +2044,6 @@ html[lang="kn"] .checkout-row__total span {
     font-size: 0.66rem;
   }
 
-  /* Hero */
-  .hero {
-    padding: 14px 0 28px;
-  }
-  .hero__inner {
-    gap: 20px;
-  }
-  .chips {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .chip {
-    justify-content: center;
-    gap: 4px;
-    min-height: 40px;
-    padding: 5px 6px;
-    border-radius: 10px;
-    font-size: 0.68rem;
-    line-height: 1.2;
-    text-align: center;
-  }
-  .chip .ico,
-  .chip .dot {
-    width: 12px;
-    height: 12px;
-  }
-  .chip .dot {
-    width: 7px;
-    height: 7px;
-  }
-  .hero h1 {
-    font-size: clamp(1.65rem, 8vw, 2.1rem);
-  }
-  html[lang="kn"] .hero h1 {
-    font-size: clamp(1.4rem, 6.6vw, 1.8rem);
-  }
-  .hero__sub {
-    margin-top: 8px;
-    font-size: 0.98rem;
-  }
-  .hero__lead {
-    margin-top: 6px;
-    font-size: 0.88rem;
-  }
-  .hero__cta {
-    flex-wrap: nowrap;
-    gap: 8px;
-    margin-top: 16px;
-  }
-  .hero__cta .btn {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 46px;
-    padding: 8px 10px;
-    font-size: 0.9rem;
-  }
-  .stats {
-    gap: 6px;
-    margin-top: 16px;
-  }
-  .stat {
-    padding: 8px 10px;
-    border-radius: 12px;
-  }
-  .stat dt {
-    font-size: 0.6rem;
-  }
-  html[lang="kn"] .stat dt {
-    font-size: 0.68rem;
-  }
-  .stat strong {
-    font-size: 1.1rem;
-  }
-  .stat dd span {
-    font-size: 0.7rem;
-  }
-  .hero__area {
-    margin-top: 12px;
-    font-size: 0.82rem;
-  }
-  .bento {
-    aspect-ratio: 16 / 10;
-    gap: 6px;
-  }
-  .bento img {
-    border-radius: 14px;
-  }
-  .bento__badge {
-    left: 8px;
-    bottom: 8px;
-    width: 60px;
-    height: 60px;
-    border-width: 3px;
-  }
-  .bento__badge strong {
-    font-size: 1.05rem;
-  }
-  .bento__badge span {
-    font-size: 0.6rem;
-  }
-  .bento__tag {
-    top: 6px;
-    right: 6px;
-    padding: 3px 8px;
-    font-size: 0.68rem;
-  }
-
-  /* How to order */
-  .how {
-    padding-bottom: 12px;
-  }
-  .how__list {
-    gap: 8px;
-  }
-  .how__item {
-    padding: 12px;
-    column-gap: 12px;
-    border-radius: 14px;
-  }
-  .how__icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-  }
-  .how__icon svg {
-    width: 19px;
-    height: 19px;
-  }
-  .how__item h3 {
-    font-size: 0.95rem;
-  }
-  .how__item p {
-    font-size: 0.82rem;
-  }
 
   /* Wholesale */
   .ws {
@@ -2469,12 +2226,48 @@ html[lang="kn"] .checkout-row__total span {
     font-size: 0.9rem;
   }
 }
-@media (max-width: 359px) {
-  .chip {
-    font-size: 0.62rem;
-    padding: 4px;
+
+/* Phones: keep the hero short so products show on the first screen */
+@media (max-width: 599px) {
+  .hero {
+    padding-top: 12px;
   }
-  .chip .ico {
-    display: none;
+  .hero__card {
+    gap: 12px;
+    padding: 16px 14px 14px;
+    border-radius: 18px;
+  }
+  .hero__facts {
+    margin-top: 10px;
+    gap: 5px;
+  }
+  .hero__facts li {
+    padding: 3px 9px;
+    font-size: 0.74rem;
+  }
+  .hero__how {
+    padding: 10px;
+  }
+  .hero__how h2 {
+    margin-bottom: 8px;
+  }
+  .hero__how li {
+    padding: 8px 3px;
+    gap: 4px;
+  }
+  .hero__step-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+  .hero__step-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .hero__step-text {
+    font-size: 0.74rem;
+  }
+  .hero + .shelf {
+    padding-top: 18px;
   }
 }

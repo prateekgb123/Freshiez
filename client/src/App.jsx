@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from "react";
 import { T } from "./i18n.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import HowItWorks from "./components/HowItWorks.jsx";
 import ProductSections from "./components/ProductGrid.jsx";
 import Wholesale from "./components/Wholesale.jsx";
 import CartDrawer, { WhatsAppIcon } from "./components/CartDrawer.jsx";
@@ -100,8 +99,6 @@ export default function App() {
       />
       <main>
         <Hero t={t} config={config} lang={lang} />
-        <HowItWorks t={t} />
-        <Wholesale t={t} />
         <ProductSections
           t={t}
           lang={lang}
@@ -111,6 +108,7 @@ export default function App() {
           q={q}
           setQty={setQty}
         />
+        <Wholesale t={t} />
         <Visit t={t} lang={lang} config={config} />
       </main>
       <Footer t={t} lang={lang} config={config} onPolicy={setPolicy} />
