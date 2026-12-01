@@ -1,4 +1,5 @@
 import QtyStepper from "./QtyStepper.jsx";
+import { qtyLabel } from "../timing.js";
 
 // ₹1,025 for whole rupees, ₹2,562.50 when there are paise.
 export const formatPrice = (n) =>
@@ -79,7 +80,7 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
             </>
           ) : (
             <button className="btn btn--primary btn--block" onClick={() => setQty(p.id, q.min)}>
-              + {t.add} {q.min} {t.kg}
+              + {t.add} {qtyLabel(q.min, t)}
             </button>
           )}
         </div>

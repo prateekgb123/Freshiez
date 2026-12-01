@@ -8,20 +8,20 @@ export const T = {
     "strip": "Wholesale prices · Delivered within 2–3 hours · Orders 10 AM – 8 PM · Ranebennur city only",
     "heroTitle": "Dry fruits & fresh fruits at wholesale prices",
     "heroSub": "Delivered to your doorstep within 2–3 hours",
-    "heroText": "Cashew (A240, W320 & pieces), badam, pista, anjur, dry grapes and fresh pomegranates at wholesale rates — even when you buy just 1 kg. Delivering across Ranebennur city. No online payment, pay when it arrives.",
+    "heroText": "Cashew (A240, W320 & pieces), badam, pista, anjur, dry grapes and fresh pomegranates at wholesale rates — even when you buy just 500 g. Delivering across Ranebennur city. No online payment, pay when it arrives.",
     "shopDry": "Shop dry fruits",
     "shopFresh": "Shop fruits",
     "onlyIn": "Delivering only in Ranebennur city",
     "perks": [
-      "Wholesale price, even for 1 kg",
+      "Wholesale price, even for 500 g",
       "Doorstep delivery within 2–3 hours",
-      "Pay on delivery (Cash / UPI)"
+      "Free delivery above ₹500"
     ],
     "howTitle": "How to order",
     "how": [
       [
         "Pick your items",
-        "Choose any quantity from 1 kg (e.g. 1.5, 4, 10 kg)"
+        "Choose any quantity from 500 g (e.g. 0.5, 1.5, 4 kg)"
       ],
       [
         "Fill your details",
@@ -121,7 +121,7 @@ export const T = {
     "itemsLabel": "Items",
     "weightLabel": "Total weight",
     "qty": "Quantity in kg",
-    "qtyHint": "Tip: tap the number to type any amount, e.g. 4 or 5.5 kg.",
+    "qtyHint": "Tip: tap the number to type any amount, e.g. 0.5, 4 or 5.5 kg.",
     "steps": [
       "Cart",
       "Details",
@@ -153,8 +153,6 @@ export const T = {
     "whenAsap": "As soon as possible",
     "whenSlot": "Choose a time",
     "when_open": "Delivered within 2–3 hours.",
-    "when_beforeOpen": "We open at 10 AM — your order will be delivered after 10 AM today.",
-    "when_evening": "Orders after 6 PM are delivered tomorrow morning.",
     "when_holiday": "We are closed today — your order will be delivered on the next working day.",
     "today": "Today",
     "tomorrow": "Tomorrow",
@@ -176,7 +174,11 @@ export const T = {
     "polRefund": "Refund & Replacement",
     "polPrivacy": "Privacy",
     "polTerms": "Terms",
-    "fssai": "FSSAI Lic. No."
+    "fssai": "FSSAI Lic. No.",
+    "g": "g",
+    "freeHint": "Add {n} more for FREE delivery (free on orders of {min} or more).",
+    "freeOk": "You get FREE delivery!",
+    "freeDelivery": "Free delivery on orders above ₹500"
   },
   "kn": {
     "langSwitch": "English",
@@ -186,20 +188,20 @@ export const T = {
     "strip": "ಹೋಲ್‌ಸೇಲ್ ಬೆಲೆ · 2–3 ಗಂಟೆಯೊಳಗೆ ಡೆಲಿವರಿ · ಆರ್ಡರ್ ಸಮಯ ಬೆಳಿಗ್ಗೆ 10 – ರಾತ್ರಿ 8 · ರಾಣೇಬೆನ್ನೂರು ನಗರ ಮಾತ್ರ",
     "heroTitle": "ಒಣ ಹಣ್ಣುಗಳು ಮತ್ತು ತಾಜಾ ಹಣ್ಣುಗಳು ಹೋಲ್‌ಸೇಲ್ ಬೆಲೆಯಲ್ಲಿ",
     "heroSub": "2–3 ಗಂಟೆಯೊಳಗೆ ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ",
-    "heroText": "ಗೋಡಂಬಿ (A240, W320 ಮತ್ತು ಪೀಸ್), ಬಾದಾಮಿ, ಪಿಸ್ತಾ, ಅಂಜೂರ, ಒಣ ದ್ರಾಕ್ಷಿ ಮತ್ತು ತಾಜಾ ದಾಳಿಂಬೆ ಹೋಲ್‌ಸೇಲ್ ದರದಲ್ಲಿ — 1 ಕೆಜಿ ಖರೀದಿಸಿದರೂ ಸಹ. ರಾಣೇಬೆನ್ನೂರು ನಗರದಾದ್ಯಂತ ಡೆಲಿವರಿ. ಆನ್‌ಲೈನ್ ಪಾವತಿ ಇಲ್ಲ, ಬಂದಾಗ ಪಾವತಿಸಿ.",
+    "heroText": "ಗೋಡಂಬಿ (A240, W320 ಮತ್ತು ಪೀಸ್), ಬಾದಾಮಿ, ಪಿಸ್ತಾ, ಅಂಜೂರ, ಒಣ ದ್ರಾಕ್ಷಿ ಮತ್ತು ತಾಜಾ ದಾಳಿಂಬೆ ಹೋಲ್‌ಸೇಲ್ ದರದಲ್ಲಿ — 500 ಗ್ರಾಂ ಖರೀದಿಸಿದರೂ ಸಹ. ರಾಣೇಬೆನ್ನೂರು ನಗರದಾದ್ಯಂತ ಡೆಲಿವರಿ. ಆನ್‌ಲೈನ್ ಪಾವತಿ ಇಲ್ಲ, ಬಂದಾಗ ಪಾವತಿಸಿ.",
     "shopDry": "ಒಣ ಹಣ್ಣು ಖರೀದಿಸಿ",
     "shopFresh": "ಹಣ್ಣು ಖರೀದಿಸಿ",
     "onlyIn": "ರಾಣೇಬೆನ್ನೂರು ನಗರದಲ್ಲಿ ಮಾತ್ರ ಡೆಲಿವರಿ",
     "perks": [
-      "1 ಕೆಜಿಗೂ ಹೋಲ್‌ಸೇಲ್ ಬೆಲೆ",
+      "500 ಗ್ರಾಂಗೂ ಹೋಲ್‌ಸೇಲ್ ಬೆಲೆ",
       "2–3 ಗಂಟೆಯೊಳಗೆ ಮನೆ ಬಾಗಿಲಿಗೆ",
-      "ಡೆಲಿವರಿ ವೇಳೆ ಪಾವತಿ (ನಗದು / ಯುಪಿಐ)"
+      "₹500 ಮೇಲ್ಪಟ್ಟ ಆರ್ಡರ್‌ಗೆ ಉಚಿತ ಡೆಲಿವರಿ"
     ],
     "howTitle": "ಆರ್ಡರ್ ಮಾಡುವುದು ಹೇಗೆ",
     "how": [
       [
         "ವಸ್ತುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-        "1 ಕೆಜಿಯಿಂದ ಯಾವುದೇ ಪ್ರಮಾಣ ಆರಿಸಿ (ಉದಾ. 1.5, 4, 10 ಕೆಜಿ)"
+        "500 ಗ್ರಾಂನಿಂದ ಯಾವುದೇ ಪ್ರಮಾಣ ಆರಿಸಿ (ಉದಾ. 0.5, 1.5, 4 ಕೆಜಿ)"
       ],
       [
         "ವಿವರ ತುಂಬಿ",
@@ -299,7 +301,7 @@ export const T = {
     "itemsLabel": "ವಸ್ತುಗಳು",
     "weightLabel": "ಒಟ್ಟು ತೂಕ",
     "qty": "ಪ್ರಮಾಣ (ಕೆಜಿ)",
-    "qtyHint": "ಸಲಹೆ: ಸಂಖ್ಯೆಯ ಮೇಲೆ ಒತ್ತಿ ಯಾವುದೇ ಪ್ರಮಾಣ ಟೈಪ್ ಮಾಡಿ, ಉದಾ. 4 ಅಥವಾ 5.5 ಕೆಜಿ.",
+    "qtyHint": "ಸಲಹೆ: ಸಂಖ್ಯೆಯ ಮೇಲೆ ಒತ್ತಿ ಯಾವುದೇ ಪ್ರಮಾಣ ಟೈಪ್ ಮಾಡಿ, ಉದಾ. 0.5, 4 ಅಥವಾ 5.5 ಕೆಜಿ.",
     "steps": [
       "ಕಾರ್ಟ್",
       "ವಿವರಗಳು",
@@ -331,8 +333,6 @@ export const T = {
     "whenAsap": "ಆದಷ್ಟು ಬೇಗ",
     "whenSlot": "ಸಮಯ ಆರಿಸಿ",
     "when_open": "2–3 ಗಂಟೆಯೊಳಗೆ ಡೆಲಿವರಿ.",
-    "when_beforeOpen": "ನಾವು ಬೆಳಿಗ್ಗೆ 10 ಕ್ಕೆ ತೆರೆಯುತ್ತೇವೆ — ಇಂದು 10 ರ ನಂತರ ತಲುಪಿಸಲಾಗುವುದು.",
-    "when_evening": "ಸಂಜೆ 6 ರ ನಂತರದ ಆರ್ಡರ್ ನಾಳೆ ಬೆಳಿಗ್ಗೆ ತಲುಪಿಸಲಾಗುವುದು.",
     "when_holiday": "ಇಂದು ನಮಗೆ ರಜೆ — ಮುಂದಿನ ಕೆಲಸದ ದಿನ ತಲುಪಿಸಲಾಗುವುದು.",
     "today": "ಇಂದು",
     "tomorrow": "ನಾಳೆ",
@@ -354,6 +354,10 @@ export const T = {
     "polRefund": "ಮರುಪಾವತಿ ಮತ್ತು ಬದಲಾವಣೆ",
     "polPrivacy": "ಗೌಪ್ಯತೆ",
     "polTerms": "ನಿಯಮಗಳು",
-    "fssai": "ಎಫ್‌ಎಸ್‌ಎಸ್‌ಎಐ ಪರವಾನಗಿ ಸಂಖ್ಯೆ"
+    "fssai": "ಎಫ್‌ಎಸ್‌ಎಸ್‌ಎಐ ಪರವಾನಗಿ ಸಂಖ್ಯೆ",
+    "g": "ಗ್ರಾಂ",
+    "freeHint": "ಉಚಿತ ಡೆಲಿವರಿಗೆ ಇನ್ನೂ {n} ಸೇರಿಸಿ ({min} ಅಥವಾ ಹೆಚ್ಚಿನ ಆರ್ಡರ್‌ಗೆ ಉಚಿತ).",
+    "freeOk": "ನಿಮಗೆ ಉಚಿತ ಡೆಲಿವರಿ!",
+    "freeDelivery": "₹500 ಮೇಲ್ಪಟ್ಟ ಆರ್ಡರ್‌ಗೆ ಉಚಿತ ಡೆಲಿವರಿ"
   }
 };

@@ -3,7 +3,8 @@ import { createPortal } from "react-dom";
 import QtyStepper from "./QtyStepper.jsx";
 import { formatPrice, rateFor } from "./ProductGrid.jsx";
 import LocationPicker from "./LocationPicker.jsx";
-import { asapStatus, clearPending, deliverySlots, hourLabel, readPending, savePending } from "../timing.js";
+import { googleReverseGeocode } from "../googleMaps.js";
+import { asapStatus, clearPending, deliveryCharge, deliverySlots, hourLabel, readPending, savePending } from "../timing.js";
 
 const EMPTY = {
   name: "",
@@ -20,8 +21,20 @@ const EMPTY = {
 
 const STEPS = ["cart", "details", "send", "done"];
 
-// Turn a map point into address parts using OpenStreetMap (free, no key).
-async function reverseGeocode({ lat, lng }) {
+// Turn a map point into address parts: Google (if a key is set), else OpenStreetMap.
+async function reverseGeocode(loc, googleKey) {
+  if (googleKey) {
+    try {
+      const found = await googleReverseGeocode(googleKey, loc);
+      if (found.area || found.pincode) return found;
+    } catch {
+      /* fall back to OpenStreetMap below */
+    }
+  }
+  return osmReverseGeocode(loc);
+}
+
+async function osmReverseGeocode({ lat, lng }) {
   const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&accept-language=en`;
   const res = await fetch(url, { headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error("geocode failed");
@@ -129,7 +142,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     const seq = ++geoSeq.current;
     setGeo("loading");
     try {
-      const found = await reverseGeocode(loc);
+      const found = await reverseGeocode(loc, config?.googleMapsKey);
       if (seq !== geoSeq.current) return; // a newer pin was placed meanwhile
       setForm((f) => {
         const next = { ...f };
@@ -161,9 +174,10 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
   const subtotal = lines.reduce((s, l) => s + (l.rate ?? 0) * l.qty, 0);
   const totalKg = lines.reduce((s, l) => s + l.qty, 0);
   const delivery = config?.delivery ?? {};
-  const charge = typeof delivery.charge === "number" ? delivery.charge : null;
+  const charge = allPriced ? deliveryCharge(delivery, subtotal) : null;
   const total = subtotal + (charge || 0);
-  const belowMin = allPriced && delivery.minOrder && subtotal < delivery.minOrder;
+  // How much more to add for free delivery (shown as a hint in the cart).
+  const toFree = charge > 0 && delivery.freeAbove != null ? delivery.freeAbove - subtotal : 0;
   const pincodes = delivery.pincodes ?? [];
   const city = lang === "kn" ? delivery.cityKn : delivery.city;
   const phones = config?.shop?.phones ?? [];
@@ -371,12 +385,13 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                     <dd>{allPriced ? formatPrice(total) : t.toConfirm}</dd>
                   </div>
                 </dl>
-                {belowMin && (
-                  <p className="notice notice--error small">
-                    {t.minOrderNote.replace("{n}", formatPrice(delivery.minOrder))}
+                {toFree > 0 && (
+                  <p className="free-hint">
+                    🛵 {t.freeHint.replace("{n}", formatPrice(toFree)).replace("{min}", formatPrice(delivery.freeAbove))}
                   </p>
                 )}
-                <button className="btn btn--dark btn--block btn--lg" onClick={() => go("details")} disabled={belowMin}>
+                {charge === 0 && delivery.freeAbove != null && <p className="free-hint free-hint--ok">🎉 {t.freeOk}</p>}
+                <button className="btn btn--dark btn--block btn--lg" onClick={() => go("details")}>
                   {t.checkout} →
                 </button>
               </div>
@@ -447,6 +462,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
               <div className="field">
                 <LocationPicker
                   t={t}
+                  googleKey={config?.googleMapsKey}
                   value={form.location}
                   onChange={(location) => {
                     setForm((f) => ({ ...f, location }));
@@ -575,14 +591,8 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
               </fieldset>
 
               <p className="notice">💵 {t.payNote}</p>
-              {(errors.network || errors.items || errors.minOrder) && (
-                <p className="notice notice--error">
-                  {errors.items
-                    ? t.errors.items
-                    : errors.minOrder
-                      ? t.minOrderNote.replace("{n}", formatPrice(delivery.minOrder))
-                      : t.errors.network}
-                </p>
+              {(errors.network || errors.items) && (
+                <p className="notice notice--error">{errors.items ? t.errors.items : t.errors.network}</p>
               )}
             </div>
             <div className="drawer__foot">

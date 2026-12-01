@@ -5,6 +5,7 @@ import {
   HOLIDAY,
   MAX_KG,
   MIN_KG,
+  GOOGLE_MAPS_KEY,
   ORDER_HOURS,
   PRODUCTS,
   SHOP,
@@ -21,21 +22,28 @@ const money = (n) =>
 const kg = (n) => `${n} kg`;
 const hourLabel = (h) => `${((h + 11) % 12) + 1} ${h < 12 ? "AM" : "PM"}`;
 
-// Current hour in India (0–23).
-const istHour = () =>
-  Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date()));
-
 const isValidQty = (q) =>
   typeof q === "number" && q >= MIN_KG && q <= MAX_KG && Number.isInteger((q - MIN_KG) / STEP_KG);
 
-// What to tell the shop about when to deliver an "as soon as possible" order.
+// Time the order was placed, e.g. "7:42 PM" (helps the shop plan delivery).
+const placedAt = () =>
+  new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })
+    .format(new Date())
+    .toUpperCase();
+
+// What to tell the shop about an "as soon as possible" order.
 function asapNote() {
-  const h = istHour();
   if (HOLIDAY.closedToday) return "Shop closed today – deliver on next working day.";
-  if (h < ORDER_HOURS.open) return `Placed before opening – deliver after ${hourLabel(ORDER_HOURS.open)}.`;
-  if (h >= ORDER_HOURS.sameDayCutoff) return "Placed in the evening – deliver tomorrow morning.";
   return `Please deliver within ${DELIVERY.promiseHours} hours.`;
 }
+
+// Delivery charge for an order subtotal (free at or above DELIVERY.freeAbove).
+const deliveryCharge = (subtotal) =>
+  subtotal == null || typeof DELIVERY.charge !== "number"
+    ? null
+    : DELIVERY.freeAbove != null && subtotal >= DELIVERY.freeAbove
+      ? 0
+      : DELIVERY.charge;
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 
@@ -49,6 +57,7 @@ app.get("/api/config", (_req, res) => {
     shop: SHOP,
     quantity: { min: MIN_KG, step: STEP_KG, max: MAX_KG },
     whatsappNumber: WHATSAPP_NUMBER,
+    googleMapsKey: GOOGLE_MAPS_KEY,
   });
 });
 
@@ -122,13 +131,12 @@ app.post("/api/orders", (req, res) => {
 
   const allPriced = lines.length > 0 && lines.every((l) => l.amount != null);
   const subtotal = allPriced ? lines.reduce((s, l) => s + l.amount, 0) : null;
-  if (subtotal != null && DELIVERY.minOrder && subtotal < DELIVERY.minOrder) errors.minOrder = "minOrder";
 
   if (Object.keys(errors).length) {
     return res.status(400).json({ ok: false, errors });
   }
 
-  const charge = typeof DELIVERY.charge === "number" ? DELIVERY.charge : null;
+  const charge = deliveryCharge(subtotal);
   const total = subtotal == null ? null : subtotal + (charge || 0);
   const orderId = makeOrderId();
 
@@ -163,6 +171,7 @@ app.post("/api/orders", (req, res) => {
     mapLink ? `📍 Location on map: ${mapLink}` : `📍 Location on map: not shared`,
     ``,
     `*Delivery time:* ${whenText}`,
+    `Placed at: ${placedAt()}`,
   ]
     .filter((l) => l !== null)
     .join("\n");

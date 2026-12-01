@@ -3,7 +3,7 @@ export default function Hero({ t, config, lang }) {
   const stats = [
     ["2–3", t.hrs, t.statFast],
     ["₹", t.wholesale, t.statPrice],
-    ["1", t.kg, t.statMin],
+    ["500", t.g, t.statMin],
   ];
   return (
     <section className="hero">

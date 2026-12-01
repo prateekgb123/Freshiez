@@ -5,6 +5,11 @@
 //  After editing: git add -A, git commit, git push (site updates).
 // ============================================================
 
+// Google Maps browser key (for the map + address auto-fill at checkout).
+// Set GOOGLE_MAPS_KEY as an environment variable on Vercel. Without it the
+// site uses the free OpenStreetMap map instead.
+export const GOOGLE_MAPS_KEY = process.env.GOOGLE_MAPS_KEY || "";
+
 // WhatsApp number that receives orders: country code + number, digits only.
 // Set it here, or as the WHATSAPP_NUMBER environment variable on Vercel.
 export const WHATSAPP_NUMBER = (process.env.WHATSAPP_NUMBER || "918861437069").replace(/\D/g, "");
@@ -32,11 +37,10 @@ export const DELIVERY = {
   // Pincodes we deliver to. Add more if needed.
   pincodes: ["581115"],
   promiseHours: "2–3",
-  // Delivery charge in rupees: 0 = "Free delivery", a number = that charge,
-  // null = don't show anything (confirm on WhatsApp).
-  charge: null,
-  // Minimum order value in rupees (null = no minimum).
-  minOrder: null,
+  // Delivery is free when the order total (before delivery) is at least
+  // freeAbove rupees; smaller orders pay "charge" rupees for delivery.
+  freeAbove: 500,
+  charge: 30,
 };
 
 // Order hours (Indian time, 24-hour clock): 10 = 10 AM, 20 = 8 PM.
@@ -44,8 +48,6 @@ export const ORDER_HOURS = {
   open: 10,
   close: 20,
   label: "10 AM – 8 PM",
-  // Orders placed at or after this hour are delivered the next morning.
-  sameDayCutoff: 18, // 6 PM
 };
 
 // Holiday switch: set closedToday to true on days the shop is closed.
@@ -56,8 +58,8 @@ export const HOLIDAY = {
   noteKn: "ಇಂದು ನಮಗೆ ರಜೆ. ಈಗ ಮಾಡಿದ ಆರ್ಡರ್ ಮುಂದಿನ ಕೆಲಸದ ದಿನ ತಲುಪಿಸಲಾಗುವುದು.",
 };
 
-// Quantity options in kg: 1, 1.5, 2 ... up to MAX_KG.
-export const MIN_KG = 1;
+// Quantity options in kg: 0.5 (500 g), 1, 1.5, 2 ... up to MAX_KG.
+export const MIN_KG = 0.5;
 export const STEP_KG = 0.5;
 export const MAX_KG = 50;
 

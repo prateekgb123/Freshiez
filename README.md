@@ -13,9 +13,9 @@ Everything is in **`server/config.js`**:
 | Products, prices (per kg), descriptions, photos | `PRODUCTS` |
 | Out of stock | set `inStock: false` on a product |
 | Bulk prices | `bulk: [{ minKg: 5, pricePerKg: 1000 }]` on a product |
-| Delivery charge / minimum order | `DELIVERY.charge` (0 = Free), `DELIVERY.minOrder` |
+| Delivery charge | `DELIVERY.charge` (₹30) applies below `DELIVERY.freeAbove` (₹500) |
 | Delivery pincodes | `DELIVERY.pincodes` |
-| Order hours, evening cut-off | `ORDER_HOURS` (`sameDayCutoff: 18` = 6 PM) |
+| Order hours | `ORDER_HOURS` |
 | Holiday / shop closed today | `HOLIDAY.closedToday: true` |
 | Shop address, phone numbers, FSSAI number | `SHOP` |
 | WhatsApp number that receives orders | `WHATSAPP_NUMBER` |
@@ -24,6 +24,10 @@ Everything is in **`server/config.js`**:
 Product photos live in `client/public/img/`. Policy text is in `client/src/components/Policies.jsx`; all other on-screen text (English + Kannada) is in `client/src/i18n.js`.
 
 After editing, run `git add -A`, `git commit -m "..."`, `git push` and the live site updates in about a minute.
+
+## Google Maps (optional)
+
+Set `GOOGLE_MAPS_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy. The checkout map and address auto-fill then use Google. Without a key (or if Google rejects it) the free OpenStreetMap map is used.
 
 ## Run on your computer
 

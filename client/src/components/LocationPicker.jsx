@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { loadGoogleMaps, onGoogleAuthFailure } from "../googleMaps.js";
 
 // Ranebennur city centre (approx.) — the map opens here if GPS isn't used.
 const CENTER = { lat: 14.618, lng: 75.634 };
@@ -19,59 +20,114 @@ const round = (n) => Math.round(n * 1e6) / 1e6;
 /**
  * Lets the customer share their exact delivery spot:
  * "Use my current location" (GPS) or tap / drag the pin on a map.
+ * Uses Google Maps when a key is set, otherwise (or if Google fails) OpenStreetMap.
  * value = { lat, lng } | null
  */
-export default function LocationPicker({ t, value, onChange }) {
+export default function LocationPicker({ t, value, onChange, googleKey }) {
   const [showMap, setShowMap] = useState(Boolean(value));
+  const [engine, setEngine] = useState(googleKey ? "google" : "osm");
   const [status, setStatus] = useState(""); // "" | locating | denied | unsupported
   const mapEl = useRef(null);
-  const mapRef = useRef(null);
-  const markerRef = useRef(null);
+  const pin = useRef(null); // { move(ll) } for the active map
+  const cleanup = useRef(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
-  // Create the map (Leaflet is loaded only when the map is first needed).
+  // If Google rejects the key (wrong key / not allowed on this site), switch to OpenStreetMap.
   useEffect(() => {
-    if (!showMap || mapRef.current) return;
+    if (engine !== "google") return;
+    onGoogleAuthFailure(() => setEngine("osm"));
+  }, [engine]);
+
+  // Create the map when it is first needed (or when switching engine).
+  useEffect(() => {
+    if (!showMap || !mapEl.current) return;
     let cancelled = false;
-    (async () => {
+    const el = mapEl.current;
+    const start = value ?? CENTER;
+    const set = (lat, lng) => onChangeRef.current({ lat: round(lat), lng: round(lng) });
+
+    const startOsm = async () => {
       const L = (await import("leaflet")).default;
       await import("leaflet/dist/leaflet.css");
-      if (cancelled || !mapEl.current) return;
-      const start = value ?? CENTER;
-      const map = L.map(mapEl.current, { zoomControl: true, attributionControl: true }).setView(
-        [start.lat, start.lng],
-        value ? 17 : 14
-      );
+      if (cancelled) return;
+      el.innerHTML = "";
+      const map = L.map(el, { zoomControl: true, attributionControl: true }).setView([start.lat, start.lng], value ? 17 : 14);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "© OpenStreetMap",
       }).addTo(map);
       const icon = L.divIcon({ className: "map-pin", html: "<span></span>", iconSize: [30, 42], iconAnchor: [15, 40] });
       const marker = L.marker([start.lat, start.lng], { draggable: true, icon }).addTo(map);
-      const set = (ll) => onChange({ lat: round(ll.lat), lng: round(ll.lng) });
-      marker.on("dragend", () => set(marker.getLatLng()));
+      marker.on("dragend", () => {
+        const p = marker.getLatLng();
+        set(p.lat, p.lng);
+      });
       map.on("click", (e) => {
         marker.setLatLng(e.latlng);
-        set(e.latlng);
+        set(e.latlng.lat, e.latlng.lng);
       });
-      // The pin starts at the town centre; nothing is saved until the customer taps or drags.
-      mapRef.current = map;
-      markerRef.current = marker;
+      pin.current = {
+        move: (ll) => {
+          marker.setLatLng([ll.lat, ll.lng]);
+          map.setView([ll.lat, ll.lng], 17);
+        },
+      };
+      cleanup.current = () => map.remove();
       setTimeout(() => map.invalidateSize(), 150);
-    })();
+    };
+
+    const startGoogle = async () => {
+      try {
+        const maps = await loadGoogleMaps(googleKey);
+        const { Map } = await maps.importLibrary("maps");
+        const { Marker } = await maps.importLibrary("marker");
+        if (cancelled) return;
+        el.innerHTML = "";
+        const map = new Map(el, {
+          center: start,
+          zoom: value ? 17 : 14,
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: false,
+          clickableIcons: false,
+          gestureHandling: "greedy",
+        });
+        const marker = new Marker({ position: start, map, draggable: true });
+        marker.addListener("dragend", () => {
+          const p = marker.getPosition();
+          set(p.lat(), p.lng());
+        });
+        map.addListener("click", (e) => {
+          marker.setPosition(e.latLng);
+          set(e.latLng.lat(), e.latLng.lng());
+        });
+        pin.current = {
+          move: (ll) => {
+            marker.setPosition(ll);
+            map.setCenter(ll);
+            map.setZoom(17);
+          },
+        };
+        cleanup.current = null;
+      } catch {
+        if (!cancelled) setEngine("osm"); // Google not available: use OpenStreetMap
+      }
+    };
+
+    cleanup.current?.();
+    cleanup.current = null;
+    if (engine === "google") startGoogle();
+    else startOsm();
+    // The pin starts at the town centre; nothing is saved until the customer taps or drags.
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showMap]);
+  }, [showMap, engine]);
 
   // Clean up when the form closes.
-  useEffect(
-    () => () => {
-      mapRef.current?.remove();
-      mapRef.current = null;
-    },
-    []
-  );
+  useEffect(() => () => cleanup.current?.(), []);
 
   const useGps = () => {
     if (!("geolocation" in navigator)) return setStatus("unsupported");
@@ -80,9 +136,7 @@ export default function LocationPicker({ t, value, onChange }) {
       (pos) => {
         const ll = { lat: round(pos.coords.latitude), lng: round(pos.coords.longitude) };
         onChange(ll);
-        // If the map is already open, move the pin there too.
-        markerRef.current?.setLatLng([ll.lat, ll.lng]);
-        mapRef.current?.setView([ll.lat, ll.lng], 17);
+        pin.current?.move(ll); // if the map is already open, move the pin there too
         setShowMap(true);
         setStatus("");
       },
@@ -114,7 +168,7 @@ export default function LocationPicker({ t, value, onChange }) {
 
       {showMap && (
         <>
-          <div className="loc__map" ref={mapEl} />
+          <div className="loc__map" ref={mapEl} key={engine} />
           <p className="loc__hint">{t.locHint}</p>
         </>
       )}

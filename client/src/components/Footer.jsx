@@ -34,6 +34,7 @@ export default function Footer({ t, lang, config, onPolicy }) {
           <h4>{t.footerInfo}</h4>
           <ul className="footer__info">
             <li>🛵 {t.deliveryBadge}</li>
+            <li>🎁 {t.freeDelivery}</li>
             <li>🕙 {t.footerHours}</li>
             <li>📍 {t.footerArea}</li>
             <li>💵 {t.payNote}</li>
