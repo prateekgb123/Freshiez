@@ -1,4 +1,4 @@
-import { Tag, Nut, Apple } from "lucide-react";
+import { Tag, Nut, Apple, Sprout, Plus } from "lucide-react";
 import QtyStepper from "./QtyStepper.jsx";
 import { qtyLabel } from "../timing.js";
 
@@ -29,7 +29,7 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
   return (
     <article className={`card ${outOfStock ? "card--out" : ""}`}>
       <div className="card__img">
-        <img src={p.image} alt={name} loading="lazy" width="600" height="600" />
+        <img src={p.image} alt={name} loading="lazy" decoding="async" width="600" height="600" />
         {outOfStock ? (
           <span className="tag tag--out">{t.outOfStock}</span>
         ) : (
@@ -84,7 +84,7 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
             </>
           ) : (
             <button className="btn btn--primary btn--block" onClick={() => setQty(p.id, q.min)}>
-              + {t.add} {qtyLabel(q.min, t)}
+              <Plus className="ico" aria-hidden="true" /> {t.add} {qtyLabel(q.min, t)}
             </button>
           )}
         </div>
@@ -96,15 +96,17 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
 function ComingSoonCard({ t, lang, items }) {
   return (
     <article className="card card--soon">
-      <div className="soon__emojis" aria-hidden="true">
-        {items.map((f) => (
-          <span key={f.en}>{f.emoji}</span>
-        ))}
+      <div className="soon__art" aria-hidden="true">
+        <Sprout size={44} strokeWidth={1.6} />
       </div>
       <div className="card__body">
         <h3 className="card__name">{t.comingTitle}</h3>
         <p className="card__sub">{t.comingText}</p>
-        <p className="soon__list">{items.map((f) => (lang === "kn" ? f.kn : f.en)).join(" · ")}</p>
+        <ul className="soon__list">
+          {items.map((f) => (
+            <li key={f.en}>{lang === "kn" ? f.kn : f.en}</li>
+          ))}
+        </ul>
       </div>
     </article>
   );

@@ -43,9 +43,9 @@ export default function Hero({ t, config, lang }) {
         </div>
 
         <div className="bento" aria-hidden="true">
-          <img className="bento__a" src="/img/hero-cashew.webp" alt="" width="640" height="800" />
-          <img className="bento__b" src="/img/hero-pista.webp" alt="" width="480" height="480" />
-          <img className="bento__c" src="/img/hero-dalambi.webp" alt="" width="480" height="480" />
+          <img className="bento__a" src="/img/hero-cashew.webp" alt="" width="640" height="800" fetchPriority="high" />
+          <img className="bento__b" src="/img/hero-pista.webp" alt="" width="480" height="480" loading="lazy" decoding="async" />
+          <img className="bento__c" src="/img/hero-dalambi.webp" alt="" width="480" height="480" loading="lazy" decoding="async" />
           <div className="bento__badge">
             <strong>2–3</strong>
             <span>{t.hrs}</span>

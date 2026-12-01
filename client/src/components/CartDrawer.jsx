@@ -274,7 +274,10 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
           ) : (
             <span className="drawer__spacer" />
           )}
-          <h2>{titles[view]}</h2>
+          <h2>
+            {titles[view]}
+            {view === "cart" && lines.length > 0 && <span className="drawer__count">{lines.length}</span>}
+          </h2>
           <button className="icon-btn" onClick={close} aria-label="Close">
             <X size={18} />
           </button>
@@ -372,10 +375,6 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                       <dd className={charge === 0 ? "is-free" : ""}>{charge === 0 ? t.free : formatPrice(charge)}</dd>
                     </div>
                   )}
-                  <div className="summary__total">
-                    <dt>{t.total}</dt>
-                    <dd>{allPriced ? formatPrice(total) : t.toConfirm}</dd>
-                  </div>
                 </dl>
                 {delivery.freeAbove != null && allPriced && toFree > 0 && (
                   <div className="free-bar" aria-hidden="true">
@@ -388,9 +387,15 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                   </p>
                 )}
                 {charge === 0 && delivery.freeAbove != null && <p className="free-hint free-hint--ok"><PartyPopper className="ico" aria-hidden="true" /> {t.freeOk}</p>}
-                <button className="btn btn--dark btn--block btn--lg" onClick={() => go("details")}>
-                  {t.checkout} <ArrowRight className="ico" aria-hidden="true" />
-                </button>
+                <div className="checkout-row">
+                  <div className="checkout-row__total">
+                    <span>{t.total}</span>
+                    <strong>{allPriced ? formatPrice(total) : t.toConfirm}</strong>
+                  </div>
+                  <button className="btn btn--dark btn--lg" onClick={() => go("details")}>
+                    {t.checkout} <ArrowRight className="ico" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             )}
           </>
@@ -620,13 +625,15 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
               )}
             </div>
             <div className="drawer__foot">
-              <div className="total">
-                <span>{t.total}</span>
-                <strong>{allPriced ? formatPrice(total) : t.toConfirm}</strong>
+              <div className="checkout-row">
+                <div className="checkout-row__total">
+                  <span>{t.total}</span>
+                  <strong>{allPriced ? formatPrice(total) : t.toConfirm}</strong>
+                </div>
+                <button className="btn btn--whatsapp btn--lg" type="submit" disabled={submitting || outside}>
+                  <WhatsAppIcon /> {submitting ? t.placing : t.placeOrder}
+                </button>
               </div>
-              <button className="btn btn--whatsapp btn--block btn--lg" type="submit" disabled={submitting || outside}>
-                <WhatsAppIcon /> {submitting ? t.placing : t.placeOrder}
-              </button>
             </div>
           </form>
         )}
