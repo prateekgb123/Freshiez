@@ -10,14 +10,20 @@ Everything is in **`server/config.js`**:
 
 | What | Where |
 |---|---|
-| WhatsApp number that receives orders | `WHATSAPP_NUMBER` (or the `WHATSAPP_NUMBER` environment variable on Vercel), e.g. `919876543210` |
-| Prices | `pricePerKg` = wholesale price per kg (`null` shows "Price coming soon"); optional `mrpPerKg` shows the normal shop price crossed out |
-| "More fruits coming soon" list | `COMING_SOON` |
+| Products, prices (per kg), descriptions, photos | `PRODUCTS` |
+| Out of stock | set `inStock: false` on a product |
+| Bulk prices | `bulk: [{ minKg: 5, pricePerKg: 1000 }]` on a product |
+| Delivery charge / minimum order | `DELIVERY.charge` (0 = Free), `DELIVERY.minOrder` |
 | Delivery pincodes | `DELIVERY.pincodes` |
-| Quantity steps | `MIN_KG`, `STEP_KG`, `MAX_KG` |
-| Order hours | `ORDER_HOURS` (10 AM – 8 PM). Orders outside these hours show a note and are marked in the WhatsApp message |
+| Order hours, evening cut-off | `ORDER_HOURS` (`sameDayCutoff: 18` = 6 PM) |
+| Holiday / shop closed today | `HOLIDAY.closedToday: true` |
+| Shop address, phone numbers, FSSAI number | `SHOP` |
+| WhatsApp number that receives orders | `WHATSAPP_NUMBER` |
+| "More fruits coming soon" list | `COMING_SOON` |
 
-You can change the footer text and order hours in `client/src/i18n.js`. That file holds all on-screen text, in English and Kannada.
+Product photos live in `client/public/img/`. Policy text is in `client/src/components/Policies.jsx`; all other on-screen text (English + Kannada) is in `client/src/i18n.js`.
+
+After editing, run `git add -A`, `git commit -m "..."`, `git push` and the live site updates in about a minute.
 
 ## Run on your computer
 

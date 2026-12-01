@@ -2,32 +2,40 @@ import express from "express";
 import {
   COMING_SOON,
   DELIVERY,
+  HOLIDAY,
   MAX_KG,
   MIN_KG,
   ORDER_HOURS,
   PRODUCTS,
+  SHOP,
   STEP_KG,
   WHATSAPP_NUMBER,
+  rateFor,
 } from "./config.js";
 
 const app = express();
-
-function isOpenNow() {
-  const h = Number(
-    new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date())
-  );
-  return h >= ORDER_HOURS.open && h < ORDER_HOURS.close;
-}
 app.use(express.json({ limit: "20kb" }));
 
-const money = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
+const money = (n) =>
+  `₹${Number(n).toLocaleString("en-IN", Number.isInteger(Number(n)) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const kg = (n) => `${n} kg`;
+const hourLabel = (h) => `${((h + 11) % 12) + 1} ${h < 12 ? "AM" : "PM"}`;
+
+// Current hour in India (0–23).
+const istHour = () =>
+  Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date()));
 
 const isValidQty = (q) =>
-  typeof q === "number" &&
-  q >= MIN_KG &&
-  q <= MAX_KG &&
-  Number.isInteger((q - MIN_KG) / STEP_KG);
+  typeof q === "number" && q >= MIN_KG && q <= MAX_KG && Number.isInteger((q - MIN_KG) / STEP_KG);
+
+// What to tell the shop about when to deliver an "as soon as possible" order.
+function asapNote() {
+  const h = istHour();
+  if (HOLIDAY.closedToday) return "Shop closed today – deliver on next working day.";
+  if (h < ORDER_HOURS.open) return `Placed before opening – deliver after ${hourLabel(ORDER_HOURS.open)}.`;
+  if (h >= ORDER_HOURS.sameDayCutoff) return "Placed in the evening – deliver tomorrow morning.";
+  return `Please deliver within ${DELIVERY.promiseHours} hours.`;
+}
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 
@@ -36,9 +44,10 @@ app.get("/api/config", (_req, res) => {
     products: PRODUCTS,
     comingSoon: COMING_SOON,
     orderHours: ORDER_HOURS,
+    holiday: HOLIDAY,
     delivery: DELIVERY,
+    shop: SHOP,
     quantity: { min: MIN_KG, step: STEP_KG, max: MAX_KG },
-    whatsappReady: WHATSAPP_NUMBER.length >= 10,
     whatsappNumber: WHATSAPP_NUMBER,
   });
 });
@@ -56,8 +65,9 @@ app.post("/api/orders", (req, res) => {
 
   // --- customer ---
   const name = String(customer?.name || "").trim();
-  const phone = String(customer?.phone || "").replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
-  // Address parts (like Flipkart/Amazon): house/flat/shop + area/street.
+  const cleanPhone = (v) => String(v || "").replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+  const phone = cleanPhone(customer?.phone);
+  const altPhone = cleanPhone(customer?.altPhone);
   const house = String(customer?.house || "").trim();
   const area = String(customer?.area || customer?.address || "").trim();
   const landmark = String(customer?.landmark || "").trim();
@@ -72,8 +82,19 @@ app.post("/api/orders", (req, res) => {
       ? `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`
       : null;
 
+  // Delivery time: as soon as possible, or a chosen 1-hour slot today/tomorrow.
+  const when = customer?.when || {};
+  let whenText = `As soon as possible – ${asapNote()}`;
+  if (when.type === "slot") {
+    const h = Number(when.hour);
+    const day = when.day === "tomorrow" ? "Tomorrow" : "Today";
+    if (!Number.isInteger(h) || h < ORDER_HOURS.open || h >= ORDER_HOURS.close) errors.when = "when";
+    else whenText = `${day}, ${hourLabel(h)} – ${hourLabel(h + 1)}`;
+  }
+
   if (name.length < 2) errors.name = "name";
   if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = "phone";
+  if (altPhone && !/^[6-9]\d{9}$/.test(altPhone)) errors.altPhone = "altPhone";
   if (house.length < 1) errors.house = "house";
   if (area.length < 3) errors.area = "area";
   if (!DELIVERY.pincodes.includes(pincode)) errors.pincode = "pincode";
@@ -90,57 +111,62 @@ app.post("/api/orders", (req, res) => {
         errors.items = "invalid";
         break;
       }
-      lines.push({
-        product,
-        qty,
-        amount: product.pricePerKg == null ? null : product.pricePerKg * qty,
-      });
+      if (product.inStock === false) {
+        errors.items = "outOfStock";
+        break;
+      }
+      const rate = product.pricePerKg == null ? null : rateFor(product, qty);
+      lines.push({ product, qty, rate, amount: rate == null ? null : rate * qty });
     }
   }
+
+  const allPriced = lines.length > 0 && lines.every((l) => l.amount != null);
+  const subtotal = allPriced ? lines.reduce((s, l) => s + l.amount, 0) : null;
+  if (subtotal != null && DELIVERY.minOrder && subtotal < DELIVERY.minOrder) errors.minOrder = "minOrder";
 
   if (Object.keys(errors).length) {
     return res.status(400).json({ ok: false, errors });
   }
 
-  const allPriced = lines.every((l) => l.amount != null);
-  const total = allPriced ? lines.reduce((s, l) => s + l.amount, 0) : null;
+  const charge = typeof DELIVERY.charge === "number" ? DELIVERY.charge : null;
+  const total = subtotal == null ? null : subtotal + (charge || 0);
   const orderId = makeOrderId();
 
   const itemText = lines
     .map((l, i) => {
-      const price = l.amount == null ? "price to confirm" : money(l.amount);
-      return `${i + 1}. ${l.product.name} (${l.product.nameKn}) – ${kg(l.qty)} – ${price}`;
+      const price = l.amount == null ? "price to confirm" : `${money(l.rate)}/kg = ${money(l.amount)}`;
+      return `${i + 1}. ${l.product.name} (${l.product.local}) – ${kg(l.qty)} – ${price}`;
     })
     .join("\n");
 
   const message = [
-    `*New Freshiez Order* 🍎`,
+    `*New Freshiez Order* 🛒`,
     `Order ID: ${orderId}`,
     ``,
     `*Items*`,
     itemText,
     ``,
+    subtotal != null ? `Subtotal: ${money(subtotal)}` : null,
+    charge != null ? `Delivery: ${charge === 0 ? "Free" : money(charge)}` : null,
     `*Total:* ${total == null ? "To be confirmed" : money(total)}`,
     `*Payment:* Cash / UPI on delivery`,
     ``,
     `*Customer*`,
     `Name: ${name}`,
     `Phone: ${phone}`,
+    altPhone ? `Alternate phone: ${altPhone}` : null,
     `Deliver to (${addressType}):`,
-    `${house}`,
-    `${area}`,
+    house,
+    area,
     landmark ? `Landmark: ${landmark}` : null,
     `${DELIVERY.city} – ${pincode}`,
     mapLink ? `📍 Location on map: ${mapLink}` : `📍 Location on map: not shared`,
     ``,
-    isOpenNow()
-      ? `Please deliver within ${DELIVERY.promiseHours} hours. Thank you!`
-      : `(Placed outside order hours ${ORDER_HOURS.label} – deliver after opening.)`,
+    `*Delivery time:* ${whenText}`,
   ]
     .filter((l) => l !== null)
     .join("\n");
 
-  // If the number isn't set yet, wa.me/?text= lets the sender pick a chat.
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   res.json({ ok: true, orderId, total, message, whatsappUrl });

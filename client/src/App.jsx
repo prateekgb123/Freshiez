@@ -7,6 +7,13 @@ import ProductSections from "./components/ProductGrid.jsx";
 import Wholesale from "./components/Wholesale.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import Footer from "./components/Footer.jsx";
+import Policies from "./components/Policies.jsx";
+import { formatPrice, rateFor } from "./components/ProductGrid.jsx";
+import { readPending } from "./timing.js";
+
+// After a page reload the browser may still hold our old cart-popup history
+// entry; clear it so the phone's Back button behaves normally (#6).
+if (typeof history !== "undefined" && history.state?.fz) history.replaceState(null, "");
 
 const load = (key, fallback) => {
   try {
@@ -21,7 +28,9 @@ export default function App() {
   const [cart, setCart] = useState(() => load("fz-cart", {})); // { productId: kg }
   const [config, setConfig] = useState(null);
   const [loadError, setLoadError] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
+  // Re-open the "Send on WhatsApp" step if the customer left before confirming.
+  const [cartOpen, setCartOpen] = useState(() => Boolean(readPending()));
+  const [policy, setPolicy] = useState(null); // which policy popup is open
 
   const t = T[lang];
 
@@ -38,11 +47,13 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Drop cart entries for products that no longer exist.
+  // Drop cart entries for products that no longer exist or are out of stock.
   useEffect(() => {
     if (!config) return;
     setCart((c) =>
-      Object.fromEntries(Object.entries(c).filter(([id]) => config.products.some((p) => p.id === id)))
+      Object.fromEntries(
+        Object.entries(c).filter(([id]) => config.products.some((p) => p.id === id && p.inStock !== false))
+      )
     );
   }, [config]);
 
@@ -62,9 +73,9 @@ export default function App() {
     if (!config) return null;
     let sum = 0;
     for (const [id, kg] of Object.entries(cart)) {
-      const price = config.products.find((p) => p.id === id)?.pricePerKg;
-      if (price == null) return null;
-      sum += price * kg;
+      const product = config.products.find((p) => p.id === id);
+      if (!product || product.pricePerKg == null) return null;
+      sum += rateFor(product, kg) * kg;
     }
     return sum;
   }, [cart, config]);
@@ -79,7 +90,7 @@ export default function App() {
         onOpenCart={() => setCartOpen(true)}
       />
       <main>
-        <Hero t={t} />
+        <Hero t={t} config={config} lang={lang} />
         <HowItWorks t={t} />
         <Wholesale t={t} />
         <ProductSections
@@ -92,7 +103,8 @@ export default function App() {
           setQty={setQty}
         />
       </main>
-      <Footer t={t} config={config} />
+      <Footer t={t} lang={lang} config={config} onPolicy={setPolicy} />
+      <Policies which={policy} onClose={() => setPolicy(null)} t={t} lang={lang} config={config} />
       {itemCount > 0 && <div className="cart-spacer" aria-hidden="true" />}
 
       {itemCount > 0 && !cartOpen && (
@@ -115,7 +127,7 @@ export default function App() {
               {itemCount} {itemCount === 1 ? t.item : t.items}
             </strong>
             <small>
-              {totalKg} {t.kg} · {cartTotal == null ? t.toConfirm : `₹${cartTotal.toLocaleString("en-IN")}`}
+              {totalKg} {t.kg} · {cartTotal == null ? t.toConfirm : formatPrice(cartTotal)}
             </small>
           </span>
           <span className="cart-bar__cta">

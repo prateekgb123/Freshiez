@@ -1,6 +1,5 @@
-const img = (id, w, h = w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`;
-
-export default function Hero({ t }) {
+export default function Hero({ t, config, lang }) {
+  const holiday = config?.holiday?.closedToday ? (lang === "kn" ? config.holiday.noteKn : config.holiday.note) : null;
   const stats = [
     ["2–3", t.hrs, t.statFast],
     ["₹", t.wholesale, t.statPrice],
@@ -10,6 +9,7 @@ export default function Hero({ t }) {
     <section className="hero">
       <div className="container hero__inner">
         <div className="hero__text">
+          {holiday && <p className="holiday-banner">🚫 {holiday}</p>}
           <div className="chips">
             <span className="chip chip--orange">🏷️ {t.wholesaleBadge}</span>
             <span className="chip">
@@ -42,9 +42,9 @@ export default function Hero({ t }) {
         </div>
 
         <div className="bento" aria-hidden="true">
-          <img className="bento__a" src={img("photo-1726771517475-e7acdd34cd8a", 640, 800)} alt="" />
-          <img className="bento__b" src={img("photo-1568579029378-d2cc4074f57c", 480)} alt="" />
-          <img className="bento__c" src={img("photo-1623012904861-55b324454dec", 480)} alt="" />
+          <img className="bento__a" src="/img/hero-cashew.webp" alt="" width="640" height="800" />
+          <img className="bento__b" src="/img/hero-pista.webp" alt="" width="480" height="480" />
+          <img className="bento__c" src="/img/hero-dalambi.webp" alt="" width="480" height="480" />
           <div className="bento__badge">
             <strong>2–3</strong>
             <span>{t.hrs}</span>

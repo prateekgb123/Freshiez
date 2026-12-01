@@ -1,34 +1,82 @@
 import QtyStepper from "./QtyStepper.jsx";
 
-export const formatPrice = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
+// ₹1,025 for whole rupees, ₹2,562.50 when there are paise.
+export const formatPrice = (n) =>
+  `₹${Number(n).toLocaleString("en-IN", Number.isInteger(Number(n)) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+// Price per kg for a quantity, using the best bulk rate if any (same rule as the server).
+export function rateFor(product, kg) {
+  let rate = product.pricePerKg;
+  for (const tier of product.bulk || []) {
+    if (kg >= tier.minKg && tier.pricePerKg < rate) rate = tier.pricePerKg;
+  }
+  return rate;
+}
 
 function ProductCard({ p, t, lang, qty, q, setQty }) {
   // One language per page: English page shows English (with the local name
   // written in English letters), Kannada page shows only Kannada.
   const name = lang === "kn" ? p.nameKn : p.name;
-  const saving = p.pricePerKg != null && p.mrpPerKg > p.pricePerKg;
+  const desc = lang === "kn" ? p.descKn : p.desc;
+  const outOfStock = p.inStock === false;
+  const bulk = [...(p.bulk || [])].sort((a, b) => a.minKg - b.minKg);
+  const rate = qty && p.pricePerKg != null ? rateFor(p, qty) : null;
   return (
-    <article className="card">
+    <article className={`card ${outOfStock ? "card--out" : ""}`}>
       <div className="card__img">
         <img src={p.image} alt={name} loading="lazy" width="600" height="600" />
-        <span className="tag">🏷️ {t.wholesale}</span>
+        {outOfStock ? (
+          <span className="tag tag--out">{t.outOfStock}</span>
+        ) : (
+          <span className="tag">🏷️ {t.wholesale}</span>
+        )}
       </div>
       <div className="card__body">
         <h3 className="card__name">{name}</h3>
-        {lang === "en" && <p className="card__sub">{p.local}</p>}
+        {lang === "en" && p.local !== p.name && <p className="card__sub">{p.local}</p>}
+        {desc && <p className="card__desc">{desc}</p>}
         <p className="card__price">
           {p.pricePerKg == null ? (
             <span className="muted">{t.priceSoon}</span>
           ) : (
             <>
               <strong>{formatPrice(p.pricePerKg)}</strong> <span className="muted">{t.perKg}</span>
-              {saving && <s className="card__mrp">{formatPrice(p.mrpPerKg)}</s>}
             </>
           )}
         </p>
+        {bulk.length > 0 && (
+          <ul className="card__bulk">
+            {bulk.map((b) => (
+              <li key={b.minKg}>
+                {b.minKg}+ {t.kg}: <b>{formatPrice(b.pricePerKg)}</b>
+                {t.perKg}
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="card__action">
-          {qty ? (
-            <QtyStepper value={qty} q={q} onChange={(v) => setQty(p.id, v)} removeLabel={t.remove} unit={t.kg} />
+          {outOfStock ? (
+            <button className="btn btn--block" disabled>
+              {t.outOfStock}
+            </button>
+          ) : qty ? (
+            <>
+              <QtyStepper
+                value={qty}
+                q={q}
+                onChange={(v) => setQty(p.id, v)}
+                removeLabel={t.remove}
+                unit={t.kg}
+                label={t.qty}
+                t={t}
+              />
+              {rate != null && (
+                <p className="card__line-total">
+                  = <b>{formatPrice(rate * qty)}</b>
+                  {rate < p.pricePerKg && <span className="card__saved"> ({t.bulkApplied})</span>}
+                </p>
+              )}
+            </>
           ) : (
             <button className="btn btn--primary btn--block" onClick={() => setQty(p.id, q.min)}>
               + {t.add} {q.min} {t.kg}

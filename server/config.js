@@ -1,13 +1,28 @@
 // ============================================================
 //  FRESHIEZ — BUSINESS SETTINGS
-//  Edit this file to change prices, products, delivery area
-//  and the WhatsApp number. No database is needed.
+//  Edit this file to change products, prices, stock, delivery
+//  charges, timings and contact details. No database is needed.
+//  After editing: git add -A, git commit, git push (site updates).
 // ============================================================
 
 // WhatsApp number that receives orders: country code + number, digits only.
-// Example: "919876543210". Set it here, or as the WHATSAPP_NUMBER
-// environment variable on Vercel (that one wins if both are set).
+// Set it here, or as the WHATSAPP_NUMBER environment variable on Vercel.
 export const WHATSAPP_NUMBER = (process.env.WHATSAPP_NUMBER || "918861437069").replace(/\D/g, "");
+
+// Shop details shown in the footer and on the order-success screen.
+export const SHOP = {
+  name: "Freshiez",
+  addressLines: ["Hunasikatti Road", "Opp. Khannur College", "J C Vani Aramane", "Ranebennur – 581115"],
+  addressLinesKn: ["ಹುಣಸಿಕಟ್ಟಿ ರಸ್ತೆ", "ಖನ್ನೂರ ಕಾಲೇಜು ಎದುರು", "ಜೆ ಸಿ ವಾಣಿ ಅರಮನೆ", "ರಾಣೇಬೆನ್ನೂರು – 581115"],
+  // Opens Google Maps directions to the shop.
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Hunasikatti Road, Opp Khannur College, Ranebennur 581115"),
+  // Contact numbers (country code + number). First one is the main WhatsApp number.
+  phones: ["918861437069", "919483629047"],
+  // FSSAI licence / registration number (14 digits). Shown in the footer when set.
+  fssai: null,
+};
 
 // Delivery area: Ranebennur main city only.
 export const DELIVERY = {
@@ -17,20 +32,34 @@ export const DELIVERY = {
   // Pincodes we deliver to. Add more if needed.
   pincodes: ["581115"],
   promiseHours: "2–3",
+  // Delivery charge in rupees: 0 = "Free delivery", a number = that charge,
+  // null = don't show anything (confirm on WhatsApp).
+  charge: null,
+  // Minimum order value in rupees (null = no minimum).
+  minOrder: null,
 };
 
 // Order hours (Indian time, 24-hour clock): 10 = 10 AM, 20 = 8 PM.
-export const ORDER_HOURS = { open: 10, close: 20, label: "10 AM – 8 PM" };
+export const ORDER_HOURS = {
+  open: 10,
+  close: 20,
+  label: "10 AM – 8 PM",
+  // Orders placed at or after this hour are delivered the next morning.
+  sameDayCutoff: 18, // 6 PM
+};
+
+// Holiday switch: set closedToday to true on days the shop is closed.
+// Orders are still accepted and marked "deliver on next working day".
+export const HOLIDAY = {
+  closedToday: false,
+  note: "We are closed today. Orders placed now will be delivered on the next working day.",
+  noteKn: "ಇಂದು ನಮಗೆ ರಜೆ. ಈಗ ಮಾಡಿದ ಆರ್ಡರ್ ಮುಂದಿನ ಕೆಲಸದ ದಿನ ತಲುಪಿಸಲಾಗುವುದು.",
+};
 
 // Quantity options in kg: 1, 1.5, 2 ... up to MAX_KG.
 export const MIN_KG = 1;
 export const STEP_KG = 0.5;
 export const MAX_KG = 50;
-
-// pricePerKg = your WHOLESALE price per kg in rupees. mrpPerKg (optional) = normal
-// shop price, shown crossed out so customers see the saving.
-// Leave pricePerKg as null until it's decided: the site shows "Price coming soon"
-// and still accepts the order (you confirm the price on WhatsApp).
 
 // Fruits we plan to add later — shown on a "More fruits coming soon" card.
 export const COMING_SOON = [
@@ -41,78 +70,153 @@ export const COMING_SOON = [
   { en: "Guava", kn: "ಸೀಬೆ", emoji: "🍐" },
   { en: "Watermelon", kn: "ಕಲ್ಲಂಗಡಿ", emoji: "🍉" },
 ];
-const unsplash = (id) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&h=600&q=75`;
 
+// ------------------------------------------------------------
+//  PRODUCTS
+//  pricePerKg : price per kg in rupees
+//  inStock    : false = shows "Out of stock" and can't be ordered
+//  bulk       : optional cheaper rates for bigger orders, e.g.
+//               bulk: [{ minKg: 5, pricePerKg: 1000 }, { minKg: 10, pricePerKg: 980 }]
+//  image      : photo in client/public/img/
+// ------------------------------------------------------------
 export const PRODUCTS = [
   {
-    id: "cashew",
+    id: "cashew-a240",
     category: "dry",
-    name: "Cashew",
-    nameKn: "ಗೋಡಂಬಿ",
-    local: "Godambi",
-    pricePerKg: null, // wholesale price per kg
-    mrpPerKg: null, // optional: shop (MRP) price, shown crossed out
-    image: unsplash("photo-1726771517475-e7acdd34cd8a"),
+    name: "A240 Cashew",
+    nameKn: "A240 ಗೋಡಂಬಿ",
+    local: "A240 Godambi",
+    desc: "Big, whole premium cashews — best for gifting and festivals.",
+    descKn: "ದೊಡ್ಡ ಗಾತ್ರದ ಸಂಪೂರ್ಣ ಉತ್ತಮ ಗೋಡಂಬಿ — ಉಡುಗೊರೆ ಮತ್ತು ಹಬ್ಬಗಳಿಗೆ ಉತ್ತಮ.",
+    pricePerKg: 1025,
+    inStock: true,
+    bulk: [],
+    image: "/img/cashew-a240.webp",
   },
   {
-    id: "badam",
+    id: "cashew-w320",
     category: "dry",
-    name: "Almond (Badam)",
+    name: "W320 Cashew",
+    nameKn: "W320 ಗೋಡಂಬಿ",
+    local: "W320 Godambi",
+    desc: "Whole cashews, medium size — the most popular everyday choice.",
+    descKn: "ಮಧ್ಯಮ ಗಾತ್ರದ ಸಂಪೂರ್ಣ ಗೋಡಂಬಿ — ದಿನನಿತ್ಯ ಬಳಕೆಗೆ ಹೆಚ್ಚು ಜನಪ್ರಿಯ.",
+    pricePerKg: 960,
+    inStock: true,
+    bulk: [],
+    image: "/img/cashew-w320.webp",
+  },
+  {
+    id: "cashew-two-piece",
+    category: "dry",
+    name: "Two Piece Cashew",
+    nameKn: "ಎರಡು ಪೀಸ್ ಗೋಡಂಬಿ",
+    local: "Two Piece Godambi",
+    desc: "Cashews split into two halves — great for sweets, payasa and cooking.",
+    descKn: "ಎರಡು ಹೋಳು ಮಾಡಿದ ಗೋಡಂಬಿ — ಸಿಹಿ, ಪಾಯಸ ಮತ್ತು ಅಡುಗೆಗೆ ಉತ್ತಮ.",
+    pricePerKg: 900,
+    inStock: true,
+    bulk: [],
+    image: "/img/cashew-two-piece.webp",
+  },
+  {
+    id: "cashew-four-piece",
+    category: "dry",
+    name: "Four Piece Cashew",
+    nameKn: "ನಾಲ್ಕು ಪೀಸ್ ಗೋಡಂಬಿ",
+    local: "Four Piece Godambi",
+    desc: "Cashew pieces (quarters) — budget-friendly for cooking and baking.",
+    descKn: "ನಾಲ್ಕು ಹೋಳು ಗೋಡಂಬಿ ತುಂಡುಗಳು — ಅಡುಗೆ ಮತ್ತು ಬೇಕರಿಗೆ ಕಡಿಮೆ ಬೆಲೆ.",
+    pricePerKg: 865,
+    inStock: true,
+    bulk: [],
+    image: "/img/cashew-four-piece.webp",
+  },
+  {
+    id: "badami",
+    category: "dry",
+    name: "Almond",
     nameKn: "ಬಾದಾಮಿ",
     local: "Badami",
-    pricePerKg: null, // wholesale price per kg
-    mrpPerKg: null, // optional: shop (MRP) price, shown crossed out
-    image: unsplash("photo-1602948750761-97ea79ee42ec"),
+    desc: "Crunchy, healthy almonds for daily soaking and snacking.",
+    descKn: "ನೆನೆಸಿ ತಿನ್ನಲು ಮತ್ತು ತಿಂಡಿಗೆ ಉತ್ತಮ ಗರಿಗರಿ ಬಾದಾಮಿ.",
+    pricePerKg: 1075,
+    inStock: true,
+    bulk: [],
+    image: "/img/badami.webp",
   },
   {
-    id: "dry-grapes",
+    id: "drakshi",
     category: "dry",
     name: "Dry Grapes (Raisins)",
     nameKn: "ಒಣ ದ್ರಾಕ್ಷಿ",
-    local: "Vana Drakshi",
-    pricePerKg: null, // wholesale price per kg
-    mrpPerKg: null, // optional: shop (MRP) price, shown crossed out
-    image: unsplash("photo-1598111388756-b2285cca0458"),
+    local: "Drakshi",
+    desc: "Sweet dry grapes for sweets, kheer and snacking.",
+    descKn: "ಸಿಹಿ, ಪಾಯಸ ಮತ್ತು ತಿಂಡಿಗೆ ರುಚಿಯಾದ ಒಣ ದ್ರಾಕ್ಷಿ.",
+    pricePerKg: 480,
+    inStock: true,
+    bulk: [],
+    image: "/img/drakshi.webp",
   },
   {
-    id: "dates",
+    id: "pista",
     category: "dry",
-    name: "Dates",
-    nameKn: "ಉತ್ತತ್ತಿ",
-    local: "Uttati",
-    pricePerKg: null, // wholesale price per kg
-    mrpPerKg: null, // optional: shop (MRP) price, shown crossed out
-    image: unsplash("photo-1691657917109-c6e027eac44a"),
+    name: "Pistachio",
+    nameKn: "ಪಿಸ್ತಾ",
+    local: "Pista",
+    desc: "Premium pistachios — a tasty, healthy snack and great for sweets.",
+    descKn: "ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಪಿಸ್ತಾ — ರುಚಿಯಾದ ಆರೋಗ್ಯಕರ ತಿಂಡಿ, ಸಿಹಿಗೂ ಉತ್ತಮ.",
+    pricePerKg: 2000,
+    inStock: true,
+    bulk: [],
+    image: "/img/pista.webp",
   },
   {
-    id: "apple",
-    category: "fresh",
-    name: "Apple",
-    nameKn: "ಸೇಬು",
-    local: "Sebu",
-    pricePerKg: null, // wholesale price per kg
-    mrpPerKg: null, // optional: shop (MRP) price, shown crossed out
-    image: unsplash("photo-1568579029378-d2cc4074f57c"),
+    id: "anjur",
+    category: "dry",
+    name: "Dried Fig",
+    nameKn: "ಅಂಜೂರ",
+    local: "Anjur",
+    desc: "Soft dried figs, rich in fibre — soak overnight and eat.",
+    descKn: "ನಾರಿನಂಶ ಹೆಚ್ಚಿರುವ ಮೃದುವಾದ ಅಂಜೂರ — ರಾತ್ರಿ ನೆನೆಸಿ ತಿನ್ನಿ.",
+    pricePerKg: 1100,
+    inStock: true,
+    bulk: [],
+    image: "/img/anjur.webp",
   },
   {
-    id: "pomegranate",
+    id: "dalambi-big",
     category: "fresh",
-    name: "Pomegranate",
-    nameKn: "ದಾಳಿಂಬೆ",
-    local: "Dalimbe",
-    pricePerKg: null, // wholesale price per kg
-    mrpPerKg: null, // optional: shop (MRP) price, shown crossed out
-    image: unsplash("photo-1623012904861-55b324454dec"),
+    name: "Pomegranate – Big",
+    nameKn: "ದಾಳಿಂಬೆ – ದೊಡ್ಡ ಗಾತ್ರ",
+    local: "Dalambi (Big size)",
+    desc: "Big, juicy red pomegranates — sweet and fresh.",
+    descKn: "ದೊಡ್ಡ ಗಾತ್ರದ ರಸಭರಿತ ಕೆಂಪು ದಾಳಿಂಬೆ — ಸಿಹಿ ಮತ್ತು ತಾಜಾ.",
+    pricePerKg: 220,
+    inStock: true,
+    bulk: [],
+    image: "/img/dalambi-big.webp",
   },
   {
-    id: "papaya",
+    id: "dalambi-medium",
     category: "fresh",
-    name: "Papaya",
-    nameKn: "ಪಪ್ಪಾಯಿ",
-    local: "Pappayi",
-    pricePerKg: null, // wholesale price per kg
-    mrpPerKg: null, // optional: shop (MRP) price, shown crossed out
-    image: unsplash("photo-1541472596887-494ee5c0fe30"),
+    name: "Pomegranate – Medium",
+    nameKn: "ದಾಳಿಂಬೆ – ಮಧ್ಯಮ ಗಾತ್ರ",
+    local: "Dalambi (Medium size)",
+    desc: "Medium-size fresh pomegranates — great value for daily juice.",
+    descKn: "ಮಧ್ಯಮ ಗಾತ್ರದ ತಾಜಾ ದಾಳಿಂಬೆ — ದಿನನಿತ್ಯ ಜ್ಯೂಸ್‌ಗೆ ಉತ್ತಮ ಬೆಲೆ.",
+    pricePerKg: 170,
+    inStock: true,
+    bulk: [],
+    image: "/img/dalambi-medium.webp",
   },
 ];
+
+// Price per kg for a quantity, using the best matching bulk rate if any.
+export function rateFor(product, kg) {
+  let rate = product.pricePerKg;
+  for (const tier of product.bulk || []) {
+    if (kg >= tier.minKg && tier.pricePerKg < rate) rate = tier.pricePerKg;
+  }
+  return rate;
+}

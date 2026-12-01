@@ -1872,3 +1872,317 @@ html[lang="kn"] .hero h1 {
   border: 1.5px solid var(--green);
   font-size: 0.72rem;
 }
+
+/* =====================================================
+   v5: product details, stock, bulk, qty notes, delivery
+   time, WhatsApp send step, shop address, policies
+   ===================================================== */
+.card__desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card__bulk {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--cream);
+  font-size: 0.78rem;
+  color: #8a4a00;
+  display: grid;
+  gap: 2px;
+}
+.card__line-total {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+.card__line-total b {
+  color: var(--forest);
+}
+.card__saved {
+  color: var(--green);
+  font-weight: 600;
+}
+.card--out .card__img img {
+  filter: grayscale(0.85);
+  opacity: 0.7;
+}
+.tag--out {
+  background: #fdecea !important;
+  color: var(--red) !important;
+}
+.card--out .btn:disabled {
+  background: #eef1ef;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Quantity note (min / max / rounded) */
+.stepper-wrap {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+.line .stepper-wrap {
+  max-width: 220px;
+}
+.stepper__note {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #9a5200;
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 4px 8px;
+  animation: fade 0.2s ease-out backwards;
+}
+
+/* Summary extras */
+.summary dd.is-free {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* Delivery time */
+.when-note {
+  font-size: 0.86rem;
+  border-radius: var(--r-sm);
+  padding: 8px 12px;
+  background: var(--leaf);
+  color: var(--green-dark);
+  font-weight: 600;
+}
+.when-note--beforeOpen,
+.when-note--evening,
+.when-note--holiday {
+  background: var(--cream);
+  color: #9a5200;
+}
+.slots {
+  display: grid;
+  gap: 10px;
+}
+.slots__days {
+  display: flex;
+  gap: 8px;
+}
+.chip-btn {
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  min-height: 38px;
+}
+.chip-btn.is-on {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--white);
+}
+.chip-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.slots__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.slot {
+  border: 1.5px solid var(--line);
+  background: #fbfcfb;
+  border-radius: var(--r-sm);
+  padding: 9px 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  min-height: 42px;
+}
+.slot.is-on {
+  border-color: var(--green);
+  background: var(--leaf);
+  color: var(--green-dark);
+}
+
+/* Step 3: send on WhatsApp */
+.send {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  text-align: center;
+}
+.send__icon {
+  width: 74px;
+  height: 74px;
+  margin: 8px auto 0;
+  border-radius: 50%;
+  background: var(--wa);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 10px rgba(37, 211, 102, 0.15);
+}
+.send__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--forest);
+}
+.send__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.send__steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: #f6f9f7;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.send__steps li span {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.send__steps li.is-on {
+  background: var(--leaf);
+  color: var(--forest);
+  font-weight: 600;
+}
+.send__steps li.is-on span {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--white);
+}
+.send__steps li.is-done span {
+  background: var(--leaf);
+  border-color: var(--green);
+  color: var(--green);
+}
+.send__id {
+  background: var(--leaf);
+  border-radius: var(--r-sm);
+  padding: 8px;
+  font-size: 0.92rem;
+}
+.send__help {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.link-btn--muted {
+  color: var(--muted);
+  justify-self: center;
+}
+.drawer__foot .link-btn {
+  text-align: center;
+}
+
+/* Holiday banner */
+.holiday-banner {
+  background: #fdecea;
+  border: 1px solid #f5c2bd;
+  color: var(--red);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+/* Footer: shop address, phones, policies */
+.footer__address {
+  font-style: normal;
+  display: grid;
+  gap: 2px;
+  font-size: 0.93rem;
+  margin-bottom: 12px;
+}
+.footer .footer__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--white) !important;
+}
+.footer .footer__phone {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: var(--white) !important;
+}
+.footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.footer__policies button {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: #b9d6c4;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer__policies button:hover {
+  color: var(--white);
+}
+
+/* Policy popup */
+.policy__list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+.policy__contact {
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+/* Compact quantity control inside product cards (fits small phones) */
+.card .stepper {
+  padding: 3px;
+  min-width: 0;
+}
+.card .stepper__btn {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.card .stepper__value {
+  gap: 3px;
+}
+.card .stepper__value input {
+  width: 2.9em;
+  height: 30px;
+}
+.card .stepper__value span {
+  font-size: 0.78rem;
+}

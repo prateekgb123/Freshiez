@@ -1,19 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import QtyStepper from "./QtyStepper.jsx";
-import { formatPrice } from "./ProductGrid.jsx";
+import { formatPrice, rateFor } from "./ProductGrid.jsx";
 import LocationPicker from "./LocationPicker.jsx";
+import { asapStatus, clearPending, deliverySlots, hourLabel, readPending, savePending } from "../timing.js";
 
 const EMPTY = {
   name: "",
   phone: "",
+  altPhone: "",
   addressType: "home",
   pincode: "",
   house: "", // flat / house no., building, shop name
   area: "", // area, street, colony
   landmark: "",
   location: null,
+  when: { type: "asap" },
 };
+
+const STEPS = ["cart", "details", "send", "done"];
 
 // Turn a map point into address parts using OpenStreetMap (free, no key).
 async function reverseGeocode({ lat, lng }) {
@@ -35,34 +40,89 @@ async function reverseGeocode({ lat, lng }) {
   };
 }
 
-// True outside order hours (Indian time), e.g. before 10 AM or after 8 PM.
-export function isClosedNow(hours) {
-  if (!hours) return false;
-  const h = Number(
-    new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date())
-  );
-  return h < hours.open || h >= hours.close;
+const prettyPhone = (n) => (n?.length === 12 ? `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}` : n);
+
+function loadCustomer() {
+  try {
+    const saved = { ...EMPTY, ...JSON.parse(localStorage.getItem("fz-customer")) };
+    if (saved.addressType !== "shop") saved.addressType = "home"; // old saved value "office"
+    if (saved.address && !saved.area) saved.area = saved.address; // old single address box
+    delete saved.address;
+    saved.when = { type: "asap" }; // delivery time is chosen fresh every order
+    return saved;
+  } catch {
+    return EMPTY;
+  }
 }
 
 export default function CartDrawer({ open, onClose, t, lang, config, cart, q, setQty, clearCart }) {
-  const [view, setView] = useState("cart"); // cart | details | done
-  const [form, setForm] = useState(() => {
-    try {
-      const saved = { ...EMPTY, ...JSON.parse(localStorage.getItem("fz-customer")) };
-      if (saved.addressType !== "shop") saved.addressType = "home"; // old saved value "office"
-      if (saved.address && !saved.area) saved.area = saved.address; // old single address box
-      delete saved.address;
-      return saved;
-    } catch {
-      return EMPTY;
-    }
-  });
+  const [view, setView] = useState("cart"); // cart | details | send | done
+  const [form, setForm] = useState(loadCustomer);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(null); // { orderId, whatsappUrl }
+  const [opened, setOpened] = useState(false); // customer tapped "Open WhatsApp"
   const [geo, setGeo] = useState(""); // "" | loading | done | fail
   const autoFilled = useRef({}); // values we filled in, so we never overwrite the customer's own typing
   const geoSeq = useRef(0);
+
+  // ---------- Phone "Back" button support (#6) ----------
+  // Each step is a browser-history entry, so Back goes to the previous step
+  // and finally closes the popup instead of leaving the website.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  useEffect(() => {
+    if (!open) return;
+    const pending = readPending();
+    const first = pending ? "send" : "cart";
+    if (pending) {
+      setResult(pending);
+      setOpened(true);
+    }
+    setView(first);
+    history.pushState({ fz: first, depth: 1 }, "");
+    const onPop = (e) => {
+      const s = e.state?.fz;
+      if (!s) closeRef.current();
+      else setView(s);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [open]);
+
+  const go = (next) => {
+    const cur = history.state?.fz ? history.state : null;
+    if (next === "details") {
+      history.pushState({ fz: "details", depth: (cur?.depth || 1) + 1 }, "");
+      setView("details");
+    } else if (next === "cart" && cur?.fz === "details") {
+      history.back(); // popstate shows the cart
+    } else {
+      history.replaceState({ fz: next, depth: cur?.depth || 1 }, "");
+      setView(next);
+    }
+  };
+
+  const close = () => {
+    const depth = history.state?.fz ? history.state.depth : 0;
+    if (depth) history.go(-depth); // popstate (with no state) closes the popup
+    else onClose();
+  };
+
+  // Lock page scroll + close on Escape while open.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   const fillFromLocation = async (loc) => {
     if (!loc) return setGeo("");
@@ -89,137 +149,152 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     }
   };
 
-  // Lock page scroll + close on Escape while open.
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
-
-  useEffect(() => {
-    if (!open && view === "done") setView("cart");
-  }, [open, view]);
-
   if (!open) return null;
 
+  // ---------- Cart maths ----------
   const products = config?.products ?? [];
   const lines = Object.entries(cart)
     .map(([id, qty]) => ({ p: products.find((x) => x.id === id), qty }))
-    .filter((l) => l.p);
-  const allPriced = lines.every((l) => l.p.pricePerKg != null);
-  const total = lines.reduce((s, l) => s + (l.p.pricePerKg ?? 0) * l.qty, 0);
-  const pincodes = config?.delivery?.pincodes ?? [];
-  const city = lang === "kn" ? config?.delivery?.cityKn : config?.delivery?.city;
+    .filter((l) => l.p && l.p.inStock !== false)
+    .map((l) => ({ ...l, rate: l.p.pricePerKg == null ? null : rateFor(l.p, l.qty) }));
+  const allPriced = lines.length > 0 && lines.every((l) => l.rate != null);
+  const subtotal = lines.reduce((s, l) => s + (l.rate ?? 0) * l.qty, 0);
+  const totalKg = lines.reduce((s, l) => s + l.qty, 0);
+  const delivery = config?.delivery ?? {};
+  const charge = typeof delivery.charge === "number" ? delivery.charge : null;
+  const total = subtotal + (charge || 0);
+  const belowMin = allPriced && delivery.minOrder && subtotal < delivery.minOrder;
+  const pincodes = delivery.pincodes ?? [];
+  const city = lang === "kn" ? delivery.cityKn : delivery.city;
+  const phones = config?.shop?.phones ?? [];
+  const status = asapStatus(config);
+  const slots = deliverySlots(config);
 
   const update = (field) => (e) => {
     const value = e.target.value;
     setForm((f) => ({ ...f, [field]: value }));
     if (errors[field]) setErrors((er) => ({ ...er, [field]: undefined }));
   };
+  const digits = (field) => (e) => update(field)({ target: { value: e.target.value.replace(/\D/g, "") } });
+
+  const setWhen = (when) => {
+    setForm((f) => ({ ...f, when }));
+    if (errors.when) setErrors((er) => ({ ...er, when: undefined }));
+  };
 
   const validate = () => {
     const er = {};
     if (form.name.trim().length < 2) er.name = true;
-    if (!/^[6-9]\d{9}$/.test(form.phone.replace(/\D/g, ""))) er.phone = true;
+    if (!/^[6-9]\d{9}$/.test(form.phone)) er.phone = true;
+    if (form.altPhone && !/^[6-9]\d{9}$/.test(form.altPhone)) er.altPhone = true;
     if (form.house.trim().length < 1) er.house = true;
     if (form.area.trim().length < 3) er.area = true;
     if (!pincodes.includes(form.pincode.trim())) er.pincode = true;
+    if (form.when.type === "slot" && form.when.hour == null) er.when = true;
     return er;
   };
 
+  // Build the order on the server, then show the "Send on WhatsApp" step.
   const submit = async (e) => {
     e.preventDefault();
     const er = validate();
     setErrors(er);
     if (Object.keys(er).length) {
-      document.querySelector(`[name="${Object.keys(er)[0]}"]`)?.focus();
+      const first = Object.keys(er)[0];
+      document.querySelector(`[name="${first}"]`)?.focus();
+      document.querySelector(`[data-field="${first}"]`)?.scrollIntoView({ block: "center" });
       return;
     }
     setSubmitting(true);
-    // Open the tab now (inside the click) so pop-up blockers allow it.
-    const waTab = window.open("", "_blank");
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          items: lines.map((l) => ({ id: l.p.id, qty: l.qty })),
-          customer: { ...form, phone: form.phone.replace(/\D/g, "") },
-        }),
+        body: JSON.stringify({ items: lines.map((l) => ({ id: l.p.id, qty: l.qty })), customer: form }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        waTab?.close();
         setErrors(data.errors ? Object.fromEntries(Object.keys(data.errors).map((k) => [k, true])) : { network: true });
         return;
       }
-      localStorage.setItem("fz-customer", JSON.stringify(form));
-      if (waTab) waTab.location.href = data.whatsappUrl;
-      else window.location.href = data.whatsappUrl;
-      setResult(data);
-      clearCart();
-      setView("done");
+      const { when, ...keep } = form; // remember details for next time (not the delivery time)
+      localStorage.setItem("fz-customer", JSON.stringify(keep));
+      const slotText =
+        form.when.type === "slot"
+          ? `${t[form.when.day]}, ${hourLabel(form.when.hour)} – ${hourLabel(form.when.hour + 1)}`
+          : null;
+      const pending = { orderId: data.orderId, whatsappUrl: data.whatsappUrl, slotText };
+      savePending(pending);
+      setResult(pending);
+      setOpened(false);
+      go("send");
     } catch {
-      waTab?.close();
       setErrors({ network: true });
     } finally {
       setSubmitting(false);
     }
   };
 
-  const title = view === "details" ? t.detailsTitle : view === "done" ? t.steps[2] : t.yourCart;
+  // Customer confirms they pressed Send in WhatsApp (#2).
+  const confirmSent = () => {
+    clearPending();
+    clearCart();
+    go("done");
+  };
+
+  const changeOrder = () => {
+    clearPending();
+    setResult(null);
+    history.replaceState({ fz: "details", depth: history.state?.depth || 1 }, "");
+    setView("details");
+  };
+
+  const titles = { cart: t.yourCart, details: t.detailsTitle, send: t.sendTitle, done: t.steps[3] };
+  const at = STEPS.indexOf(view);
 
   return createPortal(
-    <div className="overlay" onClick={onClose}>
+    <div className="overlay" onClick={close}>
       <aside
         className="drawer"
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-label={titles[view]}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="drawer__head">
           {view === "details" ? (
-            <button className="icon-btn" onClick={() => setView("cart")} aria-label={t.back}>
+            <button className="icon-btn" onClick={() => go("cart")} aria-label={t.back}>
               ←
             </button>
           ) : (
             <span className="drawer__spacer" />
           )}
-          <h2>{title}</h2>
-          <button className="icon-btn" onClick={onClose} aria-label="Close">
+          <h2>{titles[view]}</h2>
+          <button className="icon-btn" onClick={close} aria-label="Close">
             ✕
           </button>
         </div>
 
-        {lines.length + (view === "done" ? 1 : 0) > 0 && (
+        {(lines.length > 0 || view === "send" || view === "done") && (
           <ol className="steps" aria-label="Order steps">
-            {t.steps.map((s, i) => {
-              const at = ["cart", "details", "done"].indexOf(view);
-              return (
-                <li key={s} className={i < at ? "is-done" : i === at ? "is-on" : ""}>
-                  {i === 0 && view === "details" ? (
-                    // Tapping "Cart" goes back to change items / quantities.
-                    <button type="button" className="steps__back" onClick={() => setView("cart")}>
-                      <span>✓</span> {s}
-                    </button>
-                  ) : (
-                    <>
-                      <span>{i < at ? "✓" : i + 1}</span> {s}
-                    </>
-                  )}
-                </li>
-              );
-            })}
+            {t.steps.map((s, i) => (
+              <li key={s} className={i < at ? "is-done" : i === at ? "is-on" : ""}>
+                {i === 0 && view === "details" ? (
+                  // Tapping "Cart" goes back to change items / quantities.
+                  <button type="button" className="steps__back" onClick={() => go("cart")}>
+                    <span>✓</span> {s}
+                  </button>
+                ) : (
+                  <>
+                    <span>{i < at ? "✓" : i + 1}</span> {s}
+                  </>
+                )}
+              </li>
+            ))}
           </ol>
         )}
 
+        {/* ---------------- 1. CART ---------------- */}
         {view === "cart" && (
           <>
             <div className="drawer__body">
@@ -231,7 +306,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
               ) : (
                 <>
                   <ul className="lines">
-                    {lines.map(({ p, qty }) => (
+                    {lines.map(({ p, qty, rate }) => (
                       <li key={p.id} className="line">
                         <img src={p.image} alt="" width="76" height="76" />
                         <div className="line__info">
@@ -250,11 +325,12 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                             </button>
                           </div>
                           <span className="line__price">
-                            {p.pricePerKg == null ? (
+                            {rate == null ? (
                               t.priceSoon
                             ) : (
                               <>
-                                {formatPrice(p.pricePerKg)} {t.perKg} · <b>{formatPrice(p.pricePerKg * qty)}</b>
+                                {formatPrice(rate)} {t.perKg} · <b>{formatPrice(rate * qty)}</b>
+                                {rate < p.pricePerKg && <span className="card__saved"> ({t.bulkApplied})</span>}
                               </>
                             )}
                           </span>
@@ -265,6 +341,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                             removeLabel={t.remove}
                             unit={t.kg}
                             label={t.qty}
+                            t={t}
                           />
                         </div>
                       </li>
@@ -278,22 +355,28 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
               <div className="drawer__foot">
                 <dl className="summary">
                   <div>
-                    <dt>{t.itemsLabel}</dt>
-                    <dd>{lines.length}</dd>
+                    <dt>
+                      {t.itemsLabel} ({lines.length}) · {totalKg} {t.kg}
+                    </dt>
+                    <dd>{allPriced ? formatPrice(subtotal) : t.toConfirm}</dd>
                   </div>
-                  <div>
-                    <dt>{t.weightLabel}</dt>
-                    <dd>
-                      {lines.reduce((s, l) => s + l.qty, 0)} {t.kg}
-                    </dd>
-                  </div>
+                  {charge != null && (
+                    <div>
+                      <dt>{t.deliveryLabel}</dt>
+                      <dd className={charge === 0 ? "is-free" : ""}>{charge === 0 ? t.free : formatPrice(charge)}</dd>
+                    </div>
+                  )}
                   <div className="summary__total">
                     <dt>{t.total}</dt>
                     <dd>{allPriced ? formatPrice(total) : t.toConfirm}</dd>
                   </div>
                 </dl>
-                {!allPriced && <p className="muted small">{t.priceNote}</p>}
-                <button className="btn btn--dark btn--block btn--lg" onClick={() => setView("details")}>
+                {belowMin && (
+                  <p className="notice notice--error small">
+                    {t.minOrderNote.replace("{n}", formatPrice(delivery.minOrder))}
+                  </p>
+                )}
+                <button className="btn btn--dark btn--block btn--lg" onClick={() => go("details")} disabled={belowMin}>
                   {t.checkout} →
                 </button>
               </div>
@@ -301,6 +384,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
           </>
         )}
 
+        {/* ---------------- 2. DETAILS ---------------- */}
         {view === "details" && (
           <form className="form" onSubmit={submit} noValidate>
             <div className="drawer__body">
@@ -315,10 +399,10 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                     {lines.length} {lines.length === 1 ? t.item : t.items}
                   </strong>
                   <span>
-                    {lines.reduce((s, l) => s + l.qty, 0)} {t.kg} · {allPriced ? formatPrice(total) : t.toConfirm}
+                    {totalKg} {t.kg} · {allPriced ? formatPrice(total) : t.toConfirm}
                   </span>
                 </div>
-                <button type="button" className="order-strip__edit" onClick={() => setView("cart")}>
+                <button type="button" className="order-strip__edit" onClick={() => go("cart")}>
                   ✏️ {t.editCart}
                 </button>
               </div>
@@ -338,7 +422,22 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                     autoComplete="tel-national"
                     maxLength={10}
                     value={form.phone}
-                    onChange={(e) => update("phone")({ target: { value: e.target.value.replace(/\D/g, "") } })}
+                    onChange={digits("phone")}
+                  />
+                </div>
+              </Field>
+
+              <Field label={t.altPhone} error={errors.altPhone && t.errors.phone}>
+                <div className="input-prefix">
+                  <span>+91</span>
+                  <input
+                    name="altPhone"
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    placeholder={t.altPhonePh}
+                    value={form.altPhone}
+                    onChange={digits("altPhone")}
                   />
                 </div>
               </Field>
@@ -366,7 +465,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                     placeholder={pincodes[0]}
                     autoComplete="postal-code"
                     value={form.pincode}
-                    onChange={(e) => update("pincode")({ target: { value: e.target.value.replace(/\D/g, "") } })}
+                    onChange={digits("pincode")}
                   />
                 </Field>
                 <Field label={t.city}>
@@ -416,10 +515,74 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                 </div>
               </fieldset>
 
-              {isClosedNow(config?.orderHours) && <p className="notice notice--info">🕙 {t.closedNote}</p>}
+              {/* Delivery time (#14) */}
+              <h4 className="form-section">🕙 {t.secWhen}</h4>
+              <fieldset className="field" data-field="when">
+                <div className="segmented">
+                  <label className={form.when.type === "asap" ? "is-on" : ""}>
+                    <input type="radio" name="whenType" checked={form.when.type === "asap"} onChange={() => setWhen({ type: "asap" })} />
+                    ⚡ {t.whenAsap}
+                  </label>
+                  <label className={form.when.type === "slot" ? "is-on" : ""}>
+                    <input
+                      type="radio"
+                      name="whenType"
+                      checked={form.when.type === "slot"}
+                      onChange={() => setWhen({ type: "slot", day: slots.today.length ? "today" : "tomorrow", hour: null })}
+                    />
+                    📅 {t.whenSlot}
+                  </label>
+                </div>
+
+                {form.when.type === "asap" && (
+                  <p className={`when-note when-note--${status}`}>
+                    {status === "holiday"
+                      ? (lang === "kn" ? config?.holiday?.noteKn : config?.holiday?.note) || t.when_holiday
+                      : t[`when_${status}`]}
+                  </p>
+                )}
+
+                {form.when.type === "slot" && (
+                  <div className="slots">
+                    <div className="slots__days">
+                      {["today", "tomorrow"].map((d) => (
+                        <button
+                          key={d}
+                          type="button"
+                          className={`chip-btn ${form.when.day === d ? "is-on" : ""}`}
+                          disabled={slots[d].length === 0}
+                          onClick={() => setWhen({ type: "slot", day: d, hour: null })}
+                        >
+                          {t[d]}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="slots__grid">
+                      {slots[form.when.day].map((h) => (
+                        <button
+                          key={h}
+                          type="button"
+                          className={`slot ${form.when.hour === h ? "is-on" : ""}`}
+                          onClick={() => setWhen({ ...form.when, hour: h })}
+                        >
+                          {hourLabel(h)} – {hourLabel(h + 1)}
+                        </button>
+                      ))}
+                    </div>
+                    {errors.when && <span className="field__error">{t.errors.when}</span>}
+                  </div>
+                )}
+              </fieldset>
+
               <p className="notice">💵 {t.payNote}</p>
-              {(errors.network || errors.items) && (
-                <p className="notice notice--error">{errors.items ? t.errors.items : t.errors.network}</p>
+              {(errors.network || errors.items || errors.minOrder) && (
+                <p className="notice notice--error">
+                  {errors.items
+                    ? t.errors.items
+                    : errors.minOrder
+                      ? t.minOrderNote.replace("{n}", formatPrice(delivery.minOrder))
+                      : t.errors.network}
+                </p>
               )}
             </div>
             <div className="drawer__foot">
@@ -434,37 +597,96 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
           </form>
         )}
 
-        {view === "done" && result && (
+        {/* ---------------- 3. SEND ON WHATSAPP (#2, #3) ---------------- */}
+        {view === "send" && result && (
+          <>
+            <div className="drawer__body send">
+              <div className="send__icon" aria-hidden="true">
+                <WhatsAppIcon size={40} />
+              </div>
+              <h3 className="send__title">{t.sendHeading}</h3>
+              <ol className="send__steps">
+                <li className={opened ? "is-done" : "is-on"}>
+                  <span>{opened ? "✓" : "1"}</span> {t.sendStep1}
+                </li>
+                <li className={opened ? "is-on" : ""}>
+                  <span>2</span> {t.sendStep2}
+                </li>
+                <li>
+                  <span>3</span> {t.sendStep3}
+                </li>
+              </ol>
+              {/* A real link the customer taps: works inside Instagram/Facebook too. */}
+              <a
+                className="btn btn--whatsapp btn--block btn--lg"
+                href={result.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpened(true)}
+              >
+                <WhatsAppIcon /> {opened ? t.openWhatsAppAgain : t.openWhatsApp}
+              </a>
+              <p className="send__id">
+                {t.orderId}: <strong>{result.orderId}</strong>
+              </p>
+              <p className="send__help">
+                {t.sendTrouble}{" "}
+                {phones[0] && (
+                  <a href={`tel:+${phones[0]}`} className="link-btn link-btn--green">
+                    {prettyPhone(phones[0])}
+                  </a>
+                )}
+              </p>
+            </div>
+            <div className="drawer__foot">
+              <button className={`btn btn--block btn--lg ${opened ? "btn--dark" : "btn--outline"}`} onClick={confirmSent}>
+                ✅ {t.iSentIt}
+              </button>
+              <button type="button" className="link-btn link-btn--muted" onClick={changeOrder}>
+                ← {t.changeOrder}
+              </button>
+            </div>
+          </>
+        )}
+
+        {/* ---------------- 4. DONE ---------------- */}
+        {view === "done" && (
           <div className="drawer__body done">
             <div className="done__check" aria-hidden="true">
               ✓
             </div>
             <h3 className="done__title">{t.successTitle}</h3>
-            <p className="done__text">{isClosedNow(config?.orderHours) ? t.successTextClosed : t.successText}</p>
-            <p className="done__id">
-              {t.orderId}: <strong>{result.orderId}</strong>
+            <p className="done__text">
+              {result?.slotText
+                ? t.successSlot.replace("{when}", result.slotText)
+                : status === "open"
+                  ? t.successText
+                  : t[`when_${status}`]}
             </p>
-            <p className="done__send">💬 {t.successSend}</p>
-
-            {config?.whatsappNumber && (
+            {result && (
+              <p className="done__id">
+                {t.orderId}: <strong>{result.orderId}</strong>
+              </p>
+            )}
+            {phones.length > 0 && (
               <div className="done__help">
                 <p>{t.lateText}</p>
-                <strong className="done__phone">{prettyPhone(config.whatsappNumber)}</strong>
+                {phones.map((n) => (
+                  <strong key={n} className="done__phone">
+                    {prettyPhone(n)}
+                  </strong>
+                ))}
                 <div className="done__actions">
-                  <a className="btn btn--outline" href={`tel:+${config.whatsappNumber}`}>
+                  <a className="btn btn--outline" href={`tel:+${phones[0]}`}>
                     📞 {t.call}
                   </a>
-                  <a className="btn btn--whatsapp" href={`https://wa.me/${config.whatsappNumber}`} target="_blank" rel="noreferrer">
-                    <WhatsAppIcon /> WhatsApp
+                  <a className="btn btn--whatsapp" href={`https://wa.me/${phones[0]}`} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon /> {t.whatsapp}
                   </a>
                 </div>
               </div>
             )}
-
-            <a className="link-btn link-btn--green" href={result.whatsappUrl} target="_blank" rel="noreferrer">
-              {t.openWhatsApp}
-            </a>
-            <button className="btn btn--dark btn--block" onClick={onClose}>
+            <button className="btn btn--dark btn--block" onClick={close}>
               {t.continueShopping}
             </button>
           </div>
@@ -474,8 +696,6 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     document.body
   );
 }
-
-const prettyPhone = (n) => (n?.length === 12 ? `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}` : n);
 
 function Field({ label, error, children }) {
   return (
@@ -487,9 +707,9 @@ function Field({ label, error, children }) {
   );
 }
 
-function WhatsAppIcon() {
+function WhatsAppIcon({ size = 20 }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
       <path
         fill="currentColor"
         d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"

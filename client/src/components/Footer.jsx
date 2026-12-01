@@ -2,8 +2,10 @@ import { Logo } from "./Header.jsx";
 
 const pretty = (n) => (n?.length === 12 ? `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}` : n);
 
-export default function Footer({ t, config }) {
-  const number = config?.whatsappNumber;
+export default function Footer({ t, lang, config, onPolicy }) {
+  const shop = config?.shop;
+  const phones = shop?.phones ?? [];
+  const address = lang === "kn" ? shop?.addressLinesKn : shop?.addressLines;
   return (
     <footer className="footer">
       <div className="container footer__grid">
@@ -13,21 +15,19 @@ export default function Footer({ t, config }) {
         </div>
 
         <div>
-          <h4>{t.footerShop}</h4>
-          <ul>
-            <li>
-              <a href="#dry-fruits">{t.navDry}</a>
-            </li>
-            <li>
-              <a href="#fresh-fruits">{t.navFresh}</a>
-            </li>
-            <li>
-              <a href="#wholesale">{t.navWholesale}</a>
-            </li>
-            <li>
-              <a href="#how">{t.navHow}</a>
-            </li>
-          </ul>
+          <h4>{t.visitShop}</h4>
+          {address && (
+            <address className="footer__address">
+              {address.map((l) => (
+                <span key={l}>{l}</span>
+              ))}
+            </address>
+          )}
+          {shop?.mapsUrl && (
+            <a className="footer__map" href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">
+              🗺️ {t.getDirections}
+            </a>
+          )}
         </div>
 
         <div>
@@ -42,19 +42,31 @@ export default function Footer({ t, config }) {
 
         <div>
           <h4>{t.footerContact}</h4>
-          {number && (
-            <>
-              <p className="footer__phone">{pretty(number)}</p>
-              <a className="btn btn--whatsapp" href={`https://wa.me/${number}`} target="_blank" rel="noreferrer">
-                {t.chatNow}
-              </a>
-            </>
+          {phones.map((n) => (
+            <a key={n} className="footer__phone" href={`tel:+${n}`}>
+              📞 {pretty(n)}
+            </a>
+          ))}
+          {phones[0] && (
+            <a className="btn btn--whatsapp" href={`https://wa.me/${phones[0]}`} target="_blank" rel="noopener noreferrer">
+              {t.chatNow}
+            </a>
           )}
         </div>
       </div>
+
       <div className="container footer__bottom">
-        <span>© {new Date().getFullYear()} Freshiez</span>
-        <span>freshiez.in</span>
+        <span>© {new Date().getFullYear()} Freshiez · freshiez.in</span>
+        <nav className="footer__policies" aria-label="Policies">
+          <button onClick={() => onPolicy("refund")}>{t.polRefund}</button>
+          <button onClick={() => onPolicy("privacy")}>{t.polPrivacy}</button>
+          <button onClick={() => onPolicy("terms")}>{t.polTerms}</button>
+        </nav>
+        {shop?.fssai && (
+          <span>
+            {t.fssai}: {shop.fssai}
+          </span>
+        )}
       </div>
     </footer>
   );
