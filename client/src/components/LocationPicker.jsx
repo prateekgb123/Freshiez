@@ -5,7 +5,7 @@ import { loadGoogleMaps, onGoogleAuthFailure } from "../googleMaps.js";
 const CENTER = { lat: 14.618, lng: 75.634 };
 const WARN_KM = 8; // farther than this from the centre looks outside the city
 
-function distanceKm(a, b) {
+export function distanceKm(a, b) {
   const R = 6371;
   const dLat = ((b.lat - a.lat) * Math.PI) / 180;
   const dLng = ((b.lng - a.lng) * Math.PI) / 180;
@@ -23,7 +23,7 @@ const round = (n) => Math.round(n * 1e6) / 1e6;
  * Uses Google Maps when a key is set, otherwise (or if Google fails) OpenStreetMap.
  * value = { lat, lng } | null
  */
-export default function LocationPicker({ t, value, onChange, googleKey }) {
+export default function LocationPicker({ t, value, onChange, googleKey, center = CENTER, radiusKm = WARN_KM }) {
   const [showMap, setShowMap] = useState(Boolean(value));
   const [engine, setEngine] = useState(googleKey ? "google" : "osm");
   const [status, setStatus] = useState(""); // "" | locating | denied | unsupported
@@ -44,7 +44,7 @@ export default function LocationPicker({ t, value, onChange, googleKey }) {
     if (!showMap || !mapEl.current) return;
     let cancelled = false;
     const el = mapEl.current;
-    const start = value ?? CENTER;
+    const start = value ?? center;
     const set = (lat, lng) => onChangeRef.current({ lat: round(lat), lng: round(lng) });
 
     const startOsm = async () => {
@@ -148,7 +148,7 @@ export default function LocationPicker({ t, value, onChange, googleKey }) {
     );
   };
 
-  const far = value && distanceKm(CENTER, value) > WARN_KM;
+  const far = value && distanceKm(center, value) > radiusKm;
 
   return (
     <div className="loc">
@@ -175,7 +175,7 @@ export default function LocationPicker({ t, value, onChange, googleKey }) {
 
       {value && (
         <div className={`loc__ok ${far ? "is-far" : ""}`}>
-          <span>{far ? "⚠️ " + t.locFar : "✅ " + t.locAdded}</span>
+          <span>{far ? "🚫 " + t.locFar : "✅ " + t.locAdded}</span>
           <button type="button" className="link-btn" onClick={() => onChange(null)}>
             {t.remove}
           </button>

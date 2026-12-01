@@ -5,12 +5,11 @@ import Hero from "./components/Hero.jsx";
 import HowItWorks from "./components/HowItWorks.jsx";
 import ProductSections from "./components/ProductGrid.jsx";
 import Wholesale from "./components/Wholesale.jsx";
-import CartDrawer from "./components/CartDrawer.jsx";
+import CartDrawer, { WhatsAppIcon } from "./components/CartDrawer.jsx";
 import Footer from "./components/Footer.jsx";
 import Policies from "./components/Policies.jsx";
 import Visit from "./components/Visit.jsx";
 import { formatPrice, lineAmount, rateFor } from "./components/ProductGrid.jsx";
-import { readPending } from "./timing.js";
 
 // After a page reload the browser may still hold our old cart-popup history
 // entry; clear it so the phone's Back button behaves normally (#6).
@@ -29,8 +28,8 @@ export default function App() {
   const [cart, setCart] = useState(() => load("fz-cart", {})); // { productId: kg }
   const [config, setConfig] = useState(null);
   const [loadError, setLoadError] = useState(false);
-  // Re-open the "Send on WhatsApp" step if the customer left before confirming.
-  const [cartOpen, setCartOpen] = useState(() => Boolean(readPending()));
+  const [cartOpen, setCartOpen] = useState(false);
+  const [sent, setSent] = useState(null); // WhatsApp link of the order just placed (for the small note)
   const [policy, setPolicy] = useState(null); // which policy popup is open
 
   const t = T[lang];
@@ -43,6 +42,14 @@ export default function App() {
   }, []);
 
   useEffect(() => localStorage.setItem("fz-cart", JSON.stringify(cart)), [cart]);
+  useEffect(() => localStorage.removeItem("fz-pending"), []); // old "send" step data, no longer used
+
+  // Hide the "Opening WhatsApp" note after a while.
+  useEffect(() => {
+    if (!sent) return;
+    const id = setTimeout(() => setSent(null), 30000);
+    return () => clearTimeout(id);
+  }, [sent]);
   useEffect(() => {
     localStorage.setItem("fz-lang", JSON.stringify(lang));
     document.documentElement.lang = lang;
@@ -147,8 +154,30 @@ export default function App() {
         cart={cart}
         q={q}
         setQty={setQty}
-        clearCart={() => setCart({})}
+        onOrdered={(url) => {
+          setCart({});
+          setSent(url);
+        }}
       />
+      {sent && (
+        <div className="sent-note" role="status">
+          <span className="sent-note__icon" aria-hidden="true">
+            <WhatsAppIcon size={22} />
+          </span>
+          <div className="sent-note__text">
+            <strong>{t.sentTitle}</strong>
+            <span>
+              {t.sentText}{" "}
+              <a href={sent} target="_blank" rel="noopener noreferrer">
+                {t.sentAgain}
+              </a>
+            </span>
+          </div>
+          <button className="sent-note__close" onClick={() => setSent(null)} aria-label="Close">
+            ✕
+          </button>
+        </div>
+      )}
     </>
   );
 }

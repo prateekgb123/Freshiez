@@ -56,7 +56,9 @@ export async function googleReverseGeocode(key, { lat, lng }) {
 
   return {
     house: [get(best, "street_number"), get(best, "premise"), get(best, "subpremise")].filter(Boolean).join(", "),
-    area: [...new Set([route, locality].filter(Boolean))].join(", "),
+    // Locality / area name; if Google has none, use the road name instead.
+    area: locality || route,
+    street: locality ? route : "",
     landmark: poiName && !/^\d/.test(poiName) ? `Near ${poiName}` : "",
     pincode: anywhere("postal_code").replace(/\D/g, "").slice(0, 6),
   };

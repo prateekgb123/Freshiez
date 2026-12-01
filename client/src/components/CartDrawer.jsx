@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import QtyStepper from "./QtyStepper.jsx";
 import { formatPrice, lineAmount, rateFor } from "./ProductGrid.jsx";
-import LocationPicker from "./LocationPicker.jsx";
+import LocationPicker, { distanceKm } from "./LocationPicker.jsx";
 import { googleReverseGeocode } from "../googleMaps.js";
-import { asapStatus, clearPending, deliveryCharge, deliverySlots, hourLabel, readPending, savePending } from "../timing.js";
+import { asapStatus, deliveryCharge, deliverySlots, hourLabel } from "../timing.js";
 
 const EMPTY = {
   name: "",
@@ -12,14 +12,15 @@ const EMPTY = {
   altPhone: "",
   addressType: "home",
   pincode: "",
+  area: "", // locality / area / colony
   house: "", // flat / house no., building, shop name
-  area: "", // area, street, colony
+  street: "", // road / street
   landmark: "",
   location: null,
   when: { type: "asap" },
 };
 
-const STEPS = ["cart", "details", "send", "done"];
+const STEPS = ["cart", "details"];
 
 // Turn a map point into address parts: Google (if a key is set), else OpenStreetMap.
 async function reverseGeocode(loc, googleKey) {
@@ -39,7 +40,8 @@ async function osmReverseGeocode({ lat, lng }) {
   const res = await fetch(url, { headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error("geocode failed");
   const a = (await res.json()).address || {};
-  const locality = a.neighbourhood || a.suburb || a.quarter || a.residential || a.hamlet || a.village || "";
+  const locality =
+    a.neighbourhood || a.suburb || a.quarter || a.residential || a.city_district || a.hamlet || a.village || "";
   // "SH57" / "NH48" style codes read better as "State Highway 57" etc.
   const road = String(a.road || "")
     .replace(/^SH\s?(\d+)$/i, "State Highway $1")
@@ -47,13 +49,13 @@ async function osmReverseGeocode({ lat, lng }) {
   const place = a.amenity || a.shop || a.building || a.tourism || a.office || "";
   return {
     house: a.house_number || "",
-    area: [road, locality].filter(Boolean).join(", "),
+    // Locality / area name; if the map has none, use the road name instead.
+    area: locality || road,
+    street: locality ? road : "",
     landmark: place ? `Near ${place}` : "",
     pincode: String(a.postcode || "").replace(/\D/g, "").slice(0, 6),
   };
 }
-
-const prettyPhone = (n) => (n?.length === 12 ? `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}` : n);
 
 function loadCustomer() {
   try {
@@ -68,18 +70,29 @@ function loadCustomer() {
   }
 }
 
-export default function CartDrawer({ open, onClose, t, lang, config, cart, q, setQty, clearCart }) {
-  const [view, setView] = useState("cart"); // cart | details | send | done
+// Open WhatsApp with the order message. On phones we go straight to the app.
+function openWhatsApp(url) {
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if (!mobile) {
+    const w = window.open(url, "_blank");
+    if (w) {
+      w.opener = null;
+      return;
+    }
+  }
+  window.location.href = url;
+}
+
+export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, cart, q, setQty }) {
+  const [view, setView] = useState("cart"); // cart | details
   const [form, setForm] = useState(loadCustomer);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState(null); // { orderId, whatsappUrl }
-  const [opened, setOpened] = useState(false); // customer tapped "Open WhatsApp"
   const [geo, setGeo] = useState(""); // "" | loading | done | fail
   const autoFilled = useRef({}); // values we filled in, so we never overwrite the customer's own typing
   const geoSeq = useRef(0);
 
-  // ---------- Phone "Back" button support (#6) ----------
+  // ---------- Phone "Back" button support ----------
   // Each step is a browser-history entry, so Back goes to the previous step
   // and finally closes the popup instead of leaving the website.
   const closeRef = useRef(onClose);
@@ -87,14 +100,8 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
 
   useEffect(() => {
     if (!open) return;
-    const pending = readPending();
-    const first = pending ? "send" : "cart";
-    if (pending) {
-      setResult(pending);
-      setOpened(true);
-    }
-    setView(first);
-    history.pushState({ fz: first, depth: 1 }, "");
+    setView("cart");
+    history.pushState({ fz: "cart", depth: 1 }, "");
     const onPop = (e) => {
       const s = e.state?.fz;
       if (!s) closeRef.current();
@@ -112,7 +119,6 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     } else if (next === "cart" && cur?.fz === "details") {
       history.back(); // popstate shows the cart
     } else {
-      history.replaceState({ fz: next, depth: cur?.depth || 1 }, "");
       setView(next);
     }
   };
@@ -146,7 +152,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
       if (seq !== geoSeq.current) return; // a newer pin was placed meanwhile
       setForm((f) => {
         const next = { ...f };
-        for (const key of ["pincode", "area", "house", "landmark"]) {
+        for (const key of ["pincode", "area", "street", "house", "landmark"]) {
           const v = found[key];
           if (v && (!f[key] || f[key] === autoFilled.current[key])) {
             next[key] = v;
@@ -180,9 +186,12 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
   const toFree = charge > 0 && delivery.freeAbove != null ? delivery.freeAbove - subtotal : 0;
   const pincodes = delivery.pincodes ?? [];
   const city = lang === "kn" ? delivery.cityKn : delivery.city;
-  const phones = config?.shop?.phones ?? [];
+  const state = lang === "kn" ? delivery.stateKn : delivery.state;
   const status = asapStatus(config);
   const slots = deliverySlots(config);
+  // Is the map pin outside the delivery area?
+  const outside =
+    form.location && delivery.center ? distanceKm(delivery.center, form.location) > (delivery.radiusKm ?? 8) : false;
 
   const update = (field) => (e) => {
     const value = e.target.value;
@@ -201,14 +210,15 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     if (form.name.trim().length < 2) er.name = true;
     if (!/^[6-9]\d{9}$/.test(form.phone)) er.phone = true;
     if (form.altPhone && !/^[6-9]\d{9}$/.test(form.altPhone)) er.altPhone = true;
-    if (form.house.trim().length < 1) er.house = true;
-    if (form.area.trim().length < 3) er.area = true;
+    if (outside) er.location = true;
     if (!pincodes.includes(form.pincode.trim())) er.pincode = true;
+    if (form.area.trim().length < 3) er.area = true;
+    if (form.house.trim().length < 1) er.house = true;
     if (form.when.type === "slot" && form.when.hour == null) er.when = true;
     return er;
   };
 
-  // Build the order on the server, then show the "Send on WhatsApp" step.
+  // Build the order on the server, then open WhatsApp with the message ready to send.
   const submit = async (e) => {
     e.preventDefault();
     const er = validate();
@@ -233,15 +243,9 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
       }
       const { when, ...keep } = form; // remember details for next time (not the delivery time)
       localStorage.setItem("fz-customer", JSON.stringify(keep));
-      const slotText =
-        form.when.type === "slot"
-          ? `${t[form.when.day]}, ${hourLabel(form.when.hour)} – ${hourLabel(form.when.hour + 1)}`
-          : null;
-      const pending = { orderId: data.orderId, whatsappUrl: data.whatsappUrl, slotText };
-      savePending(pending);
-      setResult(pending);
-      setOpened(false);
-      go("send");
+      onOrdered(data.whatsappUrl); // clears the cart and shows a small "Opening WhatsApp" note
+      close();
+      setTimeout(() => openWhatsApp(data.whatsappUrl), 60);
     } catch {
       setErrors({ network: true });
     } finally {
@@ -249,21 +253,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
     }
   };
 
-  // Customer confirms they pressed Send in WhatsApp (#2).
-  const confirmSent = () => {
-    clearPending();
-    clearCart();
-    go("done");
-  };
-
-  const changeOrder = () => {
-    clearPending();
-    setResult(null);
-    history.replaceState({ fz: "details", depth: history.state?.depth || 1 }, "");
-    setView("details");
-  };
-
-  const titles = { cart: t.yourCart, details: t.detailsTitle, send: t.sendTitle, done: t.steps[3] };
+  const titles = { cart: t.yourCart, details: t.detailsTitle };
   const at = STEPS.indexOf(view);
 
   return createPortal(
@@ -289,7 +279,7 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
           </button>
         </div>
 
-        {(lines.length > 0 || view === "send" || view === "done") && (
+        {lines.length > 0 && (
           <ol className="steps" aria-label="Order steps">
             {t.steps.map((s, i) => (
               <li key={s} className={i < at ? "is-done" : i === at ? "is-on" : ""}>
@@ -422,175 +412,202 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                 </button>
               </div>
 
-              <h4 className="form-section">👤 {t.secContact}</h4>
-              <Field label={t.name} error={errors.name && t.errors.name}>
-                <input name="name" autoComplete="name" value={form.name} onChange={update("name")} />
-              </Field>
-
-              <Field label={t.phone} error={errors.phone && t.errors.phone}>
-                <div className="input-prefix">
-                  <span>+91</span>
-                  <input
-                    name="phone"
-                    type="tel"
-                    inputMode="numeric"
-                    autoComplete="tel-national"
-                    maxLength={10}
-                    value={form.phone}
-                    onChange={digits("phone")}
-                  />
+              {/* Contact details */}
+              <section className="form-card">
+                <h4 className="form-section">👤 {t.secContact}</h4>
+                <Field label={t.name} error={errors.name && t.errors.name}>
+                  <input name="name" autoComplete="name" value={form.name} onChange={update("name")} />
+                </Field>
+                <div className="field-row field-row--stack">
+                  <Field label={t.phone} error={errors.phone && t.errors.phone}>
+                    <div className="input-prefix">
+                      <span>+91</span>
+                      <input
+                        name="phone"
+                        type="tel"
+                        inputMode="numeric"
+                        autoComplete="tel-national"
+                        maxLength={10}
+                        value={form.phone}
+                        onChange={digits("phone")}
+                      />
+                    </div>
+                  </Field>
+                  <Field label={t.altPhone} error={errors.altPhone && t.errors.phone}>
+                    <div className="input-prefix">
+                      <span>+91</span>
+                      <input
+                        name="altPhone"
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={10}
+                        placeholder={t.altPhonePh}
+                        value={form.altPhone}
+                        onChange={digits("altPhone")}
+                      />
+                    </div>
+                  </Field>
                 </div>
-              </Field>
+              </section>
 
-              <Field label={t.altPhone} error={errors.altPhone && t.errors.phone}>
-                <div className="input-prefix">
-                  <span>+91</span>
-                  <input
-                    name="altPhone"
-                    type="tel"
-                    inputMode="numeric"
-                    maxLength={10}
-                    placeholder={t.altPhonePh}
-                    value={form.altPhone}
-                    onChange={digits("altPhone")}
+              {/* Delivery address (Flipkart / Amazon style) */}
+              <section className="form-card">
+                <h4 className="form-section">📍 {t.secAddress}</h4>
+
+                <div className="field" data-field="location">
+                  <LocationPicker
+                    t={t}
+                    googleKey={config?.googleMapsKey}
+                    center={delivery.center}
+                    radiusKm={delivery.radiusKm}
+                    value={form.location}
+                    onChange={(location) => {
+                      setForm((f) => ({ ...f, location }));
+                      if (errors.location) setErrors((er) => ({ ...er, location: undefined }));
+                      fillFromLocation(location);
+                    }}
                   />
+                  {geo && !outside && <p className={`geo-note geo-note--${geo}`}>{t[`geo_${geo}`]}</p>}
                 </div>
-              </Field>
 
-              <h4 className="form-section">📍 {t.secAddress}</h4>
+                <div className="field-row">
+                  <Field label={t.pincode} error={errors.pincode && t.errors.pincode}>
+                    <input
+                      name="pincode"
+                      inputMode="numeric"
+                      maxLength={6}
+                      placeholder={pincodes[0]}
+                      autoComplete="postal-code"
+                      value={form.pincode}
+                      onChange={digits("pincode")}
+                    />
+                  </Field>
+                  <Field label={t.locality} error={errors.area && t.errors.area}>
+                    <input
+                      name="area"
+                      autoComplete="address-level3"
+                      placeholder={t.localityPh}
+                      value={form.area}
+                      onChange={update("area")}
+                    />
+                  </Field>
+                </div>
 
-              <div className="field">
-                <LocationPicker
-                  t={t}
-                  googleKey={config?.googleMapsKey}
-                  value={form.location}
-                  onChange={(location) => {
-                    setForm((f) => ({ ...f, location }));
-                    fillFromLocation(location);
-                  }}
-                />
-                {geo && <p className={`geo-note geo-note--${geo}`}>{t[`geo_${geo}`]}</p>}
-              </div>
-
-              <div className="field-row">
-                <Field label={t.pincode} error={errors.pincode && t.errors.pincode}>
+                <Field label={t.house} error={errors.house && t.errors.house}>
                   <input
-                    name="pincode"
-                    inputMode="numeric"
-                    maxLength={6}
-                    placeholder={pincodes[0]}
-                    autoComplete="postal-code"
-                    value={form.pincode}
-                    onChange={digits("pincode")}
+                    name="house"
+                    autoComplete="address-line1"
+                    placeholder={t.housePh}
+                    value={form.house}
+                    onChange={update("house")}
                   />
                 </Field>
-                <Field label={t.city}>
-                  <input value={city ?? "Ranebennur"} readOnly className="is-readonly" />
+
+                <Field label={t.street}>
+                  <input
+                    name="street"
+                    autoComplete="address-line2"
+                    placeholder={t.streetPh}
+                    value={form.street}
+                    onChange={update("street")}
+                  />
                 </Field>
-              </div>
 
-              <Field label={t.house} error={errors.house && t.errors.house}>
-                <input
-                  name="house"
-                  autoComplete="address-line1"
-                  placeholder={t.housePh}
-                  value={form.house}
-                  onChange={update("house")}
-                />
-              </Field>
+                <Field label={t.landmark}>
+                  <input name="landmark" placeholder={t.landmarkPh} value={form.landmark} onChange={update("landmark")} />
+                </Field>
 
-              <Field label={t.area} error={errors.area && t.errors.area}>
-                <input
-                  name="area"
-                  autoComplete="address-line2"
-                  placeholder={t.areaPh}
-                  value={form.area}
-                  onChange={update("area")}
-                />
-              </Field>
+                <div className="field-row">
+                  <Field label={t.city}>
+                    <input value={city ?? "Ranebennur"} readOnly className="is-readonly" />
+                  </Field>
+                  <Field label={t.state}>
+                    <input value={state ?? "Karnataka"} readOnly className="is-readonly" />
+                  </Field>
+                </div>
 
-              <Field label={t.landmark}>
-                <input name="landmark" placeholder={t.landmarkPh} value={form.landmark} onChange={update("landmark")} />
-              </Field>
+                <fieldset className="field">
+                  <legend className="field__label">{t.addressType}</legend>
+                  <div className="segmented">
+                    {["home", "shop"].map((type) => (
+                      <label key={type} className={form.addressType === type ? "is-on" : ""}>
+                        <input
+                          type="radio"
+                          name="addressType"
+                          value={type}
+                          checked={form.addressType === type}
+                          onChange={update("addressType")}
+                        />
+                        {type === "home" ? "🏠" : "🏪"} {t[type]}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </section>
 
-              <fieldset className="field">
-                <legend className="field__label">{t.addressType}</legend>
-                <div className="segmented">
-                  {["home", "shop"].map((type) => (
-                    <label key={type} className={form.addressType === type ? "is-on" : ""}>
+              {/* Delivery time */}
+              <section className="form-card">
+                <h4 className="form-section">🕙 {t.secWhen}</h4>
+                <fieldset className="field" data-field="when">
+                  <div className="segmented">
+                    <label className={form.when.type === "asap" ? "is-on" : ""}>
+                      <input type="radio" name="whenType" checked={form.when.type === "asap"} onChange={() => setWhen({ type: "asap" })} />
+                      ⚡ {t.whenAsap}
+                    </label>
+                    <label className={form.when.type === "slot" ? "is-on" : ""}>
                       <input
                         type="radio"
-                        name="addressType"
-                        value={type}
-                        checked={form.addressType === type}
-                        onChange={update("addressType")}
+                        name="whenType"
+                        checked={form.when.type === "slot"}
+                        onChange={() => setWhen({ type: "slot", day: slots.today.length ? "today" : "tomorrow", hour: null })}
                       />
-                      {type === "home" ? "🏠" : "🏪"} {t[type]}
+                      📅 {t.whenSlot}
                     </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              {/* Delivery time (#14) */}
-              <h4 className="form-section">🕙 {t.secWhen}</h4>
-              <fieldset className="field" data-field="when">
-                <div className="segmented">
-                  <label className={form.when.type === "asap" ? "is-on" : ""}>
-                    <input type="radio" name="whenType" checked={form.when.type === "asap"} onChange={() => setWhen({ type: "asap" })} />
-                    ⚡ {t.whenAsap}
-                  </label>
-                  <label className={form.when.type === "slot" ? "is-on" : ""}>
-                    <input
-                      type="radio"
-                      name="whenType"
-                      checked={form.when.type === "slot"}
-                      onChange={() => setWhen({ type: "slot", day: slots.today.length ? "today" : "tomorrow", hour: null })}
-                    />
-                    📅 {t.whenSlot}
-                  </label>
-                </div>
-
-                {form.when.type === "asap" && (
-                  <p className={`when-note when-note--${status}`}>
-                    {status === "holiday"
-                      ? (lang === "kn" ? config?.holiday?.noteKn : config?.holiday?.note) || t.when_holiday
-                      : t[`when_${status}`]}
-                  </p>
-                )}
-
-                {form.when.type === "slot" && (
-                  <div className="slots">
-                    <div className="slots__days">
-                      {["today", "tomorrow"].map((d) => (
-                        <button
-                          key={d}
-                          type="button"
-                          className={`chip-btn ${form.when.day === d ? "is-on" : ""}`}
-                          disabled={slots[d].length === 0}
-                          onClick={() => setWhen({ type: "slot", day: d, hour: null })}
-                        >
-                          {t[d]}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="slots__grid">
-                      {slots[form.when.day].map((h) => (
-                        <button
-                          key={h}
-                          type="button"
-                          className={`slot ${form.when.hour === h ? "is-on" : ""}`}
-                          onClick={() => setWhen({ ...form.when, hour: h })}
-                        >
-                          {hourLabel(h)} – {hourLabel(h + 1)}
-                        </button>
-                      ))}
-                    </div>
-                    {errors.when && <span className="field__error">{t.errors.when}</span>}
                   </div>
-                )}
-              </fieldset>
+
+                  {form.when.type === "asap" && (
+                    <p className={`when-note when-note--${status}`}>
+                      {status === "holiday"
+                        ? (lang === "kn" ? config?.holiday?.noteKn : config?.holiday?.note) || t.when_holiday
+                        : t.when_open}
+                    </p>
+                  )}
+
+                  {form.when.type === "slot" && (
+                    <div className="slots">
+                      <div className="slots__days">
+                        {["today", "tomorrow"].map((d) => (
+                          <button
+                            key={d}
+                            type="button"
+                            className={`chip-btn ${form.when.day === d ? "is-on" : ""}`}
+                            disabled={slots[d].length === 0}
+                            onClick={() => setWhen({ type: "slot", day: d, hour: null })}
+                          >
+                            {t[d]}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="slots__grid">
+                        {slots[form.when.day].map((h) => (
+                          <button
+                            key={h}
+                            type="button"
+                            className={`slot ${form.when.hour === h ? "is-on" : ""}`}
+                            onClick={() => setWhen({ ...form.when, hour: h })}
+                          >
+                            {hourLabel(h)} – {hourLabel(h + 1)}
+                          </button>
+                        ))}
+                      </div>
+                      {errors.when && <span className="field__error">{t.errors.when}</span>}
+                    </div>
+                  )}
+                </fieldset>
+              </section>
 
               <p className="notice">💵 {t.payNote}</p>
+              {outside && <p className="notice notice--error">🚫 {t.errors.outside}</p>}
               {(errors.network || errors.items) && (
                 <p className="notice notice--error">{errors.items ? t.errors.items : t.errors.network}</p>
               )}
@@ -600,106 +617,11 @@ export default function CartDrawer({ open, onClose, t, lang, config, cart, q, se
                 <span>{t.total}</span>
                 <strong>{allPriced ? formatPrice(total) : t.toConfirm}</strong>
               </div>
-              <button className="btn btn--whatsapp btn--block btn--lg" type="submit" disabled={submitting}>
+              <button className="btn btn--whatsapp btn--block btn--lg" type="submit" disabled={submitting || outside}>
                 <WhatsAppIcon /> {submitting ? t.placing : t.placeOrder}
               </button>
             </div>
           </form>
-        )}
-
-        {/* ---------------- 3. SEND ON WHATSAPP (#2, #3) ---------------- */}
-        {view === "send" && result && (
-          <>
-            <div className="drawer__body send">
-              <div className="send__icon" aria-hidden="true">
-                <WhatsAppIcon size={40} />
-              </div>
-              <h3 className="send__title">{t.sendHeading}</h3>
-              <ol className="send__steps">
-                <li className={opened ? "is-done" : "is-on"}>
-                  <span>{opened ? "✓" : "1"}</span> {t.sendStep1}
-                </li>
-                <li className={opened ? "is-on" : ""}>
-                  <span>2</span> {t.sendStep2}
-                </li>
-                <li>
-                  <span>3</span> {t.sendStep3}
-                </li>
-              </ol>
-              {/* A real link the customer taps: works inside Instagram/Facebook too. */}
-              <a
-                className="btn btn--whatsapp btn--block btn--lg"
-                href={result.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpened(true)}
-              >
-                <WhatsAppIcon /> {opened ? t.openWhatsAppAgain : t.openWhatsApp}
-              </a>
-              <p className="send__id">
-                {t.orderId}: <strong>{result.orderId}</strong>
-              </p>
-              <p className="send__help">
-                {t.sendTrouble}{" "}
-                {phones[0] && (
-                  <a href={`tel:+${phones[0]}`} className="link-btn link-btn--green">
-                    {prettyPhone(phones[0])}
-                  </a>
-                )}
-              </p>
-            </div>
-            <div className="drawer__foot">
-              <button className={`btn btn--block btn--lg ${opened ? "btn--dark" : "btn--outline"}`} onClick={confirmSent}>
-                ✅ {t.iSentIt}
-              </button>
-              <button type="button" className="link-btn link-btn--muted" onClick={changeOrder}>
-                ← {t.changeOrder}
-              </button>
-            </div>
-          </>
-        )}
-
-        {/* ---------------- 4. DONE ---------------- */}
-        {view === "done" && (
-          <div className="drawer__body done">
-            <div className="done__check" aria-hidden="true">
-              ✓
-            </div>
-            <h3 className="done__title">{t.successTitle}</h3>
-            <p className="done__text">
-              {result?.slotText
-                ? t.successSlot.replace("{when}", result.slotText)
-                : status === "open"
-                  ? t.successText
-                  : t[`when_${status}`]}
-            </p>
-            {result && (
-              <p className="done__id">
-                {t.orderId}: <strong>{result.orderId}</strong>
-              </p>
-            )}
-            {phones.length > 0 && (
-              <div className="done__help">
-                <p>{t.lateText}</p>
-                {phones.map((n) => (
-                  <strong key={n} className="done__phone">
-                    {prettyPhone(n)}
-                  </strong>
-                ))}
-                <div className="done__actions">
-                  <a className="btn btn--outline" href={`tel:+${phones[0]}`}>
-                    📞 {t.call}
-                  </a>
-                  <a className="btn btn--whatsapp" href={`https://wa.me/${phones[0]}`} target="_blank" rel="noopener noreferrer">
-                    <WhatsAppIcon /> {t.whatsapp}
-                  </a>
-                </div>
-              </div>
-            )}
-            <button className="btn btn--dark btn--block" onClick={close}>
-              {t.continueShopping}
-            </button>
-          </div>
         )}
       </aside>
     </div>,
@@ -717,7 +639,7 @@ function Field({ label, error, children }) {
   );
 }
 
-function WhatsAppIcon({ size = 20 }) {
+export function WhatsAppIcon({ size = 20 }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
       <path

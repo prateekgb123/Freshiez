@@ -25,6 +25,15 @@ const hourLabel = (h) => `${((h + 11) % 12) + 1} ${h < 12 ? "AM" : "PM"}`;
 const isValidQty = (q) =>
   typeof q === "number" && q >= MIN_KG && q <= MAX_KG && Number.isInteger((q - MIN_KG) / STEP_KG);
 
+// Straight-line distance between two map points in km.
+function distanceKm(a, b) {
+  const rad = (d) => (d * Math.PI) / 180;
+  const x =
+    Math.sin(rad(b.lat - a.lat) / 2) ** 2 +
+    Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(x));
+}
+
 // Time the order was placed, e.g. "7:42 PM" (helps the shop plan delivery).
 const placedAt = () =>
   new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })
@@ -78,7 +87,8 @@ app.post("/api/orders", (req, res) => {
   const phone = cleanPhone(customer?.phone);
   const altPhone = cleanPhone(customer?.altPhone);
   const house = String(customer?.house || "").trim();
-  const area = String(customer?.area || customer?.address || "").trim();
+  const area = String(customer?.area || customer?.address || "").trim(); // locality
+  const street = String(customer?.street || "").trim();
   const landmark = String(customer?.landmark || "").trim();
   const pincode = String(customer?.pincode || "").trim();
   const addressType = customer?.addressType === "shop" ? "Shop" : "Home";
@@ -107,6 +117,10 @@ app.post("/api/orders", (req, res) => {
   if (house.length < 1) errors.house = "house";
   if (area.length < 3) errors.area = "area";
   if (!DELIVERY.pincodes.includes(pincode)) errors.pincode = "pincode";
+  // Map pin must be inside the delivery area (Ranebennur city).
+  if (mapLink && DELIVERY.center && distanceKm(DELIVERY.center, { lat, lng }) > (DELIVERY.radiusKm ?? 8)) {
+    errors.location = "outside";
+  }
 
   // --- items (prices always taken from the server, never the browser) ---
   const lines = [];
@@ -166,6 +180,7 @@ app.post("/api/orders", (req, res) => {
     altPhone ? `Alternate phone: ${altPhone}` : null,
     `Deliver to (${addressType}):`,
     house,
+    street || null,
     area,
     landmark ? `Landmark: ${landmark}` : null,
     `${DELIVERY.city} – ${pincode}`,

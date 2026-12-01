@@ -34,6 +34,12 @@ export const SHOP = {
 export const DELIVERY = {
   city: "Ranebennur",
   cityKn: "ರಾಣೇಬೆನ್ನೂರು",
+  state: "Karnataka",
+  stateKn: "ಕರ್ನಾಟಕ",
+  // Delivery area for map pins: orders whose pin is farther than radiusKm
+  // from this point (Ranebennur city centre) are blocked.
+  center: { lat: 14.618, lng: 75.634 },
+  radiusKm: 8,
   district: "Haveri",
   // Pincodes we deliver to. Add more if needed.
   pincodes: ["581115"],
