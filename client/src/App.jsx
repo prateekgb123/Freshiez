@@ -8,6 +8,7 @@ import Wholesale from "./components/Wholesale.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import Footer from "./components/Footer.jsx";
 import Policies from "./components/Policies.jsx";
+import Visit from "./components/Visit.jsx";
 import { formatPrice, rateFor } from "./components/ProductGrid.jsx";
 import { readPending } from "./timing.js";
 
@@ -102,6 +103,7 @@ export default function App() {
           q={q}
           setQty={setQty}
         />
+        <Visit t={t} lang={lang} config={config} />
       </main>
       <Footer t={t} lang={lang} config={config} onPolicy={setPolicy} />
       <Policies which={policy} onClose={() => setPolicy(null)} t={t} lang={lang} config={config} />

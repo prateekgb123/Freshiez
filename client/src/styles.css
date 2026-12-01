@@ -4,27 +4,27 @@
           Noto Sans Kannada (Kannada text)
    ===================================================== */
 :root {
-  --forest: #0e3b28;
-  --forest-2: #145236;
-  --green: #1b8a47;
-  --green-dark: #136b37;
-  --leaf: #e8f5ec;
+  --forest: #3b2314;
+  --forest-2: #55331c;
+  --green: #d9650a;
+  --green-dark: #a8530a;
+  --leaf: #fff0dd;
   --orange: #ff8a1f;
   --orange-dark: #e9740a;
   --cream: #fff4e6;
   --wa: #25d366;
   --wa-dark: #1ebe5b;
-  --ink: #0f1a14;
-  --muted: #5f6e65;
-  --line: #e6ebe7;
-  --bg: #fafbf8;
+  --ink: #24170e;
+  --muted: #75655a;
+  --line: #f1e4d4;
+  --bg: #fffaf3;
   --white: #fff;
   --red: #d93025;
   --r-lg: 24px;
   --r: 16px;
   --r-sm: 12px;
-  --shadow-sm: 0 1px 2px rgba(15, 26, 20, 0.05), 0 2px 8px rgba(15, 26, 20, 0.04);
-  --shadow: 0 2px 4px rgba(15, 26, 20, 0.04), 0 12px 32px rgba(15, 26, 20, 0.08);
+  --shadow-sm: 0 1px 2px rgba(36, 23, 14, 0.05), 0 2px 8px rgba(36, 23, 14, 0.04);
+  --shadow: 0 2px 4px rgba(36, 23, 14, 0.04), 0 12px 32px rgba(36, 23, 14, 0.08);
   --font: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Outfit", "Noto Sans Kannada", var(--font);
   --nav-h: 68px;
@@ -126,7 +126,7 @@ a {
   margin-bottom: 8px;
 }
 .eyebrow--light {
-  color: #9be0b4;
+  color: #ffb35c;
 }
 
 /* ============ Buttons ============ */
@@ -169,7 +169,7 @@ a {
 .btn--dark {
   background: var(--forest);
   color: var(--white);
-  box-shadow: 0 8px 20px rgba(14, 59, 40, 0.25);
+  box-shadow: 0 8px 20px rgba(59, 35, 20, 0.25);
 }
 .btn--dark:hover {
   background: var(--forest-2);
@@ -200,7 +200,7 @@ a {
   min-height: 44px;
 }
 .btn--soft:hover {
-  background: #d7eedf;
+  background: #ffe4c4;
 }
 .btn--ghost-sm {
   background: transparent;
@@ -231,7 +231,7 @@ a {
 /* ============ Top bar ============ */
 .topbar {
   background: var(--forest);
-  color: #d8eee0;
+  color: #f6e2cf;
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -262,10 +262,10 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 251, 248, 0.85);
+  background: rgba(255, 250, 243, 0.88);
   backdrop-filter: saturate(1.6) blur(14px);
   -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  border-bottom: 1px solid rgba(230, 235, 231, 0.8);
+  border-bottom: 1px solid rgba(241, 228, 212, 0.8);
 }
 .nav__inner {
   display: flex;
@@ -327,7 +327,7 @@ a {
 }
 .lang {
   display: flex;
-  background: #eef2ee;
+  background: #f6ebde;
   border-radius: 999px;
   padding: 3px;
 }
@@ -401,7 +401,7 @@ a {
   padding: 36px 0 48px;
   overflow: hidden;
   background: radial-gradient(60% 60% at 90% 0%, #fff1de 0%, transparent 60%),
-    radial-gradient(50% 50% at 0% 100%, #e3f4e8 0%, transparent 60%);
+    radial-gradient(50% 50% at 0% 100%, #fde8d4 0%, transparent 60%);
 }
 @media (min-width: 960px) {
   .hero {
@@ -606,7 +606,7 @@ html[lang="kn"] .hero h1 {
 .ws__box {
   display: grid;
   gap: 24px;
-  background: radial-gradient(80% 120% at 100% 0%, #1d6b45 0%, transparent 55%), var(--forest);
+  background: radial-gradient(80% 120% at 100% 0%, #7a4a24 0%, transparent 55%), var(--forest);
   color: var(--white);
   border-radius: 28px;
   padding: 28px 22px;
@@ -626,7 +626,7 @@ html[lang="kn"] .hero h1 {
   margin-bottom: 10px;
 }
 .ws__text p {
-  color: #cfe6d7;
+  color: #f3dcc6;
 }
 .ws__bulk {
   margin-top: 14px;
@@ -807,7 +807,7 @@ html[lang="kn"] .hero h1 {
 }
 .card--skeleton {
   aspect-ratio: 3 / 4.3;
-  background: linear-gradient(90deg, #eef3ef 25%, #f8faf8 50%, #eef3ef 75%);
+  background: linear-gradient(90deg, #f6ebde 25%, #fdf7ef 50%, #f6ebde 75%);
   background-size: 200% 100%;
   animation: shimmer 1.2s infinite;
 }
@@ -817,8 +817,8 @@ html[lang="kn"] .hero h1 {
   }
 }
 .card--soon {
-  border: 2px dashed #c4ddc9;
-  background: #f6fbf7;
+  border: 2px dashed #f2cfa6;
+  background: #fffaf3;
 }
 .soon__emojis {
   aspect-ratio: 1;
@@ -906,7 +906,7 @@ html[lang="kn"] .hero h1 {
   font-family: var(--display);
   font-size: 2.4rem;
   font-weight: 800;
-  color: #d7e6db;
+  color: #f1dcc6;
   line-height: 1;
 }
 .how__icon {
@@ -931,7 +931,7 @@ html[lang="kn"] .hero h1 {
 /* ============ Footer ============ */
 .footer {
   background: var(--forest);
-  color: #c9dfd1;
+  color: #ecd8c6;
   padding: 40px 0 20px;
 }
 .footer__grid {
@@ -969,7 +969,7 @@ html[lang="kn"] .hero h1 {
 }
 .footer a:not(.btn):not(.logo) {
   text-decoration: none;
-  color: #c9dfd1;
+  color: #ecd8c6;
 }
 .footer a:not(.btn):not(.logo):hover {
   color: var(--white);
@@ -990,7 +990,7 @@ html[lang="kn"] .hero h1 {
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.85rem;
-  color: #8fb39c;
+  color: #c9a88c;
 }
 
 /* ============ Floating cart bar ============ */
@@ -1010,11 +1010,11 @@ html[lang="kn"] .hero h1 {
   background: var(--forest);
   color: var(--white);
   font-size: 0.95rem;
-  box-shadow: 0 14px 36px rgba(14, 59, 40, 0.35);
+  box-shadow: 0 14px 36px rgba(59, 35, 20, 0.35);
   animation: rise 0.25s ease-out backwards;
 }
 .cart-bar strong {
-  color: #9be0b4;
+  color: #ffb35c;
 }
 @media (min-width: 768px) {
   .cart-bar {
@@ -1036,7 +1036,7 @@ html[lang="kn"] .hero h1 {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(10, 20, 14, 0.45);
+  background: rgba(30, 18, 10, 0.45);
   backdrop-filter: blur(3px);
   display: flex;
   justify-content: flex-end;
@@ -1177,7 +1177,7 @@ html[lang="kn"] .hero h1 {
   padding: 11px 14px;
   border: 1.5px solid var(--line);
   border-radius: var(--r-sm);
-  background: #fbfcfb;
+  background: #fffcf8;
   font-size: 16px; /* stops iPhone zoom on focus */
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
@@ -1189,10 +1189,10 @@ html[lang="kn"] .hero h1 {
   outline: none;
   background: var(--white);
   border-color: var(--green);
-  box-shadow: 0 0 0 4px rgba(27, 138, 71, 0.12);
+  box-shadow: 0 0 0 4px rgba(217, 101, 10, 0.15);
 }
 .field input.is-readonly {
-  background: #f1f4f1;
+  background: #f8efe4;
   color: var(--muted);
 }
 .has-error input,
@@ -1213,7 +1213,7 @@ html[lang="kn"] .hero h1 {
   border: 1.5px solid var(--line);
   border-right: 0;
   border-radius: var(--r-sm) 0 0 var(--r-sm);
-  background: #f1f4f1;
+  background: #f8efe4;
   font-weight: 600;
 }
 .input-prefix input {
@@ -1391,7 +1391,7 @@ html[lang="kn"] .hero h1 {
   height: auto;
   max-height: min(92dvh, 820px);
   border-radius: 24px !important;
-  box-shadow: 0 30px 80px rgba(10, 20, 14, 0.35);
+  box-shadow: 0 30px 80px rgba(30, 18, 10, 0.35);
   overflow: hidden;
   animation: pop 0.22s ease-out backwards;
 }
@@ -1416,7 +1416,7 @@ html[lang="kn"] .hero h1 {
   display: flex;
   justify-content: space-between;
   gap: 6px;
-  background: #f6f9f7;
+  background: #fdf6ec;
   border-bottom: 1px solid var(--line);
   font-size: 0.8rem;
   font-weight: 600;
@@ -1508,7 +1508,7 @@ html[lang="kn"] .hero h1 {
   margin-top: 12px;
   font-size: 0.82rem;
   color: var(--muted);
-  background: #f6f9f7;
+  background: #fdf6ec;
   border-radius: var(--r-sm);
   padding: 8px 12px;
 }
@@ -1549,7 +1549,7 @@ html[lang="kn"] .hero h1 {
   background: rgba(255, 255, 255, 0.1);
 }
 .stepper__value span {
-  color: #cfe6d7;
+  color: #f3dcc6;
   font-weight: 600;
   font-size: 0.85rem;
 }
@@ -1559,7 +1559,7 @@ html[lang="kn"] .hero h1 {
   margin: 0;
   display: grid;
   gap: 6px;
-  background: #f6f9f7;
+  background: #fdf6ec;
   border-radius: var(--r);
   padding: 12px 14px;
 }
@@ -1627,7 +1627,7 @@ html[lang="kn"] .hero h1 {
   font-size: 1rem;
 }
 .cart-bar__info small {
-  color: #a9cdb7;
+  color: #dcbfa6;
   font-size: 0.8rem;
   white-space: nowrap;
   overflow: hidden;
@@ -1748,7 +1748,7 @@ html[lang="kn"] .hero h1 {
   border-radius: 9px;
   font-size: 1rem;
   font-weight: 800;
-  box-shadow: inset 0 1px 2px rgba(15, 26, 20, 0.12);
+  box-shadow: inset 0 1px 2px rgba(36, 23, 14, 0.12);
 }
 .stepper__value input:focus {
   background: var(--white);
@@ -1770,7 +1770,7 @@ html[lang="kn"] .hero h1 {
 }
 .loc__actions .btn--soft {
   min-height: 50px;
-  border: 1.5px dashed #9fd3b0;
+  border: 1.5px dashed #f5b97a;
   font-weight: 700;
   color: var(--forest);
 }
@@ -1793,7 +1793,7 @@ html[lang="kn"] .hero h1 {
   color: #9a5200;
 }
 .field input::placeholder {
-  color: #a3ada7;
+  color: #b3a497;
 }
 
 /* Details step: order summary with "Edit cart", and clickable "Cart" step */
@@ -1801,7 +1801,7 @@ html[lang="kn"] .hero h1 {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #f6f9f7;
+  background: #fdf6ec;
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 10px 12px;
@@ -1998,7 +1998,7 @@ html[lang="kn"] .hero h1 {
 }
 .slot {
   border: 1.5px solid var(--line);
-  background: #fbfcfb;
+  background: #fffcf8;
   border-radius: var(--r-sm);
   padding: 9px 6px;
   font-size: 0.84rem;
@@ -2048,7 +2048,7 @@ html[lang="kn"] .hero h1 {
   gap: 10px;
   padding: 10px 12px;
   border-radius: var(--r-sm);
-  background: #f6f9f7;
+  background: #fdf6ec;
   font-size: 0.9rem;
   color: var(--muted);
 }
@@ -2142,7 +2142,7 @@ html[lang="kn"] .hero h1 {
   border: 0;
   background: none;
   padding: 4px 0;
-  color: #b9d6c4;
+  color: #e6c9b0;
   font: inherit;
   font-size: 0.85rem;
   text-decoration: underline;
@@ -2200,7 +2200,7 @@ html[lang="kn"] .hero h1 {
 .free-hint--ok {
   color: var(--green-dark);
   background: var(--leaf);
-  border-color: #9fd3b0;
+  border-color: #f5b97a;
 }
 
 /* "Visit us offline" target: briefly highlight the shop address when jumped to */
@@ -2225,7 +2225,7 @@ html[lang="kn"] .hero h1 {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #eef2ee;
+  background: #f6ebde;
   place-items: center;
   text-decoration: none;
   font-size: 1.1rem;
@@ -2235,4 +2235,113 @@ html[lang="kn"] .hero h1 {
   .nav__visit {
     display: grid;
   }
+}
+
+/* =====================================================
+   v6: logo-matched colours + "Visit our shop" section
+   ===================================================== */
+/* Small orange text reads better a shade darker on cream */
+.eyebrow,
+.hero__area,
+.soon__list {
+  color: var(--green-dark);
+}
+.hero__sub {
+  color: var(--green);
+}
+/* A hint of the logo's leaf green for "fresh" touches */
+.shelf--fresh .shelf__icon {
+  background: #e6f4e3;
+}
+.dot {
+  background: #2f9e44;
+}
+
+.visit {
+  padding: 56px 0 72px;
+  scroll-margin-top: calc(var(--nav-h) + 8px);
+}
+.visit__lead {
+  margin-top: 6px;
+  max-width: 620px;
+}
+.visit__grid {
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 900px) {
+  .visit__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+}
+.visit__card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.visit__row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.visit__icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--leaf);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+.visit__row h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.visit__row address {
+  font-style: normal;
+  display: grid;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.visit__row p {
+  color: var(--muted);
+}
+.visit__phone {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--forest);
+  text-decoration: none;
+  margin-top: 2px;
+}
+.visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.visit__actions .btn {
+  flex: 1 1 160px;
+}
+.visit__map {
+  min-height: 300px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--leaf);
+}
+.visit__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border: 0;
 }
