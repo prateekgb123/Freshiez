@@ -333,20 +333,23 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                               t.priceSoon
                             ) : (
                               <>
-                                {formatPrice(rate)} {t.perKg} · <b>{formatPrice(lineAmount(rate, qty))}</b>
+                                {formatPrice(rate)} {t.perKg}
                                 {rate < p.pricePerKg && <span className="card__saved"> ({t.bulkApplied})</span>}
                               </>
                             )}
                           </span>
-                          <QtyStepper
-                            value={qty}
-                            q={q}
-                            onChange={(v) => setQty(p.id, v)}
-                            removeLabel={t.remove}
-                            unit={t.kg}
-                            label={t.qty}
-                            t={t}
-                          />
+                          <div className="line__bottom">
+                            <QtyStepper
+                              value={qty}
+                              q={q}
+                              onChange={(v) => setQty(p.id, v)}
+                              removeLabel={t.remove}
+                              unit={t.kg}
+                              label={t.qty}
+                              t={t}
+                            />
+                            {rate != null && <b className="line__amount">{formatPrice(lineAmount(rate, qty))}</b>}
+                          </div>
                         </div>
                       </li>
                     ))}
@@ -375,6 +378,11 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                     <dd>{allPriced ? formatPrice(total) : t.toConfirm}</dd>
                   </div>
                 </dl>
+                {delivery.freeAbove != null && allPriced && toFree > 0 && (
+                  <div className="free-bar" aria-hidden="true">
+                    <span style={{ width: `${Math.min(100, (subtotal / delivery.freeAbove) * 100)}%` }} />
+                  </div>
+                )}
                 {toFree > 0 && (
                   <p className="free-hint">
                     🛵 {t.freeHint.replace("{n}", formatPrice(toFree)).replace("{min}", formatPrice(delivery.freeAbove))}

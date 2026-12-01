@@ -2448,3 +2448,401 @@ html[lang="kn"] .hero h1 {
   height: 32px;
   border-radius: 50%;
 }
+
+/* =====================================================
+   v8 — design polish (same colours, same content)
+   ===================================================== */
+
+/* ---------- Cart popup ---------- */
+.drawer {
+  background: var(--white);
+  max-width: 480px;
+}
+.drawer__head {
+  padding: 16px 18px 12px;
+  border-bottom: 0;
+}
+.drawer__head h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+.drawer .icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--forest);
+  font-size: 1rem;
+}
+.drawer .icon-btn:hover {
+  background: var(--leaf);
+}
+
+/* Steps: slim pill track */
+.steps {
+  margin: 0 18px 6px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  gap: 4px;
+}
+.steps li {
+  padding: 6px 8px;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+.steps li.is-on {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.steps li span {
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+}
+.steps__back {
+  color: inherit;
+}
+
+/* Cart lines: clean list with dividers */
+.drawer__body {
+  padding: 6px 18px 12px;
+}
+.lines {
+  gap: 0;
+}
+.line {
+  padding: 14px 0;
+  gap: 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+}
+.line:last-child {
+  border-bottom: 0;
+}
+.line img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.line__top strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.line__remove {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: transparent;
+  color: #b9a595;
+}
+.line__remove:hover {
+  background: #fdf0ef;
+  color: var(--red);
+}
+.line__price {
+  font-size: 0.8rem;
+  margin: 0 0 8px;
+}
+.line__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.line__bottom .stepper-wrap {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.line__amount {
+  font-family: var(--display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+/* Light stepper (cart + product cards) */
+.stepper {
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  min-height: 40px;
+  padding: 3px;
+  gap: 2px;
+}
+.line .stepper {
+  width: auto;
+  max-width: none;
+}
+.stepper__btn {
+  width: 32px;
+  height: 32px;
+  background: var(--white);
+  color: var(--forest);
+  font-size: 1.15rem;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s, color 0.15s;
+}
+.stepper__btn:hover {
+  background: var(--green);
+  color: var(--white);
+}
+.stepper__value input {
+  width: 3em;
+  height: 30px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--forest);
+  border: 1.5px solid transparent;
+}
+.stepper__value input:hover {
+  border-color: var(--line);
+  background: var(--white);
+}
+.stepper__value span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.card .stepper__btn {
+  width: 32px;
+  height: 32px;
+}
+.card .stepper__value input {
+  width: 2.8em;
+}
+
+.qty-hint {
+  margin-top: 6px;
+  background: transparent;
+  padding: 4px 0 0;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* Footer: summary + free-delivery progress */
+.drawer__foot {
+  padding: 14px 18px 18px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  gap: 10px;
+}
+.summary {
+  background: transparent;
+  padding: 0;
+  gap: 5px;
+}
+.summary div {
+  font-size: 0.9rem;
+}
+.summary dd.is-free {
+  color: #1f8a4c;
+}
+.summary__total {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+.summary__total dd {
+  font-size: 1.3rem;
+}
+.free-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.free-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  transition: width 0.4s ease;
+}
+.free-hint {
+  margin: -2px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 0.8rem;
+  color: var(--green-dark);
+}
+.free-hint--ok {
+  color: #1f8a4c;
+}
+.drawer__foot .btn--lg {
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 1rem;
+}
+
+/* Details form inside the popup */
+.form-card {
+  border-radius: 18px;
+  box-shadow: none;
+}
+.order-strip {
+  border-radius: 16px;
+}
+
+/* ---------- Site sections ---------- */
+.section-title {
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.eyebrow {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--leaf);
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+.eyebrow--light {
+  background: rgba(255, 179, 92, 0.14);
+}
+
+/* How to order: numbered cards */
+.how__list {
+  counter-reset: none;
+}
+.how__item {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+@media (hover: hover) {
+  .how__item:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+}
+.how__num {
+  font-family: var(--display);
+  font-weight: 800;
+  color: var(--green);
+}
+.how__icon {
+  background: var(--leaf);
+  border-radius: 14px;
+}
+
+/* Product shelves */
+.shelf__head {
+  align-items: center;
+  margin-bottom: 26px;
+}
+.shelf__icon {
+  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.shelf--fruit,
+.shelf--fresh {
+  background: linear-gradient(180deg, transparent, var(--cream) 40%, transparent);
+}
+
+/* Product cards */
+.card {
+  border-radius: 24px;
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.card__img {
+  border-radius: 18px;
+}
+.tag {
+  top: 10px;
+  left: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.card__name {
+  font-family: var(--display);
+  letter-spacing: -0.01em;
+}
+.card__price {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.card__price strong {
+  font-size: 1.35rem;
+}
+.card__action .btn {
+  border-radius: 14px;
+  font-weight: 700;
+  background: var(--forest);
+  color: var(--white);
+}
+.card__action .btn:hover {
+  background: var(--green);
+  color: var(--white);
+}
+.card__action .btn:disabled {
+  background: var(--line);
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn {
+  transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+@media (hover: hover) {
+  .btn--dark:hover,
+  .btn--primary:hover,
+  .btn--whatsapp:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(59, 35, 20, 0.18);
+  }
+}
+
+/* Visit + wholesale */
+.visit__card,
+.visit__map {
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.visit__icon {
+  background: var(--leaf);
+  border-radius: 12px;
+}
+.ws__box {
+  border-radius: 28px;
+}
+@media (max-width: 380px) {
+  .drawer__body {
+    padding: 4px 14px 10px;
+  }
+  .drawer__foot {
+    padding: 12px 14px 14px;
+  }
+  .line {
+    gap: 10px;
+  }
+  .line img {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+  }
+  .line .stepper__btn {
+    width: 28px;
+    height: 28px;
+  }
+  .line .stepper__value input {
+    width: 2.6em;
+  }
+  .line__amount {
+    font-size: 0.98rem;
+  }
+}
