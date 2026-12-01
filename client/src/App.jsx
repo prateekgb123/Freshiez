@@ -1,3 +1,4 @@
+import { ShoppingCart, ArrowRight , X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { T } from "./i18n.js";
 import Header from "./components/Header.jsx";
@@ -119,16 +120,7 @@ export default function App() {
       {itemCount > 0 && !cartOpen && (
         <button className="cart-bar" onClick={() => setCartOpen(true)} aria-label={t.viewCart}>
           <span className="cart-bar__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22">
-              <path
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 6h15l-1.5 8.5a2 2 0 0 1-2 1.5H9.2a2 2 0 0 1-2-1.6L5 3H2m7 18.5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Zm9 0a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1Z"
-              />
-            </svg>
+            <ShoppingCart size={22} />
             <span className="badge">{itemCount}</span>
           </span>
           <span className="cart-bar__info">
@@ -140,7 +132,7 @@ export default function App() {
             </small>
           </span>
           <span className="cart-bar__cta">
-            {t.viewCart} <span aria-hidden="true">→</span>
+            {t.viewCart} <ArrowRight className="ico" aria-hidden="true" />
           </span>
         </button>
       )}
@@ -174,7 +166,7 @@ export default function App() {
             </span>
           </div>
           <button className="sent-note__close" onClick={() => setSent(null)} aria-label="Close">
-            ✕
+            <X size={16} />
           </button>
         </div>
       )}

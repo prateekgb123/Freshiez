@@ -1,3 +1,4 @@
+import { Ban, Tag, Clock, ArrowRight, MapPin } from "lucide-react";
 export default function Hero({ t, config, lang }) {
   const holiday = config?.holiday?.closedToday ? (lang === "kn" ? config.holiday.noteKn : config.holiday.note) : null;
   const stats = [
@@ -9,20 +10,20 @@ export default function Hero({ t, config, lang }) {
     <section className="hero">
       <div className="container hero__inner">
         <div className="hero__text">
-          {holiday && <p className="holiday-banner">🚫 {holiday}</p>}
+          {holiday && <p className="holiday-banner"><Ban className="ico" aria-hidden="true" /> {holiday}</p>}
           <div className="chips">
-            <span className="chip chip--orange">🏷️ {t.wholesaleBadge}</span>
+            <span className="chip chip--orange"><Tag className="ico" aria-hidden="true" /> {t.wholesaleBadge}</span>
             <span className="chip">
               <span className="dot" /> {t.deliveryBadge}
             </span>
-            <span className="chip">🕙 {t.hoursBadge}</span>
+            <span className="chip"><Clock className="ico" aria-hidden="true" /> {t.hoursBadge}</span>
           </div>
           <h1>{t.heroTitle}</h1>
           <p className="hero__sub">{t.heroSub}</p>
           <p className="hero__lead">{t.heroText}</p>
           <div className="hero__cta">
             <a href="#dry-fruits" className="btn btn--dark btn--lg">
-              {t.shopDry} <span aria-hidden="true">→</span>
+              {t.shopDry} <ArrowRight className="ico" aria-hidden="true" />
             </a>
             <a href="#fresh-fruits" className="btn btn--outline btn--lg">
               {t.shopFresh}
@@ -38,7 +39,7 @@ export default function Hero({ t, config, lang }) {
               </div>
             ))}
           </dl>
-          <p className="hero__area">📍 {t.onlyIn}</p>
+          <p className="hero__area"><MapPin className="ico" aria-hidden="true" /> {t.onlyIn}</p>
         </div>
 
         <div className="bento" aria-hidden="true">
@@ -49,7 +50,7 @@ export default function Hero({ t, config, lang }) {
             <strong>2–3</strong>
             <span>{t.hrs}</span>
           </div>
-          <div className="bento__tag">🏷️ {t.wholesale}</div>
+          <div className="bento__tag"><Tag className="ico" aria-hidden="true" /> {t.wholesale}</div>
         </div>
       </div>
     </section>

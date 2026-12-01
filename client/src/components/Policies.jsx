@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 
@@ -91,7 +92,7 @@ export default function Policies({ which, onClose, t, lang, config }) {
           <span className="drawer__spacer" />
           <h2>{p.title}</h2>
           <button className="icon-btn" onClick={onClose} aria-label="Close">
-            ✕
+            <X size={18} />
           </button>
         </div>
         <div className="drawer__body">

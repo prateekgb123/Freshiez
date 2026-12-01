@@ -1,3 +1,4 @@
+import { LocateFixed, Map as MapIcon, Ban, CircleCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { loadGoogleMaps, onGoogleAuthFailure } from "../googleMaps.js";
 
@@ -154,11 +155,11 @@ export default function LocationPicker({ t, value, onChange, googleKey, center =
     <div className="loc">
       <div className="loc__actions">
         <button type="button" className="btn btn--soft" onClick={useGps} disabled={status === "locating"}>
-          <span aria-hidden="true">◎</span> {status === "locating" ? t.locLocating : t.locUseGps}
+          <LocateFixed className="ico" aria-hidden="true" /> {status === "locating" ? t.locLocating : t.locUseGps}
         </button>
         {!showMap && (
           <button type="button" className="btn btn--ghost-sm" onClick={() => setShowMap(true)}>
-            🗺️ {t.locPick}
+            <MapIcon className="ico" aria-hidden="true" /> {t.locPick}
           </button>
         )}
       </div>
@@ -175,7 +176,7 @@ export default function LocationPicker({ t, value, onChange, googleKey, center =
 
       {value && (
         <div className={`loc__ok ${far ? "is-far" : ""}`}>
-          <span>{far ? "🚫 " + t.locFar : "✅ " + t.locAdded}</span>
+          <span>{far ? <Ban className="ico" aria-hidden="true" /> : <CircleCheck className="ico" aria-hidden="true" />} {far ? t.locFar : t.locAdded}</span>
           <button type="button" className="link-btn" onClick={() => onChange(null)}>
             {t.remove}
           </button>

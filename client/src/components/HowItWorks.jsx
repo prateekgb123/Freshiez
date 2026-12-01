@@ -1,4 +1,5 @@
-const ICONS = ["🧺", "📝", "💬"];
+import { ShoppingBasket, ClipboardPen, MessageCircle } from "lucide-react";
+const ICONS = [ShoppingBasket, ClipboardPen, MessageCircle];
 
 export default function HowItWorks({ t }) {
   return (
@@ -14,7 +15,7 @@ export default function HowItWorks({ t }) {
               <div className="how__top">
                 <span className="how__num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="how__icon" aria-hidden="true">
-                  {ICONS[i]}
+                  {(() => { const Icon = ICONS[i]; return <Icon size={22} />; })()}
                 </span>
               </div>
               <h3>{title}</h3>

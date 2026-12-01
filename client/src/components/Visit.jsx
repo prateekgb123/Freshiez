@@ -1,3 +1,5 @@
+import { MapPin, Store, Clock, Phone, Navigation } from "lucide-react";
+import { WhatsAppIcon } from "./CartDrawer.jsx";
 const pretty = (n) => (n?.length === 12 ? `+${n.slice(0, 2)} ${n.slice(2, 7)} ${n.slice(7)}` : n);
 
 // "Visit our shop" section on the home page (address, map, timings, contact).
@@ -13,7 +15,7 @@ export default function Visit({ t, lang, config }) {
     <section className="visit" id="visit">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">📍 {t.navVisit}</span>
+          <span className="eyebrow"><MapPin className="ico" aria-hidden="true" /> {t.navVisit}</span>
           <h2 className="section-title">{t.visitShop}</h2>
           <p className="muted visit__lead">{t.visitLead}</p>
         </div>
@@ -21,7 +23,7 @@ export default function Visit({ t, lang, config }) {
         <div className="visit__grid">
           <div className="visit__card">
             <div className="visit__row">
-              <span className="visit__icon" aria-hidden="true">🏪</span>
+              <span className="visit__icon" aria-hidden="true"><Store size={20} /></span>
               <div>
                 <h3>{t.visitAddress}</h3>
                 <address>
@@ -33,7 +35,7 @@ export default function Visit({ t, lang, config }) {
             </div>
 
             <div className="visit__row">
-              <span className="visit__icon" aria-hidden="true">🕙</span>
+              <span className="visit__icon" aria-hidden="true"><Clock size={20} /></span>
               <div>
                 <h3>{t.visitTimings}</h3>
                 <p>{t.visitTimingsText}</p>
@@ -41,7 +43,7 @@ export default function Visit({ t, lang, config }) {
             </div>
 
             <div className="visit__row">
-              <span className="visit__icon" aria-hidden="true">📞</span>
+              <span className="visit__icon" aria-hidden="true"><Phone size={20} /></span>
               <div>
                 <h3>{t.footerContact}</h3>
                 {phones.map((n) => (
@@ -55,12 +57,12 @@ export default function Visit({ t, lang, config }) {
             <div className="visit__actions">
               {shop?.mapsUrl && (
                 <a className="btn btn--dark" href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">
-                  🗺️ {t.getDirections}
+                  <Navigation className="ico" aria-hidden="true" /> {t.getDirections}
                 </a>
               )}
               {phones[0] && (
                 <a className="btn btn--whatsapp" href={`https://wa.me/${phones[0]}`} target="_blank" rel="noopener noreferrer">
-                  {t.chatNow}
+                  <WhatsAppIcon size={18} /> {t.chatNow}
                 </a>
               )}
             </div>

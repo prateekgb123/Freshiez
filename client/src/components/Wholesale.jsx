@@ -1,4 +1,5 @@
-const ICONS = ["🚚", "🤝", "📦"];
+import { Percent, Truck, Handshake, Package } from "lucide-react";
+const ICONS = [Truck, Handshake, Package];
 
 export default function Wholesale({ t }) {
   return (
@@ -6,7 +7,7 @@ export default function Wholesale({ t }) {
       <div className="container">
         <div className="ws__box">
           <div className="ws__text">
-            <span className="eyebrow eyebrow--light">% {t.wholesaleBadge}</span>
+            <span className="eyebrow eyebrow--light"><Percent className="ico" aria-hidden="true" /> {t.wholesaleBadge}</span>
             <h2>{t.wsTitle}</h2>
             <p>{t.wsText}</p>
             <p className="ws__bulk">{t.wsBulk}</p>
@@ -15,7 +16,7 @@ export default function Wholesale({ t }) {
             {t.wsPoints.map((p, i) => (
               <li key={p}>
                 <span className="ws__icon" aria-hidden="true">
-                  {ICONS[i]}
+                  {(() => { const Icon = ICONS[i]; return <Icon size={20} />; })()}
                 </span>
                 {p}
               </li>

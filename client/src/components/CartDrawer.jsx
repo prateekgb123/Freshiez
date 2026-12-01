@@ -1,3 +1,4 @@
+import { ArrowLeft, Check, Pencil, Bike, PartyPopper, ArrowRight, User, MapPin, CircleCheck, House, Store, Clock, Zap, CalendarDays, Banknote, Ban , X, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import QtyStepper from "./QtyStepper.jsx";
@@ -268,14 +269,14 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
         <div className="drawer__head">
           {view === "details" ? (
             <button className="icon-btn" onClick={() => go("cart")} aria-label={t.back}>
-              ←
+              <ArrowLeft size={18} />
             </button>
           ) : (
             <span className="drawer__spacer" />
           )}
           <h2>{titles[view]}</h2>
           <button className="icon-btn" onClick={close} aria-label="Close">
-            ✕
+            <X size={18} />
           </button>
         </div>
 
@@ -286,11 +287,11 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                 {i === 0 && view === "details" ? (
                   // Tapping "Cart" goes back to change items / quantities.
                   <button type="button" className="steps__back" onClick={() => go("cart")}>
-                    <span>✓</span> {s}
+                    <span><Check size={12} strokeWidth={3} /></span> {s}
                   </button>
                 ) : (
                   <>
-                    <span>{i < at ? "✓" : i + 1}</span> {s}
+                    <span>{i < at ? <Check size={12} strokeWidth={3} /> : i + 1}</span> {s}
                   </>
                 )}
               </li>
@@ -323,9 +324,7 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                               aria-label={t.remove}
                               title={t.remove}
                             >
-                              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                                <path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Z" />
-                              </svg>
+                              <Trash2 size={17} aria-hidden="true" />
                             </button>
                           </div>
                           <span className="line__price">
@@ -354,7 +353,7 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                       </li>
                     ))}
                   </ul>
-                  <p className="qty-hint">✏️ {t.qtyHint}</p>
+                  <p className="qty-hint"><Pencil className="ico" aria-hidden="true" /> {t.qtyHint}</p>
                 </>
               )}
             </div>
@@ -385,12 +384,12 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                 )}
                 {toFree > 0 && (
                   <p className="free-hint">
-                    🛵 {t.freeHint.replace("{n}", formatPrice(toFree)).replace("{min}", formatPrice(delivery.freeAbove))}
+                    <Bike className="ico" aria-hidden="true" /> {t.freeHint.replace("{n}", formatPrice(toFree)).replace("{min}", formatPrice(delivery.freeAbove))}
                   </p>
                 )}
-                {charge === 0 && delivery.freeAbove != null && <p className="free-hint free-hint--ok">🎉 {t.freeOk}</p>}
+                {charge === 0 && delivery.freeAbove != null && <p className="free-hint free-hint--ok"><PartyPopper className="ico" aria-hidden="true" /> {t.freeOk}</p>}
                 <button className="btn btn--dark btn--block btn--lg" onClick={() => go("details")}>
-                  {t.checkout} →
+                  {t.checkout} <ArrowRight className="ico" aria-hidden="true" />
                 </button>
               </div>
             )}
@@ -416,13 +415,13 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                   </span>
                 </div>
                 <button type="button" className="order-strip__edit" onClick={() => go("cart")}>
-                  ✏️ {t.editCart}
+                  <Pencil className="ico" aria-hidden="true" /> {t.editCart}
                 </button>
               </div>
 
               {/* Contact details */}
               <section className="form-card">
-                <h4 className="form-section">👤 {t.secContact}</h4>
+                <h4 className="form-section"><User className="ico" aria-hidden="true" /> {t.secContact}</h4>
                 <Field label={t.name} error={errors.name && t.errors.name}>
                   <input name="name" autoComplete="name" value={form.name} onChange={update("name")} />
                 </Field>
@@ -460,7 +459,7 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
 
               {/* Delivery address (Flipkart / Amazon style) */}
               <section className="form-card">
-                <h4 className="form-section">📍 {t.secAddress}</h4>
+                <h4 className="form-section"><MapPin className="ico" aria-hidden="true" /> {t.secAddress}</h4>
 
                 <div className="field" data-field="location">
                   <LocationPicker
@@ -475,7 +474,7 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                       fillFromLocation(location);
                     }}
                   />
-                  {geo && !outside && <p className={`geo-note geo-note--${geo}`}>{t[`geo_${geo}`]}</p>}
+                  {geo && !outside && <p className={`geo-note geo-note--${geo}`}>{geo === "done" && <CircleCheck className="ico" aria-hidden="true" />} {t[`geo_${geo}`]}</p>}
                 </div>
 
                 <div className="field-row">
@@ -546,7 +545,7 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                           checked={form.addressType === type}
                           onChange={update("addressType")}
                         />
-                        {type === "home" ? "🏠" : "🏪"} {t[type]}
+                        {type === "home" ? <House className="ico" aria-hidden="true" /> : <Store className="ico" aria-hidden="true" />} {t[type]}
                       </label>
                     ))}
                   </div>
@@ -555,12 +554,12 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
 
               {/* Delivery time */}
               <section className="form-card">
-                <h4 className="form-section">🕙 {t.secWhen}</h4>
+                <h4 className="form-section"><Clock className="ico" aria-hidden="true" /> {t.secWhen}</h4>
                 <fieldset className="field" data-field="when">
                   <div className="segmented">
                     <label className={form.when.type === "asap" ? "is-on" : ""}>
                       <input type="radio" name="whenType" checked={form.when.type === "asap"} onChange={() => setWhen({ type: "asap" })} />
-                      ⚡ {t.whenAsap}
+                      <Zap className="ico" aria-hidden="true" /> {t.whenAsap}
                     </label>
                     <label className={form.when.type === "slot" ? "is-on" : ""}>
                       <input
@@ -569,7 +568,7 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                         checked={form.when.type === "slot"}
                         onChange={() => setWhen({ type: "slot", day: slots.today.length ? "today" : "tomorrow", hour: null })}
                       />
-                      📅 {t.whenSlot}
+                      <CalendarDays className="ico" aria-hidden="true" /> {t.whenSlot}
                     </label>
                   </div>
 
@@ -614,8 +613,8 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                 </fieldset>
               </section>
 
-              <p className="notice">💵 {t.payNote}</p>
-              {outside && <p className="notice notice--error">🚫 {t.errors.outside}</p>}
+              <p className="notice"><Banknote className="ico" aria-hidden="true" /> {t.payNote}</p>
+              {outside && <p className="notice notice--error"><Ban className="ico" aria-hidden="true" /> {t.errors.outside}</p>}
               {(errors.network || errors.items) && (
                 <p className="notice notice--error">{errors.items ? t.errors.items : t.errors.network}</p>
               )}

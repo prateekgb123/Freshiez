@@ -2846,3 +2846,107 @@ html[lang="kn"] .hero h1 {
     font-size: 0.98rem;
   }
 }
+
+/* Lucide icons */
+.ico {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  vertical-align: -0.18em;
+  stroke-width: 2.1;
+}
+.chip,
+.tag,
+.btn,
+.free-hint,
+.qty-hint,
+.notice,
+.form-section,
+.order-strip__edit,
+.hero__area,
+.footer__info li,
+.footer__phone,
+.footer__map,
+.nav__links a,
+.segmented label,
+.loc__ok span,
+.geo-note,
+.eyebrow,
+.bento__tag,
+.holiday-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.form-section,
+.free-hint,
+.qty-hint,
+.notice,
+.geo-note,
+.holiday-banner,
+.footer__info li {
+  display: flex;
+}
+.qty-hint {
+  justify-content: center;
+}
+.chip .ico,
+.tag .ico,
+.bento__tag .ico,
+.hero__area .ico,
+.form-section .ico,
+.footer__info .ico,
+.footer__phone .ico,
+.footer__map .ico,
+.nav__links .ico,
+.segmented .ico {
+  color: var(--green);
+}
+.chip--orange .ico {
+  color: currentColor;
+}
+.footer__info .ico,
+.footer__phone .ico,
+.footer__map .ico {
+  color: #ffb35c;
+}
+.free-hint--ok .ico,
+.loc__ok .ico,
+.geo-note .ico {
+  color: #1f8a4c;
+}
+.loc__ok.is-far .ico,
+.notice--error .ico,
+.holiday-banner .ico {
+  color: var(--red);
+}
+.how__icon,
+.visit__icon,
+.shelf__icon {
+  display: grid;
+  place-items: center;
+  color: var(--green);
+}
+.ws__icon {
+  display: grid;
+  place-items: center;
+  color: #ffb35c;
+}
+.nav__visit,
+.icon-btn,
+.stepper__btn,
+.line__remove {
+  display: grid;
+  place-items: center;
+}
+.nav__visit {
+  color: var(--green);
+}
+.steps li span svg {
+  display: block;
+}
+.segmented label {
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Trash2, Minus, Plus } from "lucide-react";
 
 // Quantity control: − [ 4 ] kg +
 // The number can be typed directly (e.g. 4 or 5.5). It is rounded to the
@@ -44,11 +45,9 @@ export default function QtyStepper({ value, q, onChange, removeLabel, unit = "kg
         aria-label={atMin ? removeLabel : "Decrease"}
       >
         {atMin ? (
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-            <path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Z" />
-          </svg>
+          <Trash2 size={16} aria-hidden="true" />
         ) : (
-          "−"
+          <Minus size={16} strokeWidth={2.5} aria-hidden="true" />
         )}
       </button>
       <label className="stepper__value">
@@ -73,7 +72,7 @@ export default function QtyStepper({ value, q, onChange, removeLabel, unit = "kg
         }}
         aria-label="Increase"
       >
-        +
+        <Plus size={16} strokeWidth={2.5} aria-hidden="true" />
       </button>
     </div>
     {note && (

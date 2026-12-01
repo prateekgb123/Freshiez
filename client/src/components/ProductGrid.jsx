@@ -1,3 +1,4 @@
+import { Tag, Nut, Apple } from "lucide-react";
 import QtyStepper from "./QtyStepper.jsx";
 import { qtyLabel } from "../timing.js";
 
@@ -32,7 +33,7 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
         {outOfStock ? (
           <span className="tag tag--out">{t.outOfStock}</span>
         ) : (
-          <span className="tag">🏷️ {t.wholesale}</span>
+          <span className="tag"><Tag className="ico" aria-hidden="true" /> {t.wholesale}</span>
         )}
       </div>
       <div className="card__body">
@@ -145,10 +146,10 @@ export default function ProductSections({ t, lang, config, loadError, cart, q, s
           <p className="notice notice--error">{t.errors.network}</p>
         </div>
       )}
-      <Section id="dry-fruits" tone="dry" icon="🥜" title={t.dryTitle} text={t.dryText}>
+      <Section id="dry-fruits" tone="dry" icon={<Nut size={26} />} title={t.dryTitle} text={t.dryText}>
         {config ? cards("dry") : !loadError && skeletons(4)}
       </Section>
-      <Section id="fresh-fruits" tone="fresh" icon="🍎" title={t.freshTitle} text={t.freshText}>
+      <Section id="fresh-fruits" tone="fresh" icon={<Apple size={26} />} title={t.freshTitle} text={t.freshText}>
         {config ? (
           <>
             {cards("fresh")}
