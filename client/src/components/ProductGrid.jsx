@@ -25,7 +25,6 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
   const desc = lang === "kn" ? p.descKn : p.desc;
   const outOfStock = p.inStock === false;
   const bulk = [...(p.bulk || [])].sort((a, b) => a.minKg - b.minKg);
-  const rate = qty && p.pricePerKg != null ? rateFor(p, qty) : null;
   return (
     <article className={`card ${outOfStock ? "card--out" : ""}`}>
       <div className="card__img">
@@ -65,23 +64,15 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
               {t.outOfStock}
             </button>
           ) : qty ? (
-            <>
-              <QtyStepper
-                value={qty}
-                q={q}
-                onChange={(v) => setQty(p.id, v)}
-                removeLabel={t.remove}
-                unit={t.kg}
-                label={t.qty}
-                t={t}
-              />
-              {rate != null && (
-                <p className="card__line-total">
-                  = <b>{formatPrice(lineAmount(rate, qty))}</b>
-                  {rate < p.pricePerKg && <span className="card__saved"> ({t.bulkApplied})</span>}
-                </p>
-              )}
-            </>
+            <QtyStepper
+              value={qty}
+              q={q}
+              onChange={(v) => setQty(p.id, v)}
+              removeLabel={t.remove}
+              unit={t.kg}
+              label={t.qty}
+              t={t}
+            />
           ) : (
             <button className="btn btn--primary btn--block" onClick={() => setQty(p.id, q.min)}>
               <Plus className="ico" aria-hidden="true" /> {t.add} {qtyLabel(q.min, t)}
