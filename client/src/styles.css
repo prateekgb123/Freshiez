@@ -2113,3 +2113,14 @@ html[lang="kn"] .checkout-row__total span {
     padding: 16px;
   }
 }
+
+/* Phones: the popup fills almost the whole screen */
+@media (max-width: 639px) {
+  .drawer {
+    height: calc(100dvh - 10px);
+    max-height: none;
+  }
+  .drawer .lines + .qty-hint {
+    margin-bottom: 8px;
+  }
+}
