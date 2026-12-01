@@ -212,9 +212,9 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
     if (!/^[6-9]\d{9}$/.test(form.phone)) er.phone = true;
     if (form.altPhone && !/^[6-9]\d{9}$/.test(form.altPhone)) er.altPhone = true;
     if (outside) er.location = true;
+    if (form.house.trim().length < 1) er.house = true;
     if (!pincodes.includes(form.pincode.trim())) er.pincode = true;
     if (form.area.trim().length < 3) er.area = true;
-    if (form.house.trim().length < 1) er.house = true;
     if (form.when.type === "slot" && form.when.hour == null) er.when = true;
     return er;
   };
@@ -482,6 +482,16 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                   {geo && !outside && <p className={`geo-note geo-note--${geo}`}>{geo === "done" && <CircleCheck className="ico" aria-hidden="true" />} {t[`geo_${geo}`]}</p>}
                 </div>
 
+                <Field label={t.house} error={errors.house && t.errors.house}>
+                  <input
+                    name="house"
+                    autoComplete="address-line1"
+                    placeholder={t.housePh}
+                    value={form.house}
+                    onChange={update("house")}
+                  />
+                </Field>
+
                 <div className="field-row">
                   <Field label={t.pincode} error={errors.pincode && t.errors.pincode}>
                     <input
@@ -504,16 +514,6 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                     />
                   </Field>
                 </div>
-
-                <Field label={t.house} error={errors.house && t.errors.house}>
-                  <input
-                    name="house"
-                    autoComplete="address-line1"
-                    placeholder={t.housePh}
-                    value={form.house}
-                    onChange={update("house")}
-                  />
-                </Field>
 
                 <Field label={t.street}>
                   <input
