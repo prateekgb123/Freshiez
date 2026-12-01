@@ -14,7 +14,7 @@ export default function Footer({ t, lang, config, onPolicy }) {
           <p>{t.footerTag}</p>
         </div>
 
-        <div>
+        <div id="visit" className="footer__visit">
           <h4>{t.visitShop}</h4>
           {address && (
             <address className="footer__address">

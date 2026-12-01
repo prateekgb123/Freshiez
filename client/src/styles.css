@@ -2202,3 +2202,37 @@ html[lang="kn"] .hero h1 {
   background: var(--leaf);
   border-color: #9fd3b0;
 }
+
+/* "Visit us offline" target: briefly highlight the shop address when jumped to */
+.footer__visit {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+  border-radius: var(--r);
+  transition: background 0.4s;
+}
+.footer__visit:target {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.08);
+}
+@media (min-width: 960px) and (max-width: 1140px) {
+  .nav__links a {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+}
+/* Phone / tablet: small 📍 shortcut to the shop address (the text links are hidden) */
+.nav__visit {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eef2ee;
+  place-items: center;
+  text-decoration: none;
+  font-size: 1.1rem;
+  flex: none;
+}
+@media (min-width: 360px) and (max-width: 959px) {
+  .nav__visit {
+    display: grid;
+  }
+}

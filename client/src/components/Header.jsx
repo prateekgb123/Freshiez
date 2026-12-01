@@ -34,8 +34,12 @@ export default function Header({ t, lang, setLang, count, onOpenCart }) {
             <a href="#dry-fruits">{t.navDry}</a>
             <a href="#fresh-fruits">{t.navFresh}</a>
             <a href="#how">{t.navHow}</a>
+            <a href="#visit">📍 {t.navVisit}</a>
           </nav>
           <div className="nav__actions">
+            <a className="nav__visit" href="#visit" aria-label={t.navVisit} title={t.navVisit}>
+              📍
+            </a>
             <div className="lang" role="group" aria-label="Language">
               <button className={lang === "en" ? "is-on" : ""} onClick={() => setLang("en")} aria-pressed={lang === "en"}>
                 EN
