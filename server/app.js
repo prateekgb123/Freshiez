@@ -7,12 +7,12 @@ import {
   MIN_KG,
   GOOGLE_MAPS_KEY,
   ORDER_HOURS,
-  PRODUCTS,
   SHOP,
   STEP_KG,
   WHATSAPP_NUMBER,
   rateFor,
 } from "./config.js";
+import { getProducts } from "./sheet.js";
 
 const app = express();
 app.use(express.json({ limit: "20kb" }));
@@ -56,9 +56,11 @@ const deliveryCharge = (subtotal) =>
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 
-app.get("/api/config", (_req, res) => {
+app.get("/api/config", async (_req, res) => {
+  const products = await getProducts();
+  res.set("Cache-Control", "no-store");
   res.json({
-    products: PRODUCTS,
+    products,
     comingSoon: COMING_SOON,
     orderHours: ORDER_HOURS,
     holiday: HOLIDAY,
@@ -77,7 +79,8 @@ function makeOrderId() {
   return `FZ${pad(d.getDate())}${pad(d.getMonth() + 1)}-${rand}`;
 }
 
-app.post("/api/orders", (req, res) => {
+app.post("/api/orders", async (req, res) => {
+  const PRODUCTS = await getProducts();
   const { items, customer } = req.body || {};
   const errors = {};
 
