@@ -160,6 +160,12 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
             autoFilled.current[key] = v;
           }
         }
+        // Don't repeat the locality name as the road name.
+        const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+        if (next.street && next.street === autoFilled.current.street && same(next.street, next.area)) {
+          next.street = "";
+          autoFilled.current.street = "";
+        }
         return next;
       });
       setErrors((er) => ({ ...er, pincode: undefined, area: undefined, house: undefined }));
@@ -213,8 +219,8 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
     if (form.altPhone && !/^[6-9]\d{9}$/.test(form.altPhone)) er.altPhone = true;
     if (outside) er.location = true;
     if (form.house.trim().length < 1) er.house = true;
-    if (!pincodes.includes(form.pincode.trim())) er.pincode = true;
     if (form.area.trim().length < 3) er.area = true;
+    if (!pincodes.includes(form.pincode.trim())) er.pincode = true;
     if (form.when.type === "slot" && form.when.hour == null) er.when = true;
     return er;
   };
@@ -492,28 +498,15 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                   />
                 </Field>
 
-                <div className="field-row">
-                  <Field label={t.pincode} error={errors.pincode && t.errors.pincode}>
-                    <input
-                      name="pincode"
-                      inputMode="numeric"
-                      maxLength={6}
-                      placeholder={pincodes[0]}
-                      autoComplete="postal-code"
-                      value={form.pincode}
-                      onChange={digits("pincode")}
-                    />
-                  </Field>
-                  <Field label={t.locality} error={errors.area && t.errors.area}>
-                    <input
-                      name="area"
-                      autoComplete="address-level3"
-                      placeholder={t.localityPh}
-                      value={form.area}
-                      onChange={update("area")}
-                    />
-                  </Field>
-                </div>
+                <Field label={t.locality} error={errors.area && t.errors.area}>
+                  <input
+                    name="area"
+                    autoComplete="address-level3"
+                    placeholder={t.localityPh}
+                    value={form.area}
+                    onChange={update("area")}
+                  />
+                </Field>
 
                 <Field label={t.street}>
                   <input
@@ -529,12 +522,23 @@ export default function CartDrawer({ open, onClose, onOrdered, t, lang, config, 
                   <input name="landmark" placeholder={t.landmarkPh} value={form.landmark} onChange={update("landmark")} />
                 </Field>
 
-                <div className="field-row">
+                <div className="field-row field-row--3">
                   <Field label={t.city}>
                     <input value={city ?? "Ranebennur"} readOnly className="is-readonly" />
                   </Field>
                   <Field label={t.state}>
                     <input value={state ?? "Karnataka"} readOnly className="is-readonly" />
+                  </Field>
+                  <Field label={t.pincode} error={errors.pincode && t.errors.pincode}>
+                    <input
+                      name="pincode"
+                      inputMode="numeric"
+                      maxLength={6}
+                      placeholder={pincodes[0]}
+                      autoComplete="postal-code"
+                      value={form.pincode}
+                      onChange={digits("pincode")}
+                    />
                   </Field>
                 </div>
 
