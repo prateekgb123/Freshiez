@@ -175,7 +175,8 @@ export const T = {
     "sentAgain": "WhatsApp didn't open? Tap here",
     "guideText": "All are the same cashew — only the size and shape are different. Smaller pieces cost less.",
     "guideBestFor": "Best for",
-    "guideWhat": "What is this?"
+    "guideWhat": "What is this?",
+    "soonTag": "Coming soon"
   },
   "kn": {
     "langSwitch": "English",
@@ -352,6 +353,7 @@ export const T = {
     "sentAgain": "ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಿಲ್ಲವೇ? ಇಲ್ಲಿ ಒತ್ತಿ",
     "guideText": "ಎಲ್ಲವೂ ಒಂದೇ ಗೋಡಂಬಿ — ಗಾತ್ರ ಮತ್ತು ಆಕಾರ ಮಾತ್ರ ಬೇರೆ. ಚಿಕ್ಕ ತುಂಡುಗಳು ಕಡಿಮೆ ಬೆಲೆ.",
     "guideBestFor": "ಇದಕ್ಕೆ ಉತ್ತಮ",
-    "guideWhat": "ಇದು ಏನು?"
+    "guideWhat": "ಇದು ಏನು?",
+    "soonTag": "ಶೀಘ್ರದಲ್ಲೇ"
   }
 };

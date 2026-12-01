@@ -69,4 +69,4 @@ To test the production build: `npm run build` then `npm start`, and open http://
 4. Under Project → Settings → Domains, add `freshiez.in`, then add the DNS records Vercel shows in GoDaddy (My Products → freshiez.in → DNS).
 
 Logo concept: Canva (`docs/canva-logo-v2.png`). Site version: `client/public/logo-mark.svg`.
-Product photos: Unsplash (Two-piece cashew: Oren Yomtov; Four-piece cashew: Unsplash photo 0KeHQLvaoWM). Link preview image: `client/public/og-image.jpg`.
+Product photos: Unsplash (Two-piece cashew: Oren Yomtov; Four-piece cashew: Unsplash photo 0KeHQLvaoWM; "coming soon": Don Ricardo). Link preview image: `client/public/og-image.jpg`.

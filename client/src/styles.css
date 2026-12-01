@@ -955,14 +955,6 @@ html[lang="kn"] .hero__how h2 {
   border: 1.5px dashed var(--line-2);
   background: var(--cream);
 }
-.soon__art {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 12px;
-  background: var(--white);
-  color: var(--orange);
-}
 .soon__list {
   list-style: none;
   margin: 8px 0 0;

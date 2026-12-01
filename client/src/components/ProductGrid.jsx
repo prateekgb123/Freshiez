@@ -129,8 +129,11 @@ function ProductCard({ p, t, lang, qty, q, setQty }) {
 function ComingSoonCard({ t, lang, items }) {
   return (
     <article className="card card--soon">
-      <div className="soon__art" aria-hidden="true">
-        <Sprout size={44} strokeWidth={1.6} />
+      <div className="card__img soon__img">
+        <img src="/img/coming-soon.webp" alt="" loading="lazy" decoding="async" width="600" height="600" />
+        <span className="tag soon__tag">
+          <Sprout className="ico" aria-hidden="true" /> {t.soonTag}
+        </span>
       </div>
       <div className="card__body">
         <h3 className="card__name">{t.comingTitle}</h3>
