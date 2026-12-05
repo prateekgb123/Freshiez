@@ -25,7 +25,7 @@ export const SHOP = {
   // "Get directions" opens Google Maps navigation to the shop.
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=14.6017775,75.6721078",
   // Contact numbers (country code + number). First one is the main WhatsApp number.
-  phones: ["918861437069", "919483629047"],
+  phones: ["917483090047", "918618242710"],
   // FSSAI licence / registration number (14 digits). Shown in the footer when set.
   fssai: null,
 };

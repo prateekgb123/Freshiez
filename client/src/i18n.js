@@ -86,7 +86,7 @@ export const T = {
     "openWhatsApp": "Open WhatsApp",
     "footerArea": "Serving Ranebennur city, Haveri district, Karnataka",
     "footerHours": "Order timings: 10 AM – 8 PM, every day",
-    "footerChat": "WhatsApp: +91 88614 37069",
+    "footerChat": "WhatsApp: +91 74830 90047",
     "hoursBadge": "Orders 10 AM – 8 PM",
     "closedNote": "We take orders 10 AM – 8 PM. Orders placed now will be delivered after 10 AM.",
     "navDry": "Dry Fruits",
@@ -176,7 +176,9 @@ export const T = {
     "guideText": "All are the same cashew — only the size and shape are different. Smaller pieces cost less.",
     "guideBestFor": "Best for",
     "guideWhat": "What is this?",
-    "soonTag": "Coming soon"
+    "soonTag": "Coming soon",
+    "heroTitleA": "Dry fruits & fresh fruits at",
+    "heroTitleB": "wholesale prices"
   },
   "kn": {
     "langSwitch": "English",
@@ -264,7 +266,7 @@ export const T = {
     "openWhatsApp": "ವಾಟ್ಸಾಪ್ ತೆರೆಯಿರಿ",
     "footerArea": "ರಾಣೇಬೆನ್ನೂರು ನಗರ, ಹಾವೇರಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ",
     "footerHours": "ಆರ್ಡರ್ ಸಮಯ: ಬೆಳಿಗ್ಗೆ 10 – ರಾತ್ರಿ 8, ಪ್ರತಿದಿನ",
-    "footerChat": "ವಾಟ್ಸಾಪ್: +91 88614 37069",
+    "footerChat": "ವಾಟ್ಸಾಪ್: +91 74830 90047",
     "hoursBadge": "ಆರ್ಡರ್ ಸಮಯ ಬೆಳಿಗ್ಗೆ 10 – ರಾತ್ರಿ 8",
     "closedNote": "ನಾವು ಬೆಳಿಗ್ಗೆ 10 – ರಾತ್ರಿ 8 ರವರೆಗೆ ಆರ್ಡರ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತೇವೆ. ಈಗ ಮಾಡಿದ ಆರ್ಡರ್ ಬೆಳಿಗ್ಗೆ 10 ರ ನಂತರ ತಲುಪಿಸಲಾಗುವುದು.",
     "navDry": "ಒಣ ಹಣ್ಣುಗಳು",
@@ -354,6 +356,8 @@ export const T = {
     "guideText": "ಎಲ್ಲವೂ ಒಂದೇ ಗೋಡಂಬಿ — ಗಾತ್ರ ಮತ್ತು ಆಕಾರ ಮಾತ್ರ ಬೇರೆ. ಚಿಕ್ಕ ತುಂಡುಗಳು ಕಡಿಮೆ ಬೆಲೆ.",
     "guideBestFor": "ಇದಕ್ಕೆ ಉತ್ತಮ",
     "guideWhat": "ಇದು ಏನು?",
-    "soonTag": "ಶೀಘ್ರದಲ್ಲೇ"
+    "soonTag": "ಶೀಘ್ರದಲ್ಲೇ",
+    "heroTitleA": "ಒಣ ಹಣ್ಣುಗಳು ಮತ್ತು ತಾಜಾ ಹಣ್ಣುಗಳು",
+    "heroTitleB": "ಹೋಲ್‌ಸೇಲ್ ಬೆಲೆಯಲ್ಲಿ"
   }
 };
